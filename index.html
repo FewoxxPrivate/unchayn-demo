@@ -115,9 +115,6 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .splash svg{width:84px;height:84px;animation:pop .7s cubic-bezier(.2,.9,.3,1.3)}
 .splash.gone{opacity:0;pointer-events:none}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.hint{position:absolute;left:12px;right:12px;bottom:calc(max(8px,var(--sb)) + 70px);z-index:7;background:#15304a;color:#dcecff;border-radius:16px;padding:11px 12px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
-.hint b{color:#fff}
-.hint button{background:none;border:0;color:var(--sky);font-size:20px;min-width:32px;min-height:32px;cursor:pointer;flex:none}
 @media(min-width:620px) and (min-height:620px){
  body{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#12302b,#050b0c 70%)}
  .shell{position:relative;inset:auto;width:402px;height:min(874px,calc(100vh - 40px));border-radius:56px;box-shadow:0 0 0 11px #2b3133,0 0 0 12.5px #6e777a,0 40px 80px -20px #000}
@@ -153,7 +150,6 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
     <p class="note">Nur für die Demo. Beispieldaten: 20 Zigaretten am Tag, 0,34 € pro Stück, 5 Min. pro Zigarette, Stichtag 04.01.2027.</p>
     <button class="big" id="close" style="margin:12px 0 0">Fertig</button>
   </section>
-  <div class="hint" id="hint" hidden><div><b>Als Vollbild-App:</b> unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet Unchayn ohne Browserleiste.</div><button id="hintx" aria-label="Hinweis schließen">×</button></div>
   <div class="splash" id="splash"><svg><use href="#mark"/></svg><span><i>u</i>nchayn</span></div>
 </div>
 
@@ -351,7 +347,6 @@ document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let el;
   if(q("#open")){sheet(true);return}
   if(q("#close")||q("#veil")){sheet(false);return}
-  if(q("#hintx")){$("hint").hidden=true;try{localStorage.setItem("unchayn-hint","1")}catch(_){}return}
   if(el=q("[data-t]")){if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
   if(el=q("[data-go]")){go(el.dataset.go);return}
   if(el=q("[data-h]")){st.h=+el.dataset.h;checkMedals(true);render();return}
@@ -372,11 +367,6 @@ let sy=null;$("sheet").addEventListener("touchstart",e=>{if(e.target.type!=="ran
 $("sheet").addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true});
 /* Home-Bildschirm-Symbol zur Laufzeit zeichnen */
 try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),g=x.createRadialGradient(180,0,10,180,0,230);g.addColorStop(0,"#1d4d43");g.addColorStop(.7,"#0b1819");x.fillStyle=g;x.fillRect(0,0,180,180);x.translate(30,30);x.scale(3,3);x.lineWidth=5;x.lineCap="round";x.strokeStyle="#5ef2c2";x.stroke(new Path2D("M5 6v11a8 8 0 0 0 16 0V6"));x.strokeStyle="#eaf3f1";x.stroke(new Path2D("M19 34V23a8 8 0 0 1 16 0v11"));const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
-/* Hinweis für Safari, solange die Seite nicht vom Home-Bildschirm kommt */
-let framed=true;try{framed=window.self!==window.top}catch(e){}
-let seen=false;try{seen=!!localStorage.getItem("unchayn-hint")}catch(e){}
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
-if(ios&&!framed&&!navigator.standalone&&!seen)$("hint").hidden=false;
 tick();checkMedals(true);render();
 setTimeout(()=>$("splash").classList.add("gone"),900);
 }
