@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Unchayn Demo</title>
+<meta name="claude:search" content="Vollbild-Demo einer Nichtraucher-App fürs Handy: live mitlaufende Zähler für Geld und Zeit, Körper-Timeline mit Prozentbalken, Schadstoff-Übersicht mit Steckbriefen, Sparziele, Medaillen und ein SOS-Bereich mit Aufgaben gegen Verlangen. Über ein Demo-Menü lässt sich die Zeit seit dem Rauchstopp vorspulen. Dunkle Optik mit Mint-Akzent, wirkt wie eine native iPhone-App.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Unchayn">
+<meta name="theme-color" content="#050b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, ermutigend: Gewinn statt Verzicht, Fakten als Motivation
+   IDEA die fertige Unchayn-App selbst, randlos auf dem Handy wie ein installiertes Programm
+   PICTURE der ganze Bildschirm ist die App; am Laptop steht sie in einem iPhone-17-Rahmen
+   COLOUR Nachtgrund #050b0c, Karten #122022, Mint #5ef2c2 Gewinn, Himmel #8fc9ff vorsichtig, Flieder #c7b8ff Erfahrung
+   TYPE Sora für Titel und Zahlen, iOS-Systemschrift für Text; LAYOUT Tabs unten, Demo-Menü als Bottom-Sheet */
+:root{color-scheme:dark;--bg:#050b0c;--card:#122022;--card2:#18292b;--line:#24393b;--ink:#eaf3f1;--mute:#9db0ae;--mint:#5ef2c2;--sky:#8fc9ff;--lil:#c7b8ff;--ash:#7d8a89;--rose:#ff8a7a;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.shell{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;user-select:none;-webkit-user-select:none}
+.sbar,.island{display:none}
+.app{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(var(--st) + 10px) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.app.fade{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 14px}
+.brand{display:flex;align-items:center;gap:7px;font:700 22px Sora,sans-serif;letter-spacing:-.03em}
+.brand i,.splash i{font-style:normal;color:var(--mint)}
+.hr{display:flex;align-items:center;gap:8px}
+.hr .s{font-size:13px;color:var(--mute);white-space:nowrap}
+.demo{display:flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mint);font:600 13px Inter,sans-serif;cursor:pointer}
+.demo svg{width:16px;height:16px}
+.ttl{font:700 26px Sora,sans-serif;letter-spacing:-.02em;margin:2px 2px 12px;line-height:1.15}
+.hero{border-radius:24px;padding:18px;background:radial-gradient(120% 90% at 100% 0%,#1d4d43 0%,#0f2224 55%,#0c1a1b 100%);margin-bottom:12px}
+.hero .k,.tile .k,.card .k{font-size:13px;color:var(--mute)}
+.hero .v{font:700 clamp(32px,10vw,44px) Sora,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:3px 0 5px;font-variant-numeric:tabular-nums}
+.hero .s{font-size:14px;color:#cfe9e2}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:20px;padding:13px 14px}
+.tile .v{font:700 21px Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:20px;padding:14px 15px;margin-bottom:10px;font-size:15px;line-height:1.45}
+.card .k{margin-bottom:2px}
+.card h4,.ms h4,.goal h4{margin:0 0 4px;font-size:16px;font-weight:600}
+[data-go]{cursor:pointer}
+.bar{height:8px;border-radius:8px;background:#22383a;overflow:hidden;margin:9px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2bbf97,var(--mint));border-radius:8px;transition:width .4s}
+.pct{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pct b{color:var(--mint);font-weight:600}
+.ms{padding:12px 13px;border-radius:18px;background:var(--card);margin-bottom:8px;cursor:pointer;border:1px solid transparent}
+.ms.done{border-color:#1f5a4b}
+.top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.when{font:700 13px Sora,sans-serif;color:var(--mute);white-space:nowrap}
+.ms.done .when{color:var(--mint)}
+.ms p{margin:0;font-size:14.5px;color:#c9d6d4;line-height:1.4}
+.badge{font:600 11.5px Inter,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block;margin-top:6px}
+.b-ok{background:#123d33;color:var(--mint)}.b-vor{background:#15304a;color:var(--sky)}.b-erf{background:#2a2346;color:var(--lil)}
+.more{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #22383a;font-size:14px;color:#d6e2e0;line-height:1.45}
+.more .src{color:var(--sky);margin-top:6px;font-size:13px}
+.open .more{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button,.pre button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true],.pre button[aria-pressed=true]{background:var(--mint);color:#062019;border-color:var(--mint)}
+.tox{padding:12px 13px;background:var(--card);border-radius:18px;margin-bottom:8px;cursor:pointer}
+.tox .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tox b{font:700 18px Sora,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tox .d{font-size:13.5px;color:var(--mute);line-height:1.35}
+.iarc{font:600 11.5px Inter,sans-serif;color:#ffcfc7;background:#3a1f1d;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.cat{font-size:13px;font-weight:600;color:var(--mute);margin:16px 4px 6px}
+.goal{background:var(--card);border-radius:20px;padding:13px 15px;margin-bottom:8px}
+.goal .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.small{font-size:14px;color:var(--mute)}
+.x{background:none;border:0;color:var(--ash);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin:8px 0}
+.form input{font:16px -apple-system,Inter,sans-serif;background:#0c1819;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px;width:100%;user-select:text;-webkit-user-select:text}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.medal{background:var(--card);border-radius:18px;padding:11px 6px;text-align:center;font-size:12.5px;line-height:1.25}
+.medal svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+.medal.off{opacity:.42}
+.task{background:linear-gradient(160deg,#173a35,#122022);border-radius:22px;padding:15px;margin:6px 0 10px}
+.task h4{font:700 20px Sora,sans-serif;margin:6px 0 6px;letter-spacing:-.02em}
+.task p{margin:0;font-size:15px;color:#d6e8e4}
+.ring{width:58%;max-width:200px;aspect-ratio:1;margin:6px auto 12px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 34px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.ring .t small{font:500 12.5px Inter,sans-serif;color:var(--mute)}
+.big{font:600 17px -apple-system,Inter,sans-serif;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--mint);color:#062019;cursor:pointer;margin-bottom:8px}
+.big.alt{background:var(--card2);color:var(--ink)}
+.big:active,.demo:active,.tabs button:active{transform:scale(.97)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px max(8px,var(--sb));background:rgba(9,18,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #182728;flex:none}
+.tabs button{background:none;border:0;color:var(--ash);font:500 10.5px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-selected=true]{color:var(--mint)}
+.toast{position:absolute;left:12px;right:12px;top:calc(var(--st) + 8px);z-index:5;background:#1b3b34;border:1px solid #2e6b5b;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px;transform:translateY(-160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 10px 30px -10px #000}
+.toast.on{transform:none}
+.toast svg{width:42px;height:42px;flex:none}
+.veil{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#0f1c1d;border-radius:26px 26px 0 0;padding:8px 18px max(18px,var(--sb));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px #000}
+.sheet.on{transform:none}
+.grab{width:38px;height:5px;border-radius:3px;background:#2e4446;margin:0 auto 12px}
+.sheet h3{font:700 20px Sora,sans-serif;margin:0;letter-spacing:-.02em}
+.sheet .ro{font:700 20px Sora,sans-serif;color:var(--mint);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pre{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.sheet input[type=range]{width:100%;accent-color:var(--mint);height:44px;margin:4px 0}
+.sheet .note{font-size:12.5px;color:var(--ash);margin:8px 0 0}
+.splash{position:absolute;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;font:700 34px Sora,sans-serif;letter-spacing:-.04em;transition:opacity .45s}
+.splash svg{width:84px;height:84px;animation:pop .7s cubic-bezier(.2,.9,.3,1.3)}
+.splash.gone{opacity:0;pointer-events:none}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.hint{position:absolute;left:12px;right:12px;bottom:calc(max(8px,var(--sb)) + 70px);z-index:7;background:#15304a;color:#dcecff;border-radius:16px;padding:11px 12px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.hint b{color:#fff}
+.hint button{background:none;border:0;color:var(--sky);font-size:20px;min-width:32px;min-height:32px;cursor:pointer;flex:none}
+@media(min-width:620px) and (min-height:620px){
+ body{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#12302b,#050b0c 70%)}
+ .shell{position:relative;inset:auto;width:402px;height:min(874px,calc(100vh - 40px));border-radius:56px;box-shadow:0 0 0 11px #2b3133,0 0 0 12.5px #6e777a,0 40px 80px -20px #000}
+ .sbar{display:flex;justify-content:space-between;align-items:center;padding:17px 32px 0;height:52px;font:600 16px -apple-system,Inter,sans-serif;flex:none}
+ .sbar svg{height:12px}
+ .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:12}
+ .app{padding-top:6px}
+ .toast{top:58px}
+ .tabs{padding-bottom:26px}
+ .sheet{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 40 40"><path d="M5 6v11a8 8 0 0 0 16 0V6" fill="none" stroke="#5ef2c2" stroke-width="5" stroke-linecap="round"/><path d="M19 34V23a8 8 0 0 1 16 0v11" fill="none" stroke="#eaf3f1" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div class="shell" id="shell">
+  <div class="island"></div>
+  <div class="sbar"><span id="clock">9:41</span><svg viewBox="0 0 64 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 4.5a8 8 0 0 1 11 0l-1.4 1.4a6 6 0 0 0-8.2 0zM29.8 7.3a4 4 0 0 1 5.4 0L32.5 10z"/><rect x="42" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="44" y="3" width="13" height="6" rx="1.5"/><rect x="62" y="4" width="2" height="4" rx="1"/></svg></div>
+  <div class="toast" id="toast" role="status"></div>
+  <main class="app" id="app"></main>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <div class="veil" id="veil"></div>
+  <section class="sheet" id="sheet" aria-label="Demo-Steuerung" aria-hidden="true">
+    <div class="grab"></div>
+    <div class="row"><h3>Zeitreise</h3><span class="ro" id="ro"></span></div>
+    <div class="pre" id="presets"></div>
+    <label class="small" for="sl">Feiner einstellen</label>
+    <input type="range" id="sl" min="0" max="1000" value="0">
+    <div class="row"><span class="small">Pflaster oder Kaugummi</span><button class="demo" id="nrt" style="color:var(--ink)">aus</button></div>
+    <p class="note">Nur für die Demo. Beispieldaten: 20 Zigaretten am Tag, 0,34 € pro Stück, 5 Min. pro Zigarette, Stichtag 04.01.2027.</p>
+    <button class="big" id="close" style="margin:12px 0 0">Fertig</button>
+  </section>
+  <div class="hint" id="hint" hidden><div><b>Als Vollbild-App:</b> unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet Unchayn ohne Browserleiste.</div><button id="hintx" aria-label="Hinweis schließen">×</button></div>
+  <div class="splash" id="splash"><svg><use href="#mark"/></svg><span><i>u</i>nchayn</span></div>
+</div>
+
+<script>
+{
+const H=8760, PER_DAY=20, PRICE=0.34, MIN=5;
+const MS=[
+ {h:1,w:"1 Std.",t:"Puls & Blutdruck",d:"Der Puls- und Blutdruckschub der letzten Zigarette klingt ab.",x:"Jede Zigarette treibt den Puls um 10–20 Schläge hoch und den Blutdruck um 5–10 mmHg. Ohne Nachschub fährt dein Kreislauf herunter.",s:"Benowitz et al. 1988",v:"vor"},
+ {h:12,w:"12 Std.",t:"Nikotin",d:"Das Nikotin ist fast vollständig aus deinem Blut.",x:"Nikotin hat eine Halbwertszeit von etwa 2 Stunden: Alle 2 Stunden halbiert sich die Menge. Nach rund 12 Stunden ist kaum noch etwas da.",s:"Benowitz, NCI Monograph 7",v:"ok",nrt:1},
+ {h:24,w:"1 Tag",t:"Kohlenmonoxid",d:"Das CO ist aus deinem Blut. Es transportiert wieder voll Sauerstoff.",x:"CO bindet über 200-mal stärker an den roten Blutfarbstoff als Sauerstoff und blockiert dessen Plätze. Halbwertszeit 4–5 Stunden.",s:"StatPearls: Carbon Monoxide Toxicity; ATSDR",v:"ok"},
+ {h:24.01,w:"1 Tag",t:"Du riechst nicht mehr nach Rauch",d:"Atem, Hände und Haare riechen nicht mehr nach Zigarette. Für Kleidung reicht einmal waschen.",x:"Der Geruch kommt von Rauchpartikeln auf Haut, Haaren und Stoff und aus dem Atem. Ohne neuen Rauch ist er schnell weg. Andere merken das oft vor dir.",s:"Erfahrungswert",v:"erf"},
+ {h:72,w:"3 Tage",t:"Die härtesten Tage",d:"Die ersten 3 Tage sind die schwersten. Ab jetzt wird es leichter.",x:"Der Entzug ist in der ersten Woche am stärksten. Danach wird es Woche für Woche leichter.",s:"NHS; Hughes 2007",v:"ok"},
+ {h:72.01,w:"3 Tage",t:"Geschmack & Geruch wachen auf",d:"Viele merken jetzt schon: Essen schmeckt intensiver, Gerüche werden klarer.",x:"Messbar ist es in Studien ab etwa 2 Wochen. Viele spüren den Unterschied aber schon nach wenigen Tagen, und er wird über Monate stärker.",s:"Erfahrungswert; Chéruel et al. 2017",v:"erf"},
+ {h:168,w:"1 Woche",t:"Cotinin",d:"Auch Cotinin, das Abbauprodukt von Nikotin, ist praktisch verschwunden.",x:"Cotinin entsteht, wenn die Leber Nikotin abbaut. Es bleibt viel länger im Körper als Nikotin selbst (Halbwertszeit ca. 16 Std.) und wird deshalb in Tests genutzt, um Rauchen nachzuweisen. Ist es weg, ist dein Körper nikotinfrei.",s:"Benowitz et al., SRNT 2020",v:"vor",nrt:1},
+ {h:336,w:"2 Wo.",t:"Geschmack messbar besser",d:"Jetzt ist es auch in Studien messbar: Deine Zungenspitze schmeckt besser.",x:"Die Geschmacksknospen erneuern sich ständig. Ohne Rauch wachsen sie ungestört nach, zuerst an der Zungenspitze, nach 2 Monaten auch hinten.",s:"Chéruel et al., Tob Induc Dis 2017",v:"ok"},
+ {h:672,w:"4 Wo.",t:"Entzug vorbei",d:"Die meisten Entzugssymptome sind jetzt abgeklungen.",x:"Gereiztheit, Unruhe, schlechter Schlaf und Konzentrationsprobleme halten meist 2–4 Wochen. Der Appetit kann länger erhöht bleiben.",s:"Hughes, Nicotine Tob Res 2007",v:"ok"},
+ {h:1008,w:"6 Wo.",t:"Husten-Phase vorbei",d:"Der Husten der ersten Wochen ist meist abgeklungen.",x:"Die Atemwege fangen an aufzuräumen und befördern Schleim nach oben. Darum hustet man in den ersten Wochen oft erst mehr. Länger als 4 Wochen: ärztlich abklären lassen.",s:"Ussher et al., Tobacco Control 2003",v:"ok"},
+ {h:H,w:"1 Jahr",t:"Gefäße & Lunge",d:"Deine Gefäße arbeiten messbar besser. Deine Lunge altert ab jetzt nur noch halb so schnell.",x:"Die Lungenfunktion legt im ersten Jahr ein Stück zu (ca. 47 ml). Wichtiger: Der jährliche Verlust halbiert sich, 31 statt 62 ml pro Jahr.",s:"Johnson et al., JACC 2010; Scanlon et al. 2000",v:"ok"},
+ {h:2*H,w:"2–5 J.",t:"Schlaganfall",d:"Dein Schlaganfallrisiko ist stark gesunken und kann sich dem eines Nie-Rauchers annähern.",x:"Gut belegt für Frauen und gemischte Gruppen. Für männliche Starkraucher ist die Datenlage dünner.",s:"Kawachi et al., JAMA 1993",v:"vor"},
+ {h:5*H,w:"5 Jahre",t:"Herz & Lungenkrebs",d:"Herz-Kreislauf- und Lungenkrebsrisiko liegen rund 40 % unter dem eines Weiterrauchers.",x:"Gemessen an ehemaligen Starkrauchern über Jahrzehnte (Framingham-Studie). Es sinkt danach weiter.",s:"Duncan et al., JAMA 2019; Tindle et al., JNCI 2018",v:"ok"},
+ {h:10*H,w:"10 J.",t:"Lungenkrebs halbiert",d:"Dein Lungenkrebsrisiko ist etwa halb so hoch wie beim Weiterrauchen, und es sinkt weiter.",x:"Je nach Studie nach 10–15 Jahren. Gilt im Vergleich zum Weiterrauchen.",s:"US Surgeon General 2020",v:"ok"}
+];
+const BADGE={ok:["b-ok","belegt"],vor:["b-vor","vorsichtig formuliert"],erf:["b-erf","Erfahrungswert"]};
+const V="Verron et al. 2018, ISO, 22 Marken (Mitte der Spanne)";
+const G=[
+ ["Die großen Drei","Teer",9e6,"Klebriges Kondensat aus Tausenden Stoffen. Setzt sich in Atemwegen und Lunge ab und trägt die meisten Krebsstoffe.","entsteht beim Verbrennen von Tabak","Tabakrauch: 1",V],
+ ["Die großen Drei","Kohlenmonoxid",9e6,"Bindet über 200-mal stärker ans Blut als Sauerstoff. Dein Herz muss mehr arbeiten.","Autoabgase, defekte Gasthermen","nicht bewertet",V+"; ATSDR"],
+ ["Die großen Drei","Nikotin",1e6,"Macht abhängig, treibt Puls und Blutdruck hoch, verengt die Gefäße.","früher als Insektizid eingesetzt","nicht bewertet","Benowitz: ca. 1 mg aufgenommen pro Zigarette"],
+ ["Reizgase & Aldehyde","Acetaldehyd",590e3,"Reizt die Atemwege, gilt als möglicherweise krebserregend.","entsteht auch beim Abbau von Alkohol","2B",V],
+ ["Reizgase & Aldehyde","Aceton",267e3,"Reizt Augen und Atemwege.","Nagellackentferner","nicht bewertet",V],
+ ["Reizgase & Aldehyde","Blausäure",125e3,"Hemmt, dass deine Zellen Sauerstoff nutzen können.","früher als Begasungsmittel gegen Schädlinge","nicht bewertet",V],
+ ["Reizgase & Aldehyde","Acrolein",55e3,"Starker Reizstoff, lähmt die Flimmerhärchen, die deine Lunge reinigen.","Dunst von überhitztem Frittierfett","2A",V],
+ ["Reizgase & Aldehyde","Formaldehyd",17e3,"Reizt Augen, Nase und Atemwege. Krebserregend.","Kleber in Spanplatten, Konservierungsmittel","1",V],
+ ["Reizgase & Aldehyde","Crotonaldehyd",16e3,"Starker Reizstoff für die Atemwege.","Industrie-Zwischenprodukt","2B",V],
+ ["Reizgase & Aldehyde","Ammoniak",12e3,"Reizt Augen und Atemwege.","Reinigungsmittel","nicht bewertet",V],
+ ["Reizgase & Aldehyde","Phenol",12e3,"Reizt die Schleimhäute.","früher als Desinfektionsmittel","3",V],
+ ["Krebserzeugend","Isopren",365e3,"Gilt als möglicherweise krebserregend.","Grundstoff für Synthesekautschuk","2B",V],
+ ["Krebserzeugend","Toluol",54e3,"Wirkt auf das Nervensystem.","Lösungsmittel in Farben und Verdünnern","3",V],
+ ["Krebserzeugend","Brenzcatechin",39e3,"Gilt als möglicherweise krebserregend.","Ausgangsstoff in der Chemie","2B",V],
+ ["Krebserzeugend","1,3-Butadien",34e3,"Krebserregend, wird mit Blutkrebs in Verbindung gebracht.","Rohstoff für Synthesekautschuk","1",V],
+ ["Krebserzeugend","Benzol",32e3,"Krebserregend, kann Leukämie auslösen.","Benzin und Autoabgase","1",V],
+ ["Krebserzeugend","Acrylnitril",11e3,"Krebserregend, seit 2024 in der höchsten Stufe.","Kunststoffherstellung","1",V],
+ ["Krebserzeugend","Ethylenoxid",10e3,"Krebserregend, schädigt das Erbgut.","Sterilisieren von Medizinprodukten","1",V],
+ ["Krebserzeugend","Styrol",6e3,"Wahrscheinlich krebserregend.","Ausgangsstoff für Styropor","2A",V],
+ ["Krebserzeugend","Naphthalin",330,"Möglicherweise krebserregend.","Mottenkugeln","2B","Vu et al. 2015, ISO-Median"],
+ ["Krebserzeugend","NNN",80,"Tabaktypischer Krebsstoff, vor allem für Speiseröhre und Mund.","kommt praktisch nur in Tabak vor","1","Edwards et al. 2017, ISO-Median"],
+ ["Krebserzeugend","NNK",55,"Tabaktypischer Krebsstoff, vor allem für die Lunge.","kommt praktisch nur in Tabak vor","1","Edwards et al. 2017, ISO-Median"],
+ ["Krebserzeugend","Benzo[a]pyren",10,"Schädigt das Erbgut der Lungenzellen. Leitsubstanz für Krebsstoffe im Rauch.","Grillkruste, Ruß","1","Vu et al. 2015, ISO-Median"],
+ ["Krebserzeugend","4-Aminobiphenyl",2,"Krebserregend, vor allem für die Blase.","früher in der Farbstoffherstellung","1","IARC-Zusammenstellung, 0,3–5,6 ng (unsicher)"],
+ ["Metalle & Strahlung","Cadmium",18,"Reichert sich in den Nieren an und bleibt Jahrzehnte im Körper. Schadet Nieren und Knochen.","Metall aus Nickel-Cadmium-Akkus","1","Piadé et al. 2015, ISO-Median; ATSDR"],
+ ["Metalle & Strahlung","Blei",9,"Schadet Nerven, Blut und Kreislauf.","früher in Benzin und Wasserrohren","2A","Pappas et al. 2014, Referenzzigarette"],
+ ["Metalle & Strahlung","Arsen",3,"Krebserregend für Lunge, Blase und Haut.","früher in Holzschutzmitteln","1","Pappas et al. 2014, abgeleitet aus <0,5–5,8 ng"],
+ ["Metalle & Strahlung","Polonium-210",-5,"Radioaktiver Alphastrahler. Lagert sich in der Lunge ab und bestrahlt sie von innen.","gelangt über Phosphatdünger in die Tabakpflanze","1","Zagà et al. 2011, ca. 5 mBq im Rauch (sehr unsicher)"]
+];
+const TASKS=[
+ ["Hände-Power","Drück die Handflächen 20 Sekunden mit voller Kraft gegeneinander, 10 Sekunden locker. 5-mal.","büro haus weg","belegt"],
+ ["Wandsitzen","Rücken an die Wand, Knie im rechten Winkel, 30 Sekunden halten. 3 Runden.","haus büro","belegt"],
+ ["15 Minuten gehen","Raus, zügig gehen, egal wohin. Senkt das Verlangen oft bis zu 50 Minuten lang.","weg haus","belegt"],
+ ["Treppen-Sprint","Zwei Etagen hoch und wieder runter. Das Herz pumpt, der Drang verblasst.","büro haus","Idee"],
+ ["20 Kniebeugen","Langsam runter, schnell hoch. Danach einmal tief durchatmen.","haus","Idee"],
+ ["Box-Atmung","4 Sek. ein, 4 halten, 4 aus, 4 halten. 8 Runden. Merkt keiner im Meeting.","büro haus weg","Idee"],
+ ["Eiswasser","Ein großes Glas kaltes Wasser, langsam, Schluck für Schluck.","büro haus","Idee"],
+ ["Zähne putzen","Frische Minze und Rauch passen nicht zusammen. Dein Mund fühlt sich sauber an, das willst du behalten.","haus","Idee"],
+ ["Kalt erfrischen","Gesicht und Handgelenke 30 Sekunden kalt abwaschen.","büro haus","Idee"],
+ ["5-4-3-2-1","Nenne 5 Dinge, die du siehst, 4, die du hörst, 3, die du fühlst, 2, die du riechst, 1, die du schmeckst.","büro haus weg","Idee"],
+ ["Nachricht schreiben","Schreib jemandem eine Nachricht. Über alles, nur nicht übers Rauchen.","büro haus weg","Idee"],
+ ["Schau auf dein Ziel","Öffne deine Sparziele. Jede nicht gerauchte Zigarette ist 34 Cent näher dran.","büro haus weg","Idee","ziele"],
+ ["Gift-Steckbrief","Lies einen Steckbrief im Gifte-Tab. Danach schmeckt die Idee einer Zigarette anders.","büro haus weg","Idee","gifte"],
+ ["Auslöser notieren","Wo bist du, was war gerade? Kurz aufschreiben. So lernst du deine Muster kennen.","büro haus weg","Idee"],
+ ["Hände beschäftigen","Stift drehen, Gummiband, Schlüsselbund. Die Hände wollen etwas zu tun, gib es ihnen.","büro weg","Idee"],
+ ["3 Minuten aufräumen","Eine Schublade, der Schreibtisch, die Spüle. Wenn du fertig bist, ist der Drang es auch.","haus büro","Idee"],
+ ["Nacken lösen","Kopf langsam nach links, rechts, vorne neigen. Je 20 Sekunden. Schultern fallen lassen.","büro haus weg","Idee"],
+ ["Laut mitsingen","Ein Lied, Kopfhörer rein, mitsummen oder mitsingen. Rauchen und Singen geht nicht gleichzeitig.","haus weg","Idee"]
+];
+const PLACES=[["büro","Arbeit"],["haus","Zuhause"],["weg","Unterwegs"]];
+const MEDALS=[
+ ["1 Std.","Erste Stunde",s=>s.h>=1],["24h","Ein ganzer Tag",s=>s.h>=24],["3T","Gipfel geschafft",s=>s.h>=72],["1W","Eine Woche",s=>s.h>=168],
+ ["1M","Ein Monat",s=>s.h>=730],["100","100 Tage",s=>s.h>=2400],["1J","Ein Jahr frei",s=>s.h>=H],
+ ["1×","Erster Drang besiegt",s=>s.wins>=1],["5×","5 Drang besiegt",s=>s.wins>=5],["25×","25 Drang besiegt",s=>s.wins>=25],
+ ["100€","100 € behalten",s=>money()>=100],["1k€","1.000 € behalten",s=>money()>=1000],["1000","1.000 nicht geraucht",s=>cigs()>=1000],
+ ["5","Gift-Kenner",s=>s.read.length>=5],["Ziel","Erstes Ziel erreicht",s=>s.goals.some(g=>money()>=g.p)]
+];
+const PRE=[["1 Std.",1],["1 Tag",24],["3 Tage",72],["12 Tage",288],["6 Wochen",1008],["3 Monate",2190],["1 Jahr",H],["5 Jahre",5*H]];
+const MAXH=15*H, MINH=0.1;
+let saved={};try{saved=JSON.parse(localStorage.getItem("unchayn-v2")||"{}")}catch(e){}
+const st={h:saved.h??288,tab:"heute",nrt:false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false};
+const save=()=>{try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,h:st.h}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(n,d=0)=>n.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
+const eur=n=>num(n,n<1000?2:0)+" €";
+const cigs=()=>PER_DAY*st.h/24, money=()=>cigs()*PRICE;
+function dur(h){if(h<1)return Math.max(1,Math.round(h*60))+" Min.";if(h<48)return num(h,0)+" Std.";const d=h/24;if(d<60)return Math.round(d)+" Tage";if(d<730)return num(d/30.44,0)+" Monate";return num(d/365,1).replace(",0","")+" Jahre"}
+function heroDur(h){const d=Math.floor(h/24),hh=Math.floor(h%24),mm=Math.floor(h*60%60),ss=Math.floor(h*3600%60);if(d<1)return[hh+" Std. "+mm+" Min.",ss+" Sek."];if(d<365)return[d+(d===1?" Tag":" Tage"),hh+" Std. "+mm+" Min."];const y=Math.floor(d/365);return[y+(y===1?" Jahr":" Jahre"),(d-y*365)+" Tage"]}
+function amt(ng){if(ng<0)return num(-ng*cigs()/1000,1)+" Bq";const x=ng*cigs();if(x<1e3)return num(x,0)+" ng";if(x<1e6)return num(x/1e3,x<1e4?1:0)+" µg";if(x<1e9)return num(x/1e6,x<1e7?1:0)+" mg";if(x<1e12)return num(x/1e9,x<1e10?2:1)+" g";return num(x/1e12,2)+" kg"}
+function per(ng){if(ng<0)return"ca. "+(-ng)+" mBq";if(ng<1e3)return ng+" ng";if(ng<1e6)return num(ng/1e3,0)+" µg";return num(ng/1e6,0)+" mg"}
+const toV=h=>Math.round(1000*Math.log(h/MINH)/Math.log(MAXH/MINH));
+const toH=v=>MINH*Math.pow(MAXH/MINH,v/1000);
+const ms=()=>MS.filter(m=>!(st.nrt&&m.nrt));
+const pctTxt=p=>p>=100?"100 %":num(p,p<10?3:2)+" %";
+const MED=(m,on)=>`<svg viewBox="0 0 60 60"><path d="M18 2h8l4 14 4-14h8l-6 20H24z" fill="${on?"#2bbf97":"#33494b"}"/><circle cx="30" cy="36" r="20" fill="${on?"#f3d37a":"#2a3c3e"}" stroke="${on?"#c9a64a":"#3c5153"}" stroke-width="3"/><text x="30" y="41" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="${m.length>3?11:14}" fill="${on?"#3b2b06":"#7d8a89"}">${m}</text></svg>`;
+const ICON={
+ heute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+ koerper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v7M12 11c-2 1-5 1-6 5s1 5 3 4 3-5 3-9zM12 11c2 1 5 1 6 5s-1 5-3 4-3-5-3-9z"/></svg>',
+ gifte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+ ziele:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="6"/><path d="M9 15l-2 6 5-2 5 2-2-6"/></svg>',
+ sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>'
+};
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
+const TABS=[["heute","Heute"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
+const head=t=>`<div class="hdr"><span class="brand"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo" id="open" aria-label="Zeitreise öffnen">${CLK}${dur(st.h)}</button></span></div>`;
+
+function vHeute(){
+  const c=cigs(),m=money(),min=c*MIN,[a,b]=heroDur(st.h),n=ms().find(x=>x.h>st.h);
+  const p=n?Math.min(100,st.h/n.h*100):100;
+  const won=MEDALS.filter(x=>x[2](st)),last=won[won.length-1];
+  const cough=st.h>=24&&st.h<1008?`<div class="card"><div class="k">Gut zu wissen</div>Mehr Husten in den ersten Wochen ist häufig: Deine Atemwege räumen auf.</div>`:"";
+  return head()+`<div class="ttl">Hallo Jonas</div><div class="hero"><div class="k">Rauchfrei seit</div><div class="v">${a}</div><div class="s">${b} · seit Montag, 04.01.2027</div></div>
+  <div class="tiles">
+   <div class="tile"><div class="k">Geld behalten</div><div class="v">${eur(m)}</div></div>
+   <div class="tile"><div class="k">Rauchzeit zurück</div><div class="v">${min<60?Math.round(min)+" Min.":min<2880?num(min/60,1)+" Std.":num(min/1440,1)+" Tage"}</div></div>
+   <div class="tile"><div class="k">Nicht geraucht</div><div class="v">${num(c,1)}</div></div>
+   <div class="tile"><div class="k">Teer nicht eingeatmet</div><div class="v">${amt(9e6)}</div></div>
+  </div>
+  ${n?`<div class="card" data-go="koerper"><div class="k">Nächster Meilenstein · noch ${dur(n.h-st.h)}</div><h4>${n.t}</h4>${n.d}<div class="bar"><i style="width:${p}%"></i></div><div class="pct"><b>${pctTxt(p)}</b><span>Ziel: ${n.w}</span></div></div>`:`<div class="card"><h4>Alle Meilensteine erreicht</h4>Dein Risiko sinkt weiter mit jedem Jahr.</div>`}
+  ${cough}
+  ${last?`<div class="card" data-go="ziele" style="display:flex;gap:12px;align-items:center"><div style="width:50px;flex:none">${MED(last[0],1)}</div><div><div class="k">Neueste Medaille · ${won.length} von ${MEDALS.length}</div><h4>${last[1]}</h4></div></div>`:""}`;
+}
+function vKoerper(){
+  const list=ms().map(m=>{const done=m.h<=st.h,p=Math.min(100,st.h/m.h*100),[bc,bt]=BADGE[m.v],id="m"+m.h;
+   return `<div class="ms${done?" done":""}${st.open===id?" open":""}" data-o="${id}" role="button" tabindex="0"><div class="top2"><h4>${m.t}</h4><span class="when">${done?"✓ ":""}${m.w}</span></div><p>${m.d}</p>
+   ${done?"":`<div class="bar"><i style="width:${p}%"></i></div><div class="pct"><b>${pctTxt(p)}</b><span>noch ${dur(m.h-st.h)}</span></div>`}
+   <span class="badge ${bc}">${bt}</span><div class="more">${m.x}<div class="src">Quelle: ${m.s}</div></div></div>`}).join("");
+  const W=[["1 Mon.",1.12],["3 Mon.",2.85],["6 Mon.",4.23],["12 Mon.",4.67]];
+  return head()+`<div class="ttl">Dein Körper holt auf</div><p class="small" style="margin:-6px 2px 12px">Tippe auf einen Meilenstein für die Erklärung.</p>${list}
+  <div class="card" style="margin-top:12px"><div class="k">Gewicht, ehrlich eingeordnet</div><h4>Im Schnitt 4–5 kg im ersten Jahr</h4>Manche nehmen gar nicht zu, manche mehr. Dein Herz profitiert trotzdem. Jetzt keine strenge Diät, Bewegung zählt doppelt.
+   ${W.map(([l,k])=>`<div style="display:grid;grid-template-columns:54px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:13px;margin:6px 0"><span>${l}</span><div style="height:10px;border-radius:6px;background:var(--sky);width:${k/4.67*100}%"></div><span style="text-align:right">+${num(k,1)} kg</span></div>`).join("")}
+   <div class="pct"><span>Mittlere Zunahme, Aubin et al., BMJ 2012</span></div></div>`;
+}
+function vGifte(){
+  const c=cigs(),yr=Math.min(100,st.h/H*100),stages=[[24,"1 Tag"],[168,"1 Woche"],[730,"1 Monat"],[H,"1 Jahr"],[5*H,"5 Jahre"]],nx=stages.find(s=>s[0]>st.h);
+  let cat="",out="";
+  G.forEach((g,i)=>{if(g[0]!==cat){cat=g[0];out+=`<div class="cat">${cat}</div>`}const id="g"+i;
+   out+=`<div class="tox${st.open===id?" open":""}" data-o="${id}" data-r="${i}" role="button" tabindex="0"><div class="r"><span style="font-weight:600">${g[1]}</span><b>${amt(g[2])}</b></div><div class="d">${g[3]}</div>
+   <div class="more">Pro Zigarette: <b style="font-size:14px">${per(g[2])}</b> · Krebs-Einstufung (IARC): <span class="iarc">${g[5]}</span><br>Kommt auch vor in: ${g[4]}<div class="src">Quelle Menge: ${g[6]}</div></div></div>`});
+  return head(num(c,0)+" Zig.")+`<div class="ttl">Nicht eingeatmet</div>
+  <div class="hero"><div class="k">Schadstoffe, die nicht in deine Lunge kamen</div><div class="v">${amt(9e6+9e6+1e6+1.6e6)}</div><div class="s">Teer, CO, Nikotin und 25 weitere Stoffe</div>
+   ${nx?`<div class="bar"><i style="width:${Math.min(100,st.h/nx[0]*100)}%"></i></div><div class="pct" style="color:#cfe9e2"><b>${pctTxt(Math.min(100,st.h/nx[0]*100))}</b><span>bis zur Stufe „${nx[1]}“</span></div>`:""}
+   <div class="pct" style="color:#cfe9e2;margin-top:4px"><span>${pctTxt(yr)} einer ganzen Jahresmenge</span></div></div>
+  <div class="card"><div class="k">So ist das gerechnet</div>Labormessung pro Zigarette nach ISO-Norm. Beim echten Rauchen ist es meist 2–3-mal mehr. Tippe einen Stoff für den Steckbrief.</div>
+  ${out}<div class="card" style="margin-top:10px"><div class="k">Insgesamt</div>Im Rauch stecken je nach Zählung 4.800 bis über 7.000 Stoffe, rund 70 bis 90 davon gelten als krebserregend.</div>`;
+}
+function vZiele(){
+  const m=money(),day=PER_DAY*PRICE;
+  const goals=st.goals.map((g,i)=>{const p=Math.min(100,m/g.p*100);return `<div class="goal"><div class="r"><h4>${esc(g.n)}</h4><span style="display:flex;align-items:center;gap:2px"><span class="small" style="white-space:nowrap">${eur(g.p)}</span><button class="x" data-del="${i}" aria-label="Ziel entfernen">×</button></span></div><div class="bar"><i style="width:${p}%"></i></div><div class="pct"><b>${pctTxt(p)}</b><span>${p>=100?"Geschafft. Gönn es dir!":"noch "+Math.ceil((g.p-m)/day)+" Tage"}</span></div></div>`}).join("");
+  const form=st.adding?`<form class="form" id="gf"><input id="gn" placeholder="Was wünschst du dir?" maxlength="40" required><input id="gp" type="number" inputmode="numeric" min="1" step="1" placeholder="€" required><button class="big" style="grid-column:1/-1;margin:0">Ziel speichern</button></form>`:`<button class="big alt" id="add">+ Ziel hinzufügen</button>`;
+  return head(eur(m))+`<div class="ttl">Deine Ziele</div><p class="small" style="margin:-4px 2px 12px">Alle Ziele wachsen gleichzeitig aus deinem behaltenen Geld. Tipp: Leg jeden Tag ${eur(day)} wirklich zur Seite.</p>${goals}${form}
+  <div class="ttl" style="margin-top:20px">Medaillen</div><div class="medals">${MEDALS.map(x=>{const on=x[2](st);return `<div class="medal${on?"":" off"}">${MED(x[0],on)}${x[1]}</div>`}).join("")}</div>`;
+}
+function pool(){return TASKS.map((t,i)=>i).filter(i=>TASKS[i][2].includes(st.place))}
+function vSos(){
+  if(st.task<0||!pool().includes(st.task)){const p=pool();st.task=p[Math.floor(Math.random()*p.length)]}
+  const t=TASKS[st.task],tot=180,left=st.run?st.left:tot,C=2*Math.PI*44,off=C*(1-left/tot);
+  return head(st.wins+"× besiegt")+`<div class="ttl">Verlangen? Mach was draus.</div>
+  <div class="chips">${PLACES.map(([k,l])=>`<button data-pl="${k}" aria-pressed="${st.place===k}">${l}</button>`).join("")}</div>
+  <div class="task"><span class="badge ${t[3]==="belegt"?"b-ok":"b-erf"}">${t[3]==="belegt"?"hilft laut Studien":"Idee"}</span><h4>${t[0]}</h4><p>${t[1]}</p>${t[4]?`<button class="big alt" style="margin:10px 0 0;min-height:42px" data-go="${t[4]}">Öffnen</button>`:""}</div>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1c3133" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--mint)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div class="t"><span>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</span><small>${st.run?"der Drang ebbt ab":"meist in 3–5 Min. vorbei"}</small></div></div>
+  ${st.run?`<button class="big" id="won">Geschafft, Drang besiegt</button>`:`<button class="big" id="go">Los, ich mach das jetzt</button>`}
+  <button class="big alt" id="shuffle">Andere Aufgabe</button>`;
+}
+const VIEW={heute:vHeute,koerper:vKoerper,gifte:vGifte,ziele:vZiele,sos:vSos};
+function toast(m){const t=$("toast");t.innerHTML=MED(m[0],1)+`<div><b>Neue Medaille</b><br>${m[1]}</div>`;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),2600)}
+function checkMedals(quiet){MEDALS.forEach(m=>{if(m[2](st)&&!st.got.includes(m[1])){st.got.push(m[1]);if(!quiet)toast(m)}})}
+function render(){
+  const a=$("app"),y=a.scrollTop;
+  a.innerHTML=VIEW[st.tab]();a.scrollTop=y;
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${st.tab===k}" data-t="${k}">${ICON[k]}${l}</button>`).join("");
+  $("ro").textContent=dur(st.h);
+  if(document.activeElement!==$("sl"))$("sl").value=toV(st.h);
+  $("presets").innerHTML=PRE.map(([l,h])=>`<button data-h="${h}" aria-pressed="${Math.abs(st.h-h)<0.02}">${l}</button>`).join("");
+  $("nrt").setAttribute("aria-pressed",st.nrt);$("nrt").textContent=st.nrt?"an":"aus";
+}
+function go(tab){st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
+function sheet(on){st.sheet=on;$("sheet").classList.toggle("on",on);$("veil").classList.toggle("on",on);$("sheet").setAttribute("aria-hidden",!on);if(!on)save()}
+function win(){st.run=false;st.wins++;save();checkMedals();render()}
+function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+setInterval(()=>{
+  st.h+=1/3600;tick();
+  if(st.run){st.left--;if(st.left<=0){win();return}}
+  checkMedals();
+  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf"))return;
+  render();
+},1000);
+document.addEventListener("click",e=>{
+  const q=s=>e.target.closest(s);let el;
+  if(q("#open")){sheet(true);return}
+  if(q("#close")||q("#veil")){sheet(false);return}
+  if(q("#hintx")){$("hint").hidden=true;try{localStorage.setItem("unchayn-hint","1")}catch(_){}return}
+  if(el=q("[data-t]")){if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
+  if(el=q("[data-go]")){go(el.dataset.go);return}
+  if(el=q("[data-h]")){st.h=+el.dataset.h;checkMedals(true);render();return}
+  if(el=q("[data-pl]")){st.place=el.dataset.pl;st.task=-1;render();return}
+  if(el=q("[data-del]")){st.goals.splice(+el.dataset.del,1);save();render();return}
+  if(el=q("[data-o]")){const id=el.dataset.o;st.open=st.open===id?"":id;if(el.dataset.r!==undefined&&!st.read.includes(+el.dataset.r)){st.read.push(+el.dataset.r);save();checkMedals()}render();return}
+  if(q("#nrt")){st.nrt=!st.nrt;render();return}
+  if(q("#add")){st.adding=true;render();setTimeout(()=>$("gn")&&$("gn").focus(),0);return}
+  if(q("#go")){st.run=true;st.left=180;render();return}
+  if(q("#won")){win();return}
+  if(q("#shuffle")){const p=pool().filter(i=>i!==st.task);st.task=p[Math.floor(Math.random()*p.length)];render();return}
+});
+document.addEventListener("submit",e=>{if(e.target.id!=="gf")return;e.preventDefault();const n=$("gn").value.trim(),p=+$("gp").value;if(n&&p>0){st.goals.push({n,p});save()}st.adding=false;document.activeElement.blur();render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
+$("sl").addEventListener("input",e=>{st.h=toH(+e.target.value);checkMedals(true);render()});
+/* Wischen nach unten schließt das Zeitreise-Menü */
+let sy=null;$("sheet").addEventListener("touchstart",e=>{if(e.target.type!=="range")sy=e.touches[0].clientY},{passive:true});
+$("sheet").addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true});
+/* Home-Bildschirm-Symbol zur Laufzeit zeichnen */
+try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),g=x.createRadialGradient(180,0,10,180,0,230);g.addColorStop(0,"#1d4d43");g.addColorStop(.7,"#0b1819");x.fillStyle=g;x.fillRect(0,0,180,180);x.translate(30,30);x.scale(3,3);x.lineWidth=5;x.lineCap="round";x.strokeStyle="#5ef2c2";x.stroke(new Path2D("M5 6v11a8 8 0 0 0 16 0V6"));x.strokeStyle="#eaf3f1";x.stroke(new Path2D("M19 34V23a8 8 0 0 1 16 0v11"));const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
+/* Hinweis für Safari, solange die Seite nicht vom Home-Bildschirm kommt */
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+let seen=false;try{seen=!!localStorage.getItem("unchayn-hint")}catch(e){}
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+if(ios&&!framed&&!navigator.standalone&&!seen)$("hint").hidden=false;
+tick();checkMedals(true);render();
+setTimeout(()=>$("splash").classList.add("gone"),900);
+}
+</script>
+</body>
+</html>
