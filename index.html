@@ -111,6 +111,27 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .pre{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
 .sheet input[type=range]{width:100%;accent-color:var(--mint);height:44px;margin:4px 0}
 .sheet .note{font-size:12.5px;color:var(--ash);margin:8px 0 0}
+.sheet{max-height:92%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #1c2f31;margin-top:10px}
+.opt b{font-weight:600}
+.sw{width:51px;height:31px;border-radius:16px;background:#2a3c3e;border:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0006;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--mint)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+#ttc{transition:opacity .2s}
+#ttc.off{opacity:.35;pointer-events:none}
+.f{display:grid;gap:5px;margin-top:12px}
+.f label{font-size:13px;color:var(--mute)}
+.f input{font:16px -apple-system,Inter,sans-serif;background:#0c1819;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px;width:100%;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.calc{margin-top:12px;background:#122022;border-radius:14px;padding:10px 12px;font-size:14px;color:#cfe9e2;font-variant-numeric:tabular-nums}
+.calc b{color:var(--mint);font-weight:600}
+.gear{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.gear svg{width:18px;height:18px}
+.demo.tt{color:var(--lil);border-color:#4a3f7a;background:#1c1830}
+.danger{background:none;border:1px solid #4a2a27;color:var(--rose);font:600 15px -apple-system,Inter,sans-serif;width:100%;min-height:46px;border-radius:14px;margin-top:14px;cursor:pointer}
+@media(max-width:380px){.hr .s{display:none}}
 .splash{position:absolute;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;font:700 34px Sora,sans-serif;letter-spacing:-.04em;transition:opacity .45s}
 .splash svg{width:84px;height:84px;animation:pop .7s cubic-bezier(.2,.9,.3,1.3)}
 .splash.gone{opacity:0;pointer-events:none}
@@ -143,19 +164,41 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   <section class="sheet" id="sheet" aria-label="Demo-Steuerung" aria-hidden="true">
     <div class="grab"></div>
     <div class="row"><h3>Zeitreise</h3><span class="ro" id="ro"></span></div>
-    <div class="pre" id="presets"></div>
-    <label class="small" for="sl">Feiner einstellen</label>
-    <input type="range" id="sl" min="0" max="1000" value="0">
-    <div class="row"><span class="small">Pflaster oder Kaugummi</span><button class="demo" id="nrt" style="color:var(--ink)">aus</button></div>
-    <p class="note">Nur für die Demo. Beispieldaten: 20 Zigaretten am Tag, 0,34 € pro Stück, 5 Min. pro Zigarette, Stichtag 04.01.2027.</p>
-    <button class="big" id="close" style="margin:12px 0 0">Fertig</button>
+    <div class="opt"><div><b>Zeitreise aktiv</b><div class="small" id="ttsub"></div></div><button class="sw" id="tt" role="switch" aria-checked="false" aria-label="Zeitreise aktiv"></button></div>
+    <div id="ttc">
+      <div class="pre" id="presets"></div>
+      <label class="small" for="sl">Feiner einstellen</label>
+      <input type="range" id="sl" min="0" max="1000" value="0">
+    </div>
+    <p class="note">Nur für die Demo. Die Zeitreise ändert nichts an deinen Einstellungen.</p>
+    <button class="big" data-close style="margin:12px 0 0">Fertig</button>
+  </section>
+  <section class="sheet" id="set" aria-label="Einstellungen" aria-hidden="true">
+    <div class="grab"></div>
+    <h3>Einstellungen</h3>
+    <div class="f"><label for="c-name">Dein Name</label><input id="c-name" data-c="name" maxlength="24" autocomplete="off"></div>
+    <div class="f"><label for="c-start">Letzte Zigarette</label><input id="c-start" data-c="start" type="datetime-local"></div>
+    <div class="two">
+      <div class="f"><label for="c-perDay">Zigaretten pro Tag</label><input id="c-perDay" data-c="perDay" type="number" inputmode="numeric" min="1" max="100"></div>
+      <div class="f"><label for="c-mins">Minuten pro Zigarette</label><input id="c-mins" data-c="mins" type="number" inputmode="numeric" min="1" max="30"></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="c-pack">Packungsgröße</label><input id="c-pack" data-c="pack" type="number" inputmode="numeric" min="1" max="200"></div>
+      <div class="f"><label for="c-price">Packungspreis in €</label><input id="c-price" data-c="price" type="number" inputmode="decimal" min="0" step="0.01"></div>
+    </div>
+    <div class="f"><label for="c-brand">Marke</label><input id="c-brand" data-c="brand" maxlength="30" autocomplete="off" placeholder="optional"></div>
+    <div class="calc" id="calc"></div>
+    <div class="opt"><div><b>Nikotinersatz</b><div class="small">Pflaster oder Kaugummi: Nikotin-Meilensteine werden ausgeblendet</div></div><button class="sw" id="nrt" role="switch" aria-checked="false" aria-label="Nikotinersatz"></button></div>
+    <button class="danger" id="reset">Alles zurücksetzen</button>
+    <button class="big" data-close style="margin:12px 0 0">Fertig</button>
   </section>
   <div class="splash" id="splash"><svg><use href="#mark"/></svg><span><i>u</i>nchayn</span></div>
 </div>
 
 <script>
 {
-const H=8760, PER_DAY=20, PRICE=0.34, MIN=5;
+const H=8760;
+let PER_DAY=20, PRICE=0.34, MIN=5;
 const MS=[
  {h:1,w:"1 Std.",t:"Puls & Blutdruck",d:"Der Puls- und Blutdruckschub der letzten Zigarette klingt ab.",x:"Jede Zigarette treibt den Puls um 10–20 Schläge hoch und den Blutdruck um 5–10 mmHg. Ohne Nachschub fährt dein Kreislauf herunter.",s:"Benowitz et al. 1988",v:"vor"},
  {h:12,w:"12 Std.",t:"Nikotin",d:"Das Nikotin ist fast vollständig aus deinem Blut.",x:"Nikotin hat eine Halbwertszeit von etwa 2 Stunden: Alle 2 Stunden halbiert sich die Menge. Nach rund 12 Stunden ist kaum noch etwas da.",s:"Benowitz, NCI Monograph 7",v:"ok",nrt:1},
@@ -216,7 +259,7 @@ const TASKS=[
  ["Kalt erfrischen","Gesicht und Handgelenke 30 Sekunden kalt abwaschen.","büro haus","Idee"],
  ["5-4-3-2-1","Nenne 5 Dinge, die du siehst, 4, die du hörst, 3, die du fühlst, 2, die du riechst, 1, die du schmeckst.","büro haus weg","Idee"],
  ["Nachricht schreiben","Schreib jemandem eine Nachricht. Über alles, nur nicht übers Rauchen.","büro haus weg","Idee"],
- ["Schau auf dein Ziel","Öffne deine Sparziele. Jede nicht gerauchte Zigarette ist 34 Cent näher dran.","büro haus weg","Idee","ziele"],
+ ["Schau auf dein Ziel","Öffne deine Sparziele. Jede nicht gerauchte Zigarette bringt dich {c} näher dran.","büro haus weg","Idee","ziele"],
  ["Gift-Steckbrief","Lies einen Steckbrief im Gifte-Tab. Danach schmeckt die Idee einer Zigarette anders.","büro haus weg","Idee","gifte"],
  ["Auslöser notieren","Wo bist du, was war gerade? Kurz aufschreiben. So lernst du deine Muster kennen.","büro haus weg","Idee"],
  ["Hände beschäftigen","Stift drehen, Gummiband, Schlüsselbund. Die Hände wollen etwas zu tun, gib es ihnen.","büro weg","Idee"],
@@ -235,8 +278,18 @@ const MEDALS=[
 const PRE=[["1 Std.",1],["1 Tag",24],["3 Tage",72],["12 Tage",288],["6 Wochen",1008],["3 Monate",2190],["1 Jahr",H],["5 Jahre",5*H]];
 const MAXH=15*H, MINH=0.1;
 let saved={};try{saved=JSON.parse(localStorage.getItem("unchayn-v2")||"{}")}catch(e){}
-const st={h:saved.h??288,tab:"heute",nrt:false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false};
-const save=()=>{try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,h:st.h}))}catch(e){}};
+const DEF={name:"Jonas",start:"2027-01-04T08:00",perDay:20,mins:5,pack:20,price:6.8,brand:""};
+const cfg=Object.assign({},DEF,saved.cfg||{});
+const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false};
+const save=()=>{try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg}))}catch(e){}};
+function applyCfg(){PER_DAY=Math.max(0,+cfg.perDay||0);MIN=Math.max(0,+cfg.mins||0);PRICE=Math.max(0,+cfg.price||0)/Math.max(1,+cfg.pack||1)}
+function startDate(){const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(cfg.start||"");return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):new Date()}
+const realH=()=>(Date.now()-startDate())/36e5;
+const pre=()=>!st.tt&&realH()<0;
+function sync(){st.h=st.tt?st.th:Math.max(0,realH())}
+const shown=()=>st.tt?new Date(Date.now()-st.th*36e5):startDate();
+const dLong=d=>d.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});
+const tLong=d=>d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(n,d=0)=>n.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -260,14 +313,22 @@ const ICON={
 };
 const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
 const TABS=[["heute","Heute"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
-const head=t=>`<div class="hdr"><span class="brand"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo" id="open" aria-label="Zeitreise öffnen">${CLK}${dur(st.h)}</button></span></div>`;
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+const head=t=>`<div class="hdr"><span class="brand"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo${st.tt?" tt":""}" id="open" aria-label="Zeitreise öffnen">${CLK}${st.tt?dur(st.h):pre()?"Stichtag":dur(st.h)}</button><button class="gear" id="cfg" aria-label="Einstellungen">${GEAR}</button></span></div>`;
 
 function vHeute(){
   const c=cigs(),m=money(),min=c*MIN,[a,b]=heroDur(st.h),n=ms().find(x=>x.h>st.h);
   const p=n?Math.min(100,st.h/n.h*100):100;
   const won=MEDALS.filter(x=>x[2](st)),last=won[won.length-1];
   const cough=st.h>=24&&st.h<1008?`<div class="card"><div class="k">Gut zu wissen</div>Mehr Husten in den ersten Wochen ist häufig: Deine Atemwege räumen auf.</div>`:"";
-  return head()+`<div class="ttl">Hallo Jonas</div><div class="hero"><div class="k">Rauchfrei seit</div><div class="v">${a}</div><div class="s">${b} · seit Montag, 04.01.2027</div></div>
+  const hi=`<div class="ttl">Hallo${cfg.name.trim()?" "+esc(cfg.name.trim()):""}</div>`;
+  if(pre()){const left=-realH(),sd=startDate(),dd=Math.floor(left/24),hh=Math.floor(left%24),day=PER_DAY*PRICE;
+   return head()+hi+`<div class="hero"><div class="k">Dein Rauchstopp beginnt in</div><div class="v">${dd>0?dd+(dd===1?" Tag":" Tage"):hh+" Std. "+Math.floor(left*60%60)+" Min."}</div><div class="s">${dd>0?hh+" Std. · ":""}${dLong(sd)}, ${tLong(sd)} Uhr</div></div>
+   <div class="tiles"><div class="tile"><div class="k">Ab dann pro Tag</div><div class="v">${eur(day)}</div></div><div class="tile"><div class="k">Ab dann pro Jahr</div><div class="v">${eur(day*365)}</div></div>
+   <div class="tile"><div class="k">Zeit zurück pro Tag</div><div class="v">${MIN*PER_DAY<60?MIN*PER_DAY+" Min.":num(MIN*PER_DAY/60,1)+" Std."}</div></div><div class="tile"><div class="k">Zigaretten im Jahr</div><div class="v">${num(PER_DAY*365,0)}</div></div></div>
+   <div class="card"><div class="k">Bis dahin</div><h4>Du bereitest dich vor</h4>Leg dir einen Plan für die ersten 3 Tage zurecht, die sind am härtesten. Der SOS-Tab hat Aufgaben für jeden Drang.</div>
+   <div class="card" data-open-tt><div class="k">Neugierig?</div><h4>Schau mit der Zeitreise voraus</h4>Oben auf den Uhr-Knopf tippen und die Zeitreise einschalten. Dann siehst du, wie es in ein paar Tagen aussieht.</div>`}
+  return head()+hi+`<div class="hero"><div class="k">${st.tt?"Rauchfrei seit (Zeitreise)":"Rauchfrei seit"}</div><div class="v">${a}</div><div class="s">${b} · seit ${dLong(shown())}</div></div>
   <div class="tiles">
    <div class="tile"><div class="k">Geld behalten</div><div class="v">${eur(m)}</div></div>
    <div class="tile"><div class="k">Rauchzeit zurück</div><div class="v">${min<60?Math.round(min)+" Min.":min<2880?num(min/60,1)+" Std.":num(min/1440,1)+" Tage"}</div></div>
@@ -299,7 +360,7 @@ function vGifte(){
   <div class="hero"><div class="k">Schadstoffe, die nicht in deine Lunge kamen</div><div class="v">${amt(9e6+9e6+1e6+1.6e6)}</div><div class="s">Teer, CO, Nikotin und 25 weitere Stoffe</div>
    ${nx?`<div class="bar"><i style="width:${Math.min(100,st.h/nx[0]*100)}%"></i></div><div class="pct" style="color:#cfe9e2"><b>${pctTxt(Math.min(100,st.h/nx[0]*100))}</b><span>bis zur Stufe „${nx[1]}“</span></div>`:""}
    <div class="pct" style="color:#cfe9e2;margin-top:4px"><span>${pctTxt(yr)} einer ganzen Jahresmenge</span></div></div>
-  <div class="card"><div class="k">So ist das gerechnet</div>Labormessung pro Zigarette nach ISO-Norm. Beim echten Rauchen ist es meist 2–3-mal mehr. Tippe einen Stoff für den Steckbrief.</div>
+  <div class="card"><div class="k">So ist das gerechnet</div>Labormessung pro Zigarette nach ISO-Norm, Mittel aus 22 Marken${cfg.brand.trim()?", nicht speziell für "+esc(cfg.brand.trim()):""}. Beim echten Rauchen ist es meist 2–3-mal mehr. Tippe einen Stoff für den Steckbrief.</div>
   ${out}<div class="card" style="margin-top:10px"><div class="k">Insgesamt</div>Im Rauch stecken je nach Zählung 4.800 bis über 7.000 Stoffe, rund 70 bis 90 davon gelten als krebserregend.</div>`;
 }
 function vZiele(){
@@ -315,7 +376,7 @@ function vSos(){
   const t=TASKS[st.task],tot=180,left=st.run?st.left:tot,C=2*Math.PI*44,off=C*(1-left/tot);
   return head(st.wins+"× besiegt")+`<div class="ttl">Verlangen? Mach was draus.</div>
   <div class="chips">${PLACES.map(([k,l])=>`<button data-pl="${k}" aria-pressed="${st.place===k}">${l}</button>`).join("")}</div>
-  <div class="task"><span class="badge ${t[3]==="belegt"?"b-ok":"b-erf"}">${t[3]==="belegt"?"hilft laut Studien":"Idee"}</span><h4>${t[0]}</h4><p>${t[1]}</p>${t[4]?`<button class="big alt" style="margin:10px 0 0;min-height:42px" data-go="${t[4]}">Öffnen</button>`:""}</div>
+  <div class="task"><span class="badge ${t[3]==="belegt"?"b-ok":"b-erf"}">${t[3]==="belegt"?"hilft laut Studien":"Idee"}</span><h4>${t[0]}</h4><p>${t[1].replace("{c}",PRICE<1?num(PRICE*100,0)+" Cent":eur(PRICE))}</p>${t[4]?`<button class="big alt" style="margin:10px 0 0;min-height:42px" data-go="${t[4]}">Öffnen</button>`:""}</div>
   <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1c3133" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--mint)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div class="t"><span>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</span><small>${st.run?"der Drang ebbt ab":"meist in 3–5 Min. vorbei"}</small></div></div>
   ${st.run?`<button class="big" id="won">Geschafft, Drang besiegt</button>`:`<button class="big" id="go">Los, ich mach das jetzt</button>`}
   <button class="big alt" id="shuffle">Andere Aufgabe</button>`;
@@ -330,14 +391,21 @@ function render(){
   $("ro").textContent=dur(st.h);
   if(document.activeElement!==$("sl"))$("sl").value=toV(st.h);
   $("presets").innerHTML=PRE.map(([l,h])=>`<button data-h="${h}" aria-pressed="${Math.abs(st.h-h)<0.02}">${l}</button>`).join("");
-  $("nrt").setAttribute("aria-pressed",st.nrt);$("nrt").textContent=st.nrt?"an":"aus";
+  $("nrt").setAttribute("aria-checked",st.nrt);$("tt").setAttribute("aria-checked",st.tt);
+  $("ttc").classList.toggle("off",!st.tt);
+  $("ro").style.color=st.tt?"var(--lil)":"";
+  $("ttsub").textContent=st.tt?"An: die App rechnet mit der eingestellten Zeit":pre()?"Aus: dein Stichtag ist "+startDate().toLocaleDateString("de-DE"):"Aus: alles läuft ab deiner letzten Zigarette";
+  if(pre())$("ro").textContent="vor dem Stichtag";
+  const day=PER_DAY*PRICE;
+  $("calc").innerHTML=`Pro Zigarette <b>${eur(PRICE)}</b> · pro Tag <b>${eur(day)}</b><br>Im Monat <b>${eur(day*30.44)}</b> · im Jahr <b>${eur(day*365)}</b>`;
 }
+function fill(){document.querySelectorAll("[data-c]").forEach(i=>{if(document.activeElement!==i)i.value=cfg[i.dataset.c]})}
 function go(tab){st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
-function sheet(on){st.sheet=on;$("sheet").classList.toggle("on",on);$("veil").classList.toggle("on",on);$("sheet").setAttribute("aria-hidden",!on);if(!on)save()}
+function sheet(on,id="sheet"){st.sheet=on?id:false;["sheet","set"].forEach(k=>{const v=on&&k===id;$(k).classList.toggle("on",v);$(k).setAttribute("aria-hidden",!v)});$("veil").classList.toggle("on",on);if(on&&id==="set"){fill();$("set").scrollTop=0;$("reset").textContent="Alles zurücksetzen";delete $("reset").dataset.sure}if(!on)save()}
 function win(){st.run=false;st.wins++;save();checkMedals();render()}
 function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 setInterval(()=>{
-  st.h+=1/3600;tick();
+  if(st.tt)st.th+=1/3600;sync();tick();
   if(st.run){st.left--;if(st.left<=0){win();return}}
   checkMedals();
   const f=document.activeElement;if(f&&f.closest&&f.closest("#gf"))return;
@@ -345,15 +413,19 @@ setInterval(()=>{
 },1000);
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let el;
-  if(q("#open")){sheet(true);return}
-  if(q("#close")||q("#veil")){sheet(false);return}
+  if(q("#open")||q("[data-open-tt]")){sheet(true);return}
+  if(q("#cfg")){sheet(true,"set");return}
+  if(q("[data-close]")||q("#veil")){sheet(false);return}
+  if(q("#tt")){st.tt=!st.tt;if(st.tt)st.th=st.h>0.1?st.h:288;sync();checkMedals(true);save();render();return}
+  if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Ziele, Medaillen und Einstellungen gehen verloren. Nochmal tippen.";return}
+   Object.assign(cfg,DEF);st.goals=[];st.wins=0;st.read=[];st.got=[];st.tt=false;st.nrt=false;st.th=288;applyCfg();sync();checkMedals(true);save();fill();sheet(false);go("heute");return}
   if(el=q("[data-t]")){if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
   if(el=q("[data-go]")){go(el.dataset.go);return}
-  if(el=q("[data-h]")){st.h=+el.dataset.h;checkMedals(true);render();return}
+  if(el=q("[data-h]")){st.th=+el.dataset.h;sync();checkMedals(true);render();return}
   if(el=q("[data-pl]")){st.place=el.dataset.pl;st.task=-1;render();return}
   if(el=q("[data-del]")){st.goals.splice(+el.dataset.del,1);save();render();return}
   if(el=q("[data-o]")){const id=el.dataset.o;st.open=st.open===id?"":id;if(el.dataset.r!==undefined&&!st.read.includes(+el.dataset.r)){st.read.push(+el.dataset.r);save();checkMedals()}render();return}
-  if(q("#nrt")){st.nrt=!st.nrt;render();return}
+  if(q("#nrt")){st.nrt=!st.nrt;save();render();return}
   if(q("#add")){st.adding=true;render();setTimeout(()=>$("gn")&&$("gn").focus(),0);return}
   if(q("#go")){st.run=true;st.left=180;render();return}
   if(q("#won")){win();return}
@@ -361,13 +433,17 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("submit",e=>{if(e.target.id!=="gf")return;e.preventDefault();const n=$("gn").value.trim(),p=+$("gp").value;if(n&&p>0){st.goals.push({n,p});save()}st.adding=false;document.activeElement.blur();render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
-$("sl").addEventListener("input",e=>{st.h=toH(+e.target.value);checkMedals(true);render()});
-/* Wischen nach unten schließt das Zeitreise-Menü */
-let sy=null;$("sheet").addEventListener("touchstart",e=>{if(e.target.type!=="range")sy=e.touches[0].clientY},{passive:true});
-$("sheet").addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true});
+$("sl").addEventListener("input",e=>{st.th=toH(+e.target.value);sync();checkMedals(true);render()});
+$("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;const v=e.target.value;
+  if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;cfg.start=v}else cfg[k]=v;
+  applyCfg();sync();checkMedals(true);save();render()});
+/* Wischen nach unten schließt die Menüs */
+let sy=null;["sheet","set"].forEach(k=>{const s=$(k);
+ s.addEventListener("touchstart",e=>{sy=(e.target.type!=="range"&&!/INPUT/.test(e.target.tagName)&&s.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
+ s.addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true})});
 /* Home-Bildschirm-Symbol zur Laufzeit zeichnen */
 try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),g=x.createRadialGradient(180,0,10,180,0,230);g.addColorStop(0,"#1d4d43");g.addColorStop(.7,"#0b1819");x.fillStyle=g;x.fillRect(0,0,180,180);x.translate(30,30);x.scale(3,3);x.lineWidth=5;x.lineCap="round";x.strokeStyle="#5ef2c2";x.stroke(new Path2D("M5 6v11a8 8 0 0 0 16 0V6"));x.strokeStyle="#eaf3f1";x.stroke(new Path2D("M19 34V23a8 8 0 0 1 16 0v11"));const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
-tick();checkMedals(true);render();
+applyCfg();sync();tick();checkMedals(true);render();
 setTimeout(()=>$("splash").classList.add("gone"),900);
 }
 </script>
