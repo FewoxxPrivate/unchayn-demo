@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Unchayn">
 <meta name="theme-color" content="#050b0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -441,8 +444,8 @@ $("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset
 let sy=null;["sheet","set"].forEach(k=>{const s=$(k);
  s.addEventListener("touchstart",e=>{sy=(e.target.type!=="range"&&!/INPUT/.test(e.target.tagName)&&s.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
  s.addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true})});
-/* Home-Bildschirm-Symbol zur Laufzeit zeichnen */
-try{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d"),g=x.createRadialGradient(180,0,10,180,0,230);g.addColorStop(0,"#1d4d43");g.addColorStop(.7,"#0b1819");x.fillStyle=g;x.fillRect(0,0,180,180);x.translate(30,30);x.scale(3,3);x.lineWidth=5;x.lineCap="round";x.strokeStyle="#5ef2c2";x.stroke(new Path2D("M5 6v11a8 8 0 0 0 16 0V6"));x.strokeStyle="#eaf3f1";x.stroke(new Path2D("M19 34V23a8 8 0 0 1 16 0v11"));const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
+/* Offline-Fähigkeit und Installierbarkeit (Android) */
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyCfg();sync();tick();checkMedals(true);render();
 setTimeout(()=>$("splash").classList.add("gone"),900);
 }
