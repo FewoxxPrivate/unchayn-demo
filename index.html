@@ -342,7 +342,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .swr::-webkit-scrollbar{display:none}
 .swr:first-child{border-top:0}
 .swc{flex:0 0 100%;width:100%;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 12px 7px 14px;background:var(--field)}
-.swd{flex:0 0 88px;scroll-snap-align:end;border:0;background:#e5484d;color:#fff;font:600 14px -apple-system,Inter,sans-serif;cursor:pointer}
+.swd{flex:0 0 90px;scroll-snap-align:end;border:0;background:linear-gradient(90deg,var(--field) 0 3px,#e5484d 3px);padding-left:3px;color:#fff;font:600 14px -apple-system,Inter,sans-serif;cursor:pointer}
 .swc b{font-weight:600;font-size:15px}
 .swc.on b{color:var(--mint)}
 .tradd{display:flex;gap:8px;margin:10px 0 0}
@@ -576,6 +576,7 @@ const GLY={
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',
  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7M16 5h3v3"/>',
+ link:'<path d="M9.5 7H7a5 5 0 0 0 0 10h2.5M14.5 7H17a5 5 0 0 1 0 10h-2.5M8 12h8"/>',
  cal:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M9 3.5v4M15 3.5v4M9.5 15.5l2 2 3.5-3.5"/>'
 };
 const mins=d=>d<60?Math.ceil(d)+" Min.":d<2880?num(d/60,1)+" Std.":num(d/1440,1)+" Tage";
@@ -584,6 +585,7 @@ const CHAINS=[
  {id:"atem",n:"Langer Atem",ic:"wind",v:s=>s.h,t:[730,2190,4380,H],l:["1 Monat","3 Monate","6 Monate","1 Jahr"],r:d=>"noch "+dur(d)},
  {id:"leg",n:"Legende",ic:"crown",v:s=>s.h,t:[2*H,3*H,5*H,10*H],l:["2 Jahre","3 Jahre","5 Jahre","10 Jahre"],r:d=>"noch "+dur(d)},
  {id:"wo",n:"Rauchfreie Wochenenden",ic:"cal",v:s=>Math.floor(s.h/168),t:[1,4,13,52],l:["1-mal","4-mal","13-mal","52-mal"],r:d=>"noch "+d+(d===1?" Wochenende":" Wochenenden")},
+ {id:"ent",n:"Entkoppelt",ic:"link",v:()=>decList().length,t:[1,3,5,10],l:["1 Situation","3 Situationen","5 Situationen","10 Situationen"],r:d=>"noch "+d+(d===1?" Situation":" Situationen")+" im Reiter Entkoppeln"},
  {id:"drang",n:"Drang besiegt",ic:"bolt",v:s=>s.wins,t:[1,10,50,200],l:["1-mal","10-mal","50-mal","200-mal"],r:d=>"noch "+d+"-mal im SOS-Tab"},
  {id:"zig",n:"Nicht geraucht",ic:"sprout",v:()=>cigs(),t:[100,500,2000,10000],l:["100 Zig.","500 Zig.","2.000 Zig.","10.000 Zig."],r:d=>"noch "+num(Math.ceil(d),0)+" Zigaretten"},
  {id:"geld",n:"Geld behalten",ic:"coin",v:()=>money(),t:[50,250,1000,5000],l:["50 €","250 €","1.000 €","5.000 €"],r:d=>"noch "+eur(d)},
@@ -614,9 +616,9 @@ const MAXH=21*H, MINH=0.1;
 let saved={};try{saved=JSON.parse(localStorage.getItem("unchayn-v2")||"{}")}catch(e){}
 const DEF={name:"",start:"2027-01-04T08:00",perDay:20,mins:5,pack:20,price:6.8,brand:"",open:false,onb:false};
 const cfg=Object.assign({},DEF,saved.cfg||{});
-const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false,kv:"next",ks:"",kmore:false,prep:saved.prep??null,pv:null,log:saved.log??[],cards:saved.cards??[],answer:saved.answer??"",firsts:saved.firsts??{},ach:saved.ach??[],trig:saved.trig??null,trigc:saved.trigc??[],fml:saved.fml??[],dop:"",qb:false,ke:null,rit:-1};
+const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false,kv:"next",ks:"",kmore:false,prep:saved.prep??null,pv:null,log:saved.log??[],cards:saved.cards??[],answer:saved.answer??"",firsts:saved.firsts??{},ach:saved.ach??[],trig:saved.trig??null,trigc:saved.trigc??[],fml:saved.fml??[],freq:saved.freq??{},decAt:saved.decAt??{},dop:"",qb:false,ke:null,rit:-1};
 let NOSAVE=false;
-const save=()=>{if(NOSAVE)return;try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg,prep:st.prep,log:st.log,cards:st.cards,answer:st.answer,firsts:st.firsts,ach:st.ach,mit:st.mit,fav:st.fav,fired:st.fired,trig:st.trig,trigc:st.trigc,fml:st.fml}))}catch(e){}};
+const save=()=>{if(NOSAVE)return;try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg,prep:st.prep,log:st.log,cards:st.cards,answer:st.answer,firsts:st.firsts,ach:st.ach,mit:st.mit,fav:st.fav,fired:st.fired,trig:st.trig,trigc:st.trigc,fml:st.fml,freq:st.freq,decAt:st.decAt}))}catch(e){}};
 function applyCfg(){PER_DAY=Math.max(0,+cfg.perDay||0);MIN=Math.max(0,+cfg.mins||0);PRICE=Math.max(0,+cfg.price||0)/Math.max(1,+cfg.pack||1)}
 function startDate(){const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(cfg.start||"");return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):new Date()}
 const realH=()=>(Date.now()-startDate())/36e5;
@@ -702,11 +704,20 @@ function logHTML(){
   <div class="chips" style="margin-bottom:6px">${[...st.trig,"wn"].map(k=>`<button data-p="lg:${k}">${esc(TN[k])}</button>`).join("")}<button data-go="ent" style="color:var(--mint)">+ Anderer</button></div>
   <div class="opt" style="margin-top:4px;padding-bottom:0"><div><b>Bewusst geraucht</b><div class="small">ohne Handy, ohne Gespräch, nur hingeschaut</div></div><button class="sw" data-p="qb" role="switch" aria-checked="${st.qb}" aria-label="Bewusst geraucht"></button></div></div>`;
 }
-function trigRow(k,cnt){const n=st.firsts[k]||0,nd=needOf(k),dn=n>=nd;
-  const sub=cnt?`<div class="small">${dn?n+"× ohne · entkoppelt":n?n+" von "+nd+" · wird leichter":"noch nicht ohne erlebt"}</div>`:"";
-  return `<div class="swr"><div class="swc${cnt&&dn?" on":""}" ><div style="flex:1;min-width:0"><b>${esc(TN[k])}</b>${sub}</div>${cnt?`<button class="fmb" data-p="fm:${k}" aria-label="${esc(TN[k])} ohne Zigarette erlebt">${n?"+1 ohne":"Ohne erlebt"}</button>`:""}</div><button class="swd" data-tr="del:${k}" aria-label="${esc(TN[k])} löschen">Löschen</button></div>`}
-function trigEdHTML(cnt){const sug=TRIG.filter(([k])=>k!=="wn"&&!st.trig.includes(k));
-  return `<div class="swl">${st.trig.map(k=>trigRow(k,cnt)).join("")||'<p class="small" style="margin:12px 14px">Noch keine Trigger. Tipp unten welche an.</p>'}</div>
+const FREQ=[[21,"täglich"],[10,"mehrmals pro Woche"],[3,"selten"]];
+const freqL=n=>(FREQ.find(f=>f[0]===n)||[0,"Ziel "+n+"×"])[1];
+const stageTxt=(n,nd)=>n>=nd+Math.ceil(nd/2)?"fest entkoppelt":n>=nd?"entkoppelt":n>=Math.ceil(nd*2/3)?"fast geschafft":n>=Math.ceil(nd/3)?"wird leichter":n>1?"dranbleiben":n?"erstes Mal geschafft":"noch nicht ohne erlebt";
+const allEnt=()=>[...st.trig,...RARE.map(([k])=>k)];
+const decList=()=>allEnt().filter(k=>isDec(k));
+const nameOf=k=>TN[k]||(RARE.find(r=>r[0]===k)||[,k])[1];
+function trigRow(k,cnt,swipe=true){const n=st.firsts[k]||0,nd=needOf(k),dn=n>=nd;
+  const fq=`<button class="lnk fq" data-p="fq:${k}" aria-label="Wie oft: ${freqL(nd)}. Antippen zum Ändern">${freqL(nd)} ▾</button>`;
+  const sub=cnt?`<div class="small">${dn?n+"× ohne":n+" von "+nd} · ${stageTxt(n,nd)}</div><div class="small">${fq}</div><div class="bar" style="margin:5px 0 0;height:5px"><i style="width:${Math.min(100,n/nd*100)}%"></i></div>`:`<div class="small">Ziel ${nd}× ohne · ${fq}</div>`;
+  const btn=cnt?`<button class="fmb" data-p="fm:${k}" aria-label="${esc(nameOf(k))} ohne Zigarette erlebt">${n?"+1 ohne":"Ohne erlebt"}</button>`:"";
+  const body=`<div class="swc${cnt&&dn?" on":""}"><div style="flex:1;min-width:0"><b>${dn&&cnt?"✓ ":""}${esc(nameOf(k))}</b>${sub}</div>${btn}</div>`;
+  return swipe?`<div class="swr">${body}<button class="swd" data-tr="del:${k}" aria-label="${esc(nameOf(k))} löschen">Löschen</button></div>`:`<div class="swr">${body}</div>`}
+function trigEdHTML(cnt,keys=st.trig){const sug=TRIG.filter(([k])=>k!=="wn"&&!st.trig.includes(k));
+  return `<div class="swl">${keys.map(k=>trigRow(k,cnt)).join("")||'<p class="small" style="margin:12px 14px">Noch keine Trigger. Tipp unten welche an.</p>'}</div>
   <p class="small" style="margin:6px 4px 0">Zum Löschen nach links wischen.</p>
   ${sug.length?`<div class="small" style="margin:12px 2px 6px">Antippen zum Hinzufügen</div><div class="chips" style="margin:0">${sug.map(([k,l])=>`<button data-tr="add:${k}">+ ${l}</button>`).join("")}</div>`:""}
   <form class="tradd" data-tradd><input id="tr-new" maxlength="30" placeholder="Eigener, z. B. Nach dem Sport" autocomplete="off" enterkeyhint="done" aria-label="Eigenen Trigger hinzufügen"><button class="fmb" type="submit">Hinzufügen</button></form>`}
@@ -725,10 +736,14 @@ function vEnt(){
   const f=st.firsts,tot=st.trig.reduce((a,k)=>a+(f[k]||0),0),dec=st.trig.filter(isDec).length,td=st.fml.filter(t=>t>=+mid(new Date())).length;
   if(pre())return head()+`<div class="ttl">Entkoppeln</div><div class="hero"><div class="k">Ab Tag X</div><div class="v" style="font-size:30px">Jedes Mal leichter</div><div class="s">Jede Situation, die du einmal ohne Zigarette erlebst, verliert an Kraft. Ab Tag X tippst du sie hier an und lässt dich feiern.</div></div>
   <div class="card" id="firstc"><div class="k">Deine Trigger · ${st.trig.length}</div><h4>Wann du sonst zur Zigarette greifst</h4><p class="small" style="margin:0 0 10px">Häufige Momente wie der Morgen oder der Kaffee brauchen rund drei Wochen, seltene nur ein paar Mal. Es zählt die Wiederholung, nicht die Zeit.</p>${trigEdHTML(false)}</div>`+satzHTML()+mapHTML()+ansHTML();
+  const all=allEnt(),D=decList(),open=st.trig.filter(k=>!isDec(k)),fT=all.reduce((a,k)=>a+(f[k]||0),0);
   const ach=`<div class="card" id="achc"><div class="k">Nur ein Gedanke an eine Zigarette?</div><h4>Kein SOS nötig</h4><p class="small" style="margin:0 0 10px">Antippen, neugierig statt kämpfen. Auch wenn du aus Versehen zur Schachtel gegriffen hast: kein Drama, du hattest nur kurz vergessen, dass du frei bist.</p><button class="big" data-p="ach">Ach, interessant</button><div class="pct"><span>${st.ach.length}× bemerkt</span></div></div>`;
-  const rare=`<div class="card"><div class="k">Seltene Trigger</div><h4>Ein paarmal im Jahr</h4><p class="small" style="margin:0 0 6px">Die brauchen länger, auch wenn du längst frei bist. Vorher meldet sich die App.</p>${RARE.map(([r,l])=>{const n=f[r]||0,nd=needOf(r);return `<div class="fm${n>=nd?" on":""}"><div style="flex:1;min-width:0"><b>${l}</b><div class="small">${n>=nd?n+"× · entkoppelt":n?n+" von "+nd:"noch nicht ohne erlebt"}</div></div><button class="fmb" data-p="fm:${r}" aria-label="${l} ohne erlebt">${n?"+1":"Erlebt"}</button></div>`}).join("")}</div>`;
-  return head()+`<div class="ttl">Entkoppeln</div><div class="hero"><div class="k">Bewusst nicht geraucht</div><div class="v">${tot}×</div><div class="s">${dec} von ${st.trig.length} Situationen entkoppelt${td?" · heute schon "+td+"×":""}</div></div>
-  <div class="card hl" id="firstc"><div class="k">Gerade eine nicht geraucht?</div><h4>Tipp an, wo</h4><p class="small" style="margin:0 0 10px">Jedes Mal zählt, und jedes Mal wird es leichter.</p>${trigEdHTML(true)}</div>`+ach+satzHTML()+rare+ansHTML()}
+  const done=D.length?`<div class="card" id="donec"><div class="k">Geschafft · ${D.length} entkoppelt</div><h4>Das hast du schon entkoppelt</h4><div class="swl">${D.map(k=>{const t=st.decAt[k];return `<div class="swr"><div class="swc on"><div style="flex:1;min-width:0"><b>✓ ${esc(nameOf(k))}</b><div class="small">${f[k]}× ohne · ${stageTxt(f[k],needOf(k))}${t?" · seit "+dShort(new Date(t)):""}</div></div><button class="fmb" data-p="fm:${k}" aria-label="${esc(nameOf(k))} wieder ohne erlebt">+1</button></div></div>`}).join("")}</div></div>`:"";
+  const rareOpen=RARE.filter(([r])=>!isDec(r));
+  const rare=rareOpen.length?`<div class="card"><div class="k">Seltene Trigger</div><h4>Ein paarmal im Jahr</h4><p class="small" style="margin:0 0 8px">Die dauern in der Zeit länger, brauchen aber nur wenige Male. Bis dahin hast du vieles andere schon entkoppelt, das hilft mit.</p><div class="swl">${rareOpen.map(([r])=>trigRow(r,true,false)).join("")}</div></div>`:"";
+  const stufen=`<p class="small" style="margin:10px 4px 0">Stufen: erstes Mal · wird leichter (ein Drittel) · fast geschafft (zwei Drittel) · entkoppelt (Ziel) · fest entkoppelt. Das Ziel hängt davon ab, wie oft die Situation vorkommt. Tipp auf „täglich ▾“, um es zu ändern.</p>`;
+  return head(D.length+" entkoppelt")+`<div class="ttl">Entkoppeln</div><div class="hero"><div class="k">Entkoppelt</div><div class="v">${D.length} von ${all.length}</div><div class="s">${fT}× bewusst nicht geraucht${td?" · heute "+td+"×":""}</div><div class="bar" style="margin:10px 0 0"><i style="width:${all.length?D.length/all.length*100:0}%"></i></div></div>
+  <div class="card hl" id="firstc"><div class="k">Gerade eine nicht geraucht? · ${open.length} offen</div><h4>Tipp an, wo</h4><p class="small" style="margin:0 0 10px">Jedes Mal zählt, und jedes Mal wird es leichter.</p>${trigEdHTML(true,open)}${stufen}</div>`+done+rare+ach+satzHTML()+ansHTML()}
 function dayHTML(P,i){
   const [keys,stg]=P[i],D=keys.map(k=>PD[k]),T=st.prep.len-i,done=st.prep.done.includes(i),kk=kLeft();
   const ev=D.some(d=>d[3]==="ok")?["b-ok","teils belegt"]:D.some(d=>d[3]==="erf")?["b-erf","Erfahrungswert"]:["b-vor","eigene Idee"];
@@ -762,15 +777,16 @@ const tilesPre=day=>`<div class="cat"><span>Ab Tag X</span></div><div class="til
 /* Nach Tag X: Frei-Karte, Ach-interessant, Erste Male ohne, seltene Trigger */
 const STUF=[[25,"25× · fest entkoppelt"],[10,"10× · stabil"],[3,"3× · entkoppelt"],[1,"1× · erstes Mal"]];
 /* Entkoppeln nach Häufigkeit (Jonas 10.12.): täglich 21× ohne, mehrmals pro Woche 10×, selten 3×. Aus dem Log, sonst Vorgabe. */
-const NEED0={morgen:21,kaffee:21};
-function needOf(r){if(RARE.some(([k])=>k===r))return 3;const L=st.log.filter(x=>x.r===r);const days=new Set(st.log.map(x=>isoD(new Date(x.t)))).size;
+/* Ziel je Häufigkeit: täglich 21× ohne, mehrmals pro Woche 10×, selten 3× (Jonas 10.12.). Selbst gewählt > Log > Vorgabe */
+const NEED0={morgen:21,kaffee:21,tuer:21,essen:21,abend:21,pause:10,bahn:10,auto:10,tel:10,stress:10,lw:10,leute:10,feier:3};
+function needOf(r){if(st.freq[r])return st.freq[r];if(RARE.some(([k])=>k===r))return 3;const L=st.log.filter(x=>x.r===r);const days=new Set(st.log.map(x=>isoD(new Date(x.t)))).size;
  if(L.length>=3&&days>=3){const f=L.length/days;return f>=.8?21:f>=.25?10:3}return NEED0[r]||10}
 const isDec=r=>(st.firsts[r]||0)>=needOf(r);
 function postCards(){
   const frei=st.h<24?`<div class="card hl"><div class="k">Tag X</div><h4>${PD.X[0]}</h4>„${PD.X[1]}“</div>`:"";
   const a=st.ach,gaps=a.slice(1).map((t,i)=>t-a[i]),lg=gaps.length?Math.max(...gaps)/36e5:0;
-  const f=st.firsts,tot=st.trig.reduce((x,k)=>x+(f[k]||0),0),td=st.fml.filter(t=>t>=+mid(new Date())).length,dec=st.trig.filter(isDec).length;
-  const ent=`<div class="card hl" data-go="ent" role="button" tabindex="0"><div class="k">Entkoppeln · ${dec} von ${st.trig.length} entkoppelt</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="margin:0">${tot?tot+"× bewusst nicht geraucht":"Gerade eine nicht geraucht?"}</h4><span class="chev" aria-hidden="true">›</span></div><p class="small" style="margin:4px 0 0">${td?"Heute schon "+td+"×. Jedes Mal wird es leichter.":"Kaffee, Haustür, Bahn ohne Zigarette? Tipp es an und lass dich feiern."}</p></div>`;
+  const f=st.firsts,tot=allEnt().reduce((x,k)=>x+(f[k]||0),0),td=st.fml.filter(t=>t>=+mid(new Date())).length,dec=decList().length;
+  const ent=`<div class="card hl" data-go="ent" role="button" tabindex="0"><div class="k">Entkoppeln · ${dec} von ${allEnt().length} entkoppelt</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="margin:0">${tot?tot+"× bewusst nicht geraucht":"Gerade eine nicht geraucht?"}</h4><span class="chev" aria-hidden="true">›</span></div><p class="small" style="margin:4px 0 0">${td?"Heute schon "+td+"×. Jedes Mal wird es leichter.":"Kaffee, Haustür, Bahn ohne Zigarette? Tipp es an und lass dich feiern."}</p></div>`;
   const beg=st.mit.perm==="offen"&&st.h<24*21?`<div class="card hl"><div class="k">Begleitung in den ersten Wochen</div><h4>Soll ich mich ab und zu melden?</h4>Ein Satz am Morgen, deine Meilensteine und ein Stups vor deinen alten Rauch-Zeiten. In den ersten Tagen bis zu drei am Tag, dann immer seltener.<div style="margin-top:12px"><button class="big" data-p="perm">Ja, gern</button><button class="big alt" data-p="nobeg">Lieber nicht</button></div></div>`:"";
   const early=st.h<24*21;
   return beg+frei+ent+(early?archCard():"")+gutHTML()+(early?"":archCard())+nextMitHTML();
@@ -823,7 +839,9 @@ function prepClick(e,q){const el=q("[data-p]");if(!el)return false;const[a,v]=el
    if(v==="map"||v==="ans"){go("ent");nbScroll(v);return true}
    save();render();setTimeout(()=>{const t=$(v==="log"?"qlog":v),A=$("app");t&&A.scrollTo({top:A.scrollTop+t.getBoundingClientRect().top-A.getBoundingClientRect().top-64,behavior:"smooth"})},30);return true;
   case"ach":st.ach.push(Date.now());note(ACH[Math.floor(Math.random()*ACH.length)]);break;
-  case"fm":st.fml.push(Date.now());note(mitFm(v));break;
+  case"fm":{st.fml.push(Date.now());const was=isDec(v),t=mitFm(v);if(!was&&isDec(v)){st.decAt[v]=Date.now();checkMedals()}note(t+` <button class="lnk" data-p="fmu:${v}">Rückgängig</button>`);break}
+  case"fmu":if((st.firsts[v]||0)>0){st.firsts[v]--;st.fml.pop();if(!isDec(v))delete st.decAt[v];note("Zurückgenommen.")}break;
+  case"fq":{const c=needOf(v),i=FREQ.findIndex(x=>x[0]===c),nx=FREQ[(i+1)%FREQ.length][0];st.freq[v]=nx;if(isDec(v)&&!st.decAt[v])st.decAt[v]=Date.now();if(!isDec(v))delete st.decAt[v];if(!st.ob)note(`<b>${esc(nameOf(v))}</b>: ${freqL(nx)}, Ziel ${nx}× ohne`);if(st.ob){save();renderOnb();return true}break}
   case"logm":st.logMore=true;break;
   case"rx":st.rit=-1;renderRit();return true;
   case"rn":if(st.rit===8){const d=new Date(),p=n=>String(n).padStart(2,"0");cfg.start=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;st.tt=false;applyCfg();sync();checkMedals(true)}
@@ -1348,6 +1366,7 @@ document.addEventListener("click",e=>{
   if((el=q(".swr"))&&el.scrollLeft>2&&q(".swc")){el.scrollTo({left:0,behavior:"smooth"});return}
   if(el=q("[data-tr]")){trClick(el.dataset.tr);return}
   if(q(".tradd"))return;
+  if((el=q("#onb [data-p^=\"fq:\"]"))){prepClick(e,q);return}
   if(el=q("#onb [data-ob]")){onbClick(el);return}
   if(q("#onb"))return;
   if(q("[data-ox]")){const v=st.oday||isoD(addD(mid(new Date()),28));if(!parseD(v)||v<tomorrow()){note("Bitte wähl einen Tag ab morgen.");return}
