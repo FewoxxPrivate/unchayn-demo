@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Unchayn Demo</title>
-<meta name="claude:search" content="Vollbild-Demo einer Nichtraucher-App fürs Handy: live mitlaufende Zähler für Geld und Zeit, Körper-Timeline mit Prozentbalken, Schadstoff-Übersicht mit Steckbriefen, Sparziele, Medaillen und ein SOS-Bereich mit Aufgaben gegen Verlangen. Über ein Demo-Menü lässt sich die Zeit seit dem Rauchstopp vorspulen. Dunkle Optik mit Mint-Akzent, wirkt wie eine native iPhone-App.">
+<meta name="claude:search" content="Vollbild-Demo einer Nichtraucher-App fürs Handy mit kurzer Begrüßung beim ersten Start (Name, Menge, Preis, Stichtag): live mitlaufende Zähler für Geld und Zeit, Körper-Timeline mit Prozentbalken, Schadstoff-Übersicht mit Steckbriefen, Sparziele, Medaillen und ein SOS-Bereich mit Aufgaben gegen Verlangen. Über ein Demo-Menü lässt sich die Zeit seit dem Rauchstopp vorspulen. Dunkle Optik mit Mint-Akzent, wirkt wie eine native iPhone-App.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 /* Kopfleiste bleibt beim Scrollen stehen (wie iOS-Navigationsleiste), reicht bis unter Statusleiste und Notch */
 .hdr{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 calc(-1*var(--px)) 10px;padding:calc(var(--st) + 10px) calc(var(--px) + 2px) 9px;background:rgba(5,11,12,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .2s}
 .scrolled .hdr{border-bottom-color:#1a2c2e}
-.brand{display:flex;align-items:center;gap:7px;font:700 22px Sora,sans-serif;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;gap:7px;cursor:pointer;border-radius:10px;font:700 22px Sora,sans-serif;letter-spacing:-.03em}
 .brand i,.splash i{font-style:normal;color:var(--mint)}
 .hr{display:flex;align-items:center;gap:8px}
 .hr .s{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -123,8 +123,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .tabs button{background:none;border:0;color:var(--ash);font:500 10.5px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--mint)}
-.toast{position:absolute;left:12px;right:12px;top:calc(var(--st) + 8px);z-index:5;background:#1b3b34;border:1px solid #2e6b5b;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px;transform:translateY(-160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 10px 30px -10px #000}
-.toast.on{transform:none}
+.toast{position:absolute;left:12px;right:12px;top:calc(var(--st) + 8px);z-index:5;background:#1b3b34;border:1px solid #2e6b5b;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px;transform:translateY(calc(-100% - var(--st) - 40px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s .4s;box-shadow:0 10px 30px -10px #000}
+.toast.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
 .toast svg{width:42px;height:42px;flex:none}
 .veil{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
 .veil.on{opacity:1;pointer-events:auto}
@@ -232,6 +232,35 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .rin p{font-size:16.5px;line-height:1.55;color:#cfe3de;margin:0 0 26px}
 .rin .lnk{display:block;margin:8px auto 0;color:var(--ash)}
 .big.glow{box-shadow:0 0 30px -4px var(--mint)}
+/* Begrüßung beim ersten Start */
+.onb{position:absolute;inset:0;z-index:18;background:radial-gradient(90% 55% at 50% 22%,#0f2a26,var(--bg) 72%);display:flex;flex-direction:column;padding:calc(var(--st) + 14px) max(22px,env(safe-area-inset-right)) max(18px,var(--sb)) max(22px,env(safe-area-inset-left));opacity:0;pointer-events:none;transition:opacity .45s}
+.onb.on{opacity:1;pointer-events:auto}
+.onb .prog{display:flex;gap:5px;margin:4px 0 0;min-height:4px}
+.onb .prog i{flex:1;height:4px;border-radius:4px;background:#1f3234;transition:background .3s}
+.onb .prog i.on{background:var(--mint)}
+.onb .ob-top{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-top:6px}
+.onb .ob-top .lnk{color:var(--mute);font-size:15px;padding:6px 2px}
+.onb .ob-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:6px 0 14px;scrollbar-width:none;animation:fade .35s ease-out}
+.onb .ob-body::-webkit-scrollbar{display:none}
+.onb .ob-mark{width:74px;height:74px;display:block;margin:0 0 18px}
+.onb .ob-k{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+.onb h2{font:700 29px Sora,sans-serif;letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}
+.onb h2 i{font-style:normal;color:var(--mint)}
+.onb p.ob-t{font-size:16.5px;line-height:1.55;color:#cfe3de;margin:0 0 18px}
+.onb input{font:600 20px Sora,sans-serif;background:#0c1819;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:56px;width:100%;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}
+.onb input:focus{border-color:var(--mint);outline:none}
+.onb label.small{display:block;margin:12px 0 6px}
+.onb .chips{margin:12px 0 0}
+.onb .chips button{min-width:52px}
+.onb .choice{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.onb .choice b{display:block;font:600 17px Inter,sans-serif;color:var(--ink);margin-bottom:2px}
+.onb .choice span{font-size:14px;color:var(--mute);line-height:1.4}
+.onb .choice[aria-pressed=true]{border-color:var(--mint);background:#13302b}
+.onb .choice:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.onb .calc{margin-top:14px}
+.onb .ob-sum{background:var(--card);border-radius:18px;padding:13px 15px;font-size:15.5px;line-height:1.5;color:#d6e8e4;margin-bottom:6px}
+.onb .ob-sum b{color:var(--mint);font-weight:600}
+.onb .big:disabled{opacity:.4;cursor:default}
 @media(min-width:620px) and (min-height:620px){
  body{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#12302b,#050b0c 70%)}
  .shell{position:relative;inset:auto;width:402px;height:min(874px,calc(100vh - 40px));border-radius:56px;box-shadow:0 0 0 11px #2b3133,0 0 0 12.5px #6e777a,0 40px 80px -20px #000}
@@ -240,6 +269,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
  .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:12}
  .hdr{padding-top:6px}
  .toast{top:58px}
+  .onb{padding-top:56px;padding-bottom:30px}
  .tabs{padding-bottom:26px}
  .sheet{padding-bottom:30px}
 }
@@ -278,7 +308,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
     <div class="grab"></div>
     <h3>Einstellungen</h3>
     <div class="f"><label for="c-name">Dein Name</label><input id="c-name" data-c="name" maxlength="24" autocomplete="off"></div>
-    <div class="f"><label for="c-start">Letzte Zigarette</label><input id="c-start" data-c="start" type="datetime-local"></div>
+    <div class="f"><label for="c-start" id="l-start">Letzte Zigarette</label><input id="c-start" data-c="start" type="datetime-local"></div>
+    <div class="opt" style="margin-top:12px"><div><b>Stichtag noch offen</b><div class="small">Erst umschauen, dann den Tag X festlegen</div></div><button class="sw" id="opn" role="switch" aria-checked="false" aria-label="Stichtag noch offen"></button></div>
     <div class="two">
       <div class="f"><label for="c-perDay">Zigaretten pro Tag</label><input id="c-perDay" data-c="perDay" type="number" inputmode="numeric" min="1" max="100"></div>
       <div class="f"><label for="c-mins">Minuten pro Zigarette</label><input id="c-mins" data-c="mins" type="number" inputmode="numeric" min="1" max="30"></div>
@@ -290,10 +321,12 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
     <div class="f"><label for="c-brand">Marke</label><input id="c-brand" data-c="brand" maxlength="30" autocomplete="off" placeholder="optional"></div>
     <div class="calc" id="calc"></div>
     <div class="opt"><div><b>Nikotinersatz</b><div class="small">Pflaster oder Kaugummi: Nikotin-Meilensteine werden ausgeblendet</div></div><button class="sw" id="nrt" role="switch" aria-checked="false" aria-label="Nikotinersatz"></button></div>
+    <button class="big alt" id="reonb" style="margin:14px 0 0">Begrüßung nochmal durchgehen</button>
     <button class="danger" id="reset">Alles zurücksetzen</button>
     <button class="big" data-close style="margin:12px 0 0">Fertig</button>
   </section>
   <div class="rit" id="rit" aria-hidden="true"></div>
+  <div class="onb" id="onb" aria-hidden="true" role="dialog" aria-label="Willkommen bei Unchayn"></div>
   <div class="splash" id="splash"><svg><use href="#mark"/></svg><span><i>u</i>nchayn</span></div>
 </div>
 
@@ -468,15 +501,15 @@ function nextMedal(){let b=null;CHAINS.forEach(c=>{const x=chainP(c);if(x.n<4&&(
 const PRE=[["1 Std.",1],["1 Tag",24],["3 Tage",72],["12 Tage",288],["6 Wochen",1008],["3 Monate",2190],["1 Jahr",H],["5 Jahre",5*H]];
 const MAXH=21*H, MINH=0.1;
 let saved={};try{saved=JSON.parse(localStorage.getItem("unchayn-v2")||"{}")}catch(e){}
-const DEF={name:"Jonas",start:"2027-01-04T08:00",perDay:20,mins:5,pack:20,price:6.8,brand:""};
+const DEF={name:"",start:"2027-01-04T08:00",perDay:20,mins:5,pack:20,price:6.8,brand:"",open:false,onb:false};
 const cfg=Object.assign({},DEF,saved.cfg||{});
 const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false,kv:"next",ks:"",kmore:false,prep:saved.prep??null,pv:null,log:saved.log??[],cards:saved.cards??[],answer:saved.answer??"",firsts:saved.firsts??{},ach:saved.ach??[],qb:false,ke:null,rit:-1};
 const save=()=>{try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg,prep:st.prep,log:st.log,cards:st.cards,answer:st.answer,firsts:st.firsts,ach:st.ach}))}catch(e){}};
 function applyCfg(){PER_DAY=Math.max(0,+cfg.perDay||0);MIN=Math.max(0,+cfg.mins||0);PRICE=Math.max(0,+cfg.price||0)/Math.max(1,+cfg.pack||1)}
 function startDate(){const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(cfg.start||"");return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):new Date()}
 const realH=()=>(Date.now()-startDate())/36e5;
-const pre=()=>!st.tt&&realH()<0;
-function sync(){st.h=st.tt?st.th:Math.max(0,realH())}
+const pre=()=>!st.tt&&(cfg.open||realH()<0);
+function sync(){st.h=st.tt?st.th:cfg.open?0:Math.max(0,realH())}
 const shown=()=>st.tt?new Date(Date.now()-st.th*36e5):startDate();
 const dLong=d=>d.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});
 const tLong=d=>d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
@@ -503,7 +536,7 @@ const ICON={
 const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
 const TABS=[["heute","Heute"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
-const head=t=>`<div class="hdr"><span class="brand"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo${st.tt?" tt":""}" id="open" aria-label="Zeitreise öffnen">${CLK}${st.tt?dur(st.h):pre()?"Stichtag":dur(st.h)}</button><button class="gear" id="cfg" aria-label="Einstellungen">${GEAR}</button></span></div>`;
+const head=t=>`<div class="hdr"><span class="brand" id="home" role="button" tabindex="0" aria-label="Zur Startansicht"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo${st.tt?" tt":""}" id="open" aria-label="Zeitreise öffnen">${CLK}${st.tt?dur(st.h):pre()?"Stichtag":dur(st.h)}</button><button class="gear" id="cfg" aria-label="Einstellungen">${GEAR}</button></span></div>`;
 
 const PD={"28": ["Der Tag steht", "In 28 Tagen darfst du aufhören. Bis dahin musst du gar nichts ändern, nur ein bisschen genauer hinschauen. Das hier wird kein Verzicht, das wird ein Countdown.", "Stichtag-Karte gestalten: Datum, Farbe und ein Satz „Am Tag X freue ich mich auf …“. Die Karte wird zum Countdown auf dem Startbildschirm.", "erf"], "27": ["Rauch ruhig weiter", "Reduzieren macht jede Zigarette kostbarer, deshalb lassen wir das. Wer an einem festen Tag ganz aufhört, schafft es sogar häufiger als jemand, der erst runterfährt.", "Trigger-Tagebuch starten: Bei jeder Zigarette heute einmal tippen und einen Trigger wählen (Bahn, Laden, Kaffee, nach dem Essen, Pause, einfach so …). Nur beobachten, nicht bewerten.", "ok"], "26": ["Was du gewinnst", "Du verlierst nichts. Du holst dir etwas zurück: Luft, Geschmack, Geld, Zeit und Freiheit. Heute schreibst du auf, was genau.", "Gewinn-Liste: 5 Dinge, auf die du dich nach dem Aufhören freust. Sie sind der Grundstein für den Brief an dich. Zum Einstieg die Frage: „Könntest du zurück vor deine allererste Zigarette, würdest du sie noch einmal rauchen?“ (F22). Optional zeigt die App die Lebenserwartungs-Zahl mit Hinweis.", "ok"], "25": ["Die erste des Tages", "Die erste Zigarette am Morgen gilt als die beste. Sie knallt am stärksten rein, weil sich dein Körper über Nacht schon ein Stück vom Nikotin erholt hat. Heute prüfst du, wie sie sich wirklich anfühlt.", "Bewusst-Rauchen #1: die erste Zigarette ohne Handy, ohne Kaffee und ohne Gespräch. Danach 3 Wörter notieren: Geschmack, Gefühl, eine Minute später.", "erf"], "24": ["Dein Rhythmus", "Schau dir deine Uhrzeiten an. Fällt dir ein Takt auf? Nikotin baut sich schnell ab, und der Körper meldet sich in recht festen Abständen.", "Erste Trigger-Landkarte ansehen: Wann rauchst du, und wie groß sind die Abstände? Tipp: Welche Zigarette war reine Automatik? Markiere sie mit 🤖. Optional der Umräum-Test: Stell heute deine Kaffeetassen an einen anderen Platz und beobachte, wie schnell du dich daran gewöhnst. Eine echte Gewohnheit stellt man in ein paar Tagen um.", "ok"], "23": ["Was es kostet", "Rund 6,80 € und 1 Std. 40 Min. jeden Tag. Das sind im Jahr etwa 2.480 € und rund 25 volle Tage.", "Ersten Wunsch anlegen: Foto und Preis. Die App rechnet aus, wie viele rauchfreie Tage er kostet. Beispiel: „Ab Tag X in 41 Tagen erreicht.“", "ok"], "22": ["Deine Top 5", "Eine Woche Daten! Jetzt weißt du, wo die Zigarette in deinem Alltag festhängt.", "Trigger taufen: Die App zeigt die 5 häufigsten Trigger und hochgerechnet, wie oft du jede Verknüpfung im Jahr „übst“ (z. B. „Kaffee + Zigarette: ca. 1.100-mal im Jahr“). Gib jedem Trigger einen Spitznamen (z. B. „Bahnsteig-Reflex“). Was einen Namen hat, verliert an Macht.", "erf"], "21": ["Die Nikotin-Schleife", "Jede Zigarette lindert ein leises Unbehagen, das die vorige ausgelöst hat, wie ein Jucken, das vom Kratzen kommt. Du rauchst, um dich so zu fühlen, wie Nichtraucher sich die ganze Zeit fühlen.", "Spüren statt rauchen, kurz: Halte bei 3 Zigaretten vorher 10 Sekunden inne. Was genau fehlt gerade? Notiere ein Wort. Danach ganz normal rauchen.", "ok"], "20": ["Der Entspannungs-Test", "Fühlt sich Rauchen entspannend an? Es nimmt dir nur den Stress, den es dir eine halbe Stunde vorher selbst gemacht hat. Und Ex-Raucher sind auf Dauer im Schnitt ruhiger als vorher.", "Puls-Experiment mit der Watch: Ruhepuls vor einer Zigarette und 5 Minuten danach. Das Ergebnis kommt in die Landkarte.", "ok"], "19": ["Ein Produkt mit Entwicklungsabteilung", "Die Zigarette ist kein Stück Natur. Irgendwo sitzen Leute und tüfteln daran, wie sie dir möglichst lange dein Geld abnehmen: Nikotin schnell rein, Rauch schön sanft, und morgen brauchst du die nächste. Du trägst ihnen das Geld hinterher, bei Regen und bei Schnee. Wie lange noch?", "Schachtel-Detektiv und Werbe-Check: Schau dir deine Packung an wie ein Produktdesigner. Mini-Quiz in der App: „Was steckt drin, und warum?“ (Zusatzstoffe, Ammoniak, Aromen, Filterlöcher). Danach: Welches Bild von Rauchen hast du im Kopf (Freiheit, Entspannung, Pause mit Kollegen)? Und wo kommt es her? Zum Schluss: „Wie viel hast du ihnen schon gezahlt?“ Die App rechnet aus Raucherjahren und Packungspreis eine grobe Summe hoch (bei Jonas zu heutigen Preisen rund 62.000 € in 25 Jahren, real etwas weniger, weil Zigaretten früher billiger waren; als Schätzung kennzeichnen).", "erf"], "18": ["Was wirklich drin ist", "Im Rauch stecken Tausende Stoffe. Kohlenmonoxid zum Beispiel. Das Schöne: Es ist schon einen Tag nach deiner letzten Zigarette aus dem Blut.", "Drei Stoffe im Gift-Lexikon aufklappen und lesen. Einer davon wird dein „Lieblings-Weg-damit-Stoff“ für den Gift-Zähler ab Tag X.", "ok"], "17": ["Der Genuss-Test", "Heute rauchst du eine Zigarette ganz bewusst, so wie ein Weinkenner probiert. Ehrlich: Wie schmeckt sie wirklich?", "Bewusst-Rauchen #2 mit Paff-Test und Nase-zu-Test: die ersten Züge nur paffen, ohne zu inhalieren. Wie schmeckt der Rauch pur? Dann einen Zug mit zugehaltener Nase. Was bleibt vom „Geschmack“? Danach normal weiterrauchen und auf Geruch an den Fingern und Gefühl im Hals achten. Bewertung 1 bis 10. Wird mit T-25 verglichen.", "erf"], "16": ["Gründe-Check", "Warum man aufhören sollte, weißt du längst. Heute drehen wir es um: Was ist eigentlich so toll am Rauchen? Wir prüfen jeden Grund einzeln.", "Gründe-Check als Quiz: Stress, Genuss, Gewohnheit, Geselligkeit, Langeweile, Konzentration, Schlanksein. Zu jedem Grund eine kurze Karte: Was steckt wirklich dahinter? (z. B. Stress → T-20, Genuss → T-17, Gewohnheit → Umräum-Test von T-24, Schlanksein → war ein Werbespruch, Zunehmen hängt vor allem davon ab, ob man Rauchen durch Essen ersetzt). Jede Karte mit Quelle bzw. Kennzeichnung. Keine Kilo-Prognose.", "ok"], "15": ["Halbzeit", "Zwei Wochen geschafft, ohne irgendetwas aufzugeben. Du weißt jetzt mehr über deine Zigaretten als die meisten Raucher je wissen.", "Der Satz-Test: Vervollständige „Ich rauche, weil …“. Die App zeigt dann, was Woche 2 dazu ergeben hat (z. B. „… weil es entspannt“ → Puls-Experiment).", "erf"], "14": ["Deine Entkoppel-Karten", "Ein Trigger ist nur ein Signal, eine eingeübte Verknüpfung. Ab Tag X erlebst du jede dieser Situationen einmal ganz bewusst ohne Zigarette. Nach zwei- oder dreimal ist die Verknüpfung schon schwächer. Du brauchst keinen Ersatz, nur einen Plan.", "3 Entkoppel-Karten für die Top-3-Trigger. Jede Karte hat einen Satz für den Moment („Aus der Bahn, und ich geh einfach weiter.“) und höchstens eine kleine Handlung ohne Essen (Atemzüge, Musik, Schritte). Die App schlägt vor, du wählst aus.", "ok"], "13": ["Probelauf", "Heute probierst du eine Karte schon einmal aus. Danach darfst du ganz normal rauchen.", "Generalprobe: Bei einem Trigger zuerst die Karte durchspielen und erst dann rauchen. Wie hat es sich angefühlt? (leicht, okay, komisch)", "idee"], "12": ["Dein Körperplan", "Der Grund für den Rückfall damals war das Gewicht, deshalb planen wir es diesmal von Anfang an mit. Zwei Dinge sind wichtig: Der Entzug fühlt sich an wie Hunger, ist aber keiner, also iss ihn nicht weg. Und Bewegung ist doppelt gut, denn sie dämpft auch das Verlangen.", "Körperplan festlegen: Ausgangsgewicht (optional, über Apple Health), tägliches Schritte- oder Bewegungsziel und deine Essensregel ab Tag X: so essen wie bisher und langsam essen, keine neuen Snacks, kein Nachtisch und kein Zucker im Kaffee, wenn es das vorher nicht gab. Gleich mit einplanen, dass das Essen bald besser schmeckt. Das ist schön, aber eine Falle, wenn man zu schnell isst. Ob bei Appetit zwischendurch wasserreiches Obst oder Gemüse erlaubt ist, ist offen (Frage 20). Keine Diät, nur Bewegung und Plan.", "ok"], "11": ["Die Welle", "Ein starkes Verlangen fühlt sich endlos an, ist es aber nicht. Es steigt, erreicht nach Minuten seinen Höhepunkt und ebbt dann ab.", "SOS-Knopf testen: einmal die 3-Minuten-Übung durchspielen (Atmen, Wasser, kurz gehen) und 3 Lieblings-Aktivitäten aus der Ideen-Liste wählen. So kennt man sie, bevor man sie braucht.", "ok"], "10": ["Wer feiert mit?", "Aufhören ist schöner, wenn jemand Bescheid weiß und sich mitfreut.", "Verbündete wählen: 1 bis 3 Menschen, die von Tag X erfahren. Die App schlägt eine Nachricht vor, du schickst sie selbst ab, wenn du willst. Dazu 3 Regeln für den Umgang mit Rauchern ab Tag X: freundlich bleiben, nicht missionieren, Mut machen. Und die eigene Antwort-Karte, falls jemand eine anbietet: ein fröhlicher Satz, z. B. „Nee danke, mir geht's gerade richtig gut ohne.“", "erf"], "9": ["Geld bekommt ein Zuhause", "Ab Tag X bleibt jeden Tag Geld übrig. Damit es nicht einfach verdunstet, bekommt es heute einen festen Ort.", "Spar-Topf einrichten: ein Unterkonto, ein Sparschwein oder ein PayPal-Topf. In der App den Wochen-Reminder einstellen („Leg 47,60 € zurück“, #14) und die Wunschliste ordnen.", "idee"], "8": ["Die fertige Landkarte", "Drei Wochen Beobachtung, und jetzt siehst du dein ganzes Raucherleben auf einen Blick. Und für fast alles hast du schon eine neue Antwort.", "Landkarte abschließen: Welche häufigen Trigger haben noch keine Karte? Dafür 1 bis 2 Karten ergänzen. Die App zeigt den Anteil abgedeckter Trigger („82 % deiner Zigaretten haben eine neue Antwort“).", "idee"], "7": ["Noch 7 Mal schlafen", "Eine Woche noch. Was machst du am ersten freien Tag? Plan dir etwas Schönes, du hast es dir verdient.", "Tag X planen: grob in Morgen, Mittag und Abend aufteilen. Mindestens eine Sache, auf die du dich freust (Essen gehen, Ausflug, Kino), plus Bewegung.", "erf"], "6": ["Die ersten 3 Tage", "Die ersten 3 Tage sind die intensivsten, danach wird es Tag für Tag leichter. Viele spüren körperlich erstaunlich wenig. Du schläfst ja auch jede Nacht 8 Stunden ohne. Und wenn du mehr hustest, räumt deine Lunge gerade auf.", "3-Tage-Plan: für Tag X, X+1 und X+2 je ein Programm mit Bewegung, Beschäftigung für die Trigger-Zeiten und früh schlafen. Ausdrücklich alle normalen Situationen einplanen (Bahn, Einkaufen, Kaffee), nicht meiden, sondern das erste Mal ohne erleben. Dazu kommt die Liste „Was mich erwarten kann“ (Unruhe, Gereiztheit, Konzentration, Husten, ein Gefühl wie Hunger) mit zwei Hinweisen. Erstens: Wenn das Verlangen kommt, ist das ein gutes Zeichen, denn gerade stirbt ein Stück Sucht. Zweitens: Wenn du aus Versehen zur Schachtel greifst, ist das kein Drama. Du hast nur kurz vergessen, dass du frei bist.", "ok"], "5": ["Aufräumplan", "Wo überall hat sich das Rauchen eingenistet? Jacke, Auto, Balkon, Schublade …", "Fundorte-Liste: Feuerzeuge, Aschenbecher, Reserveschachteln. Am letzten Abend kommt alles weg. Optional: Jacke waschen, Auto reinigen lassen, damit Tag X frisch riecht.", "erf"], "4": ["Brief an dich", "Schreib dir selbst, warum du dich auf das freust, was jetzt kommt. Dieser Brief ist dein Anker für schwierige Minuten.", "Brief fertigstellen, aus der Gewinn-Liste von T-26. Er erscheint später im SOS-Moment. Optional als Sprachmemo.", "erf"], "3": ["Abschiedsrunde", "Die letzten Tage mit der Zigarette. Schau ihr noch einmal genau zu, ohne Wehmut. Du verlierst keinen Freund.", "Bewusst-Rauchen #3: die „Lieblingszigarette“ (z. B. zum Kaffee) ganz bewusst. Danach 3 Dinge notieren, die du sicher nicht vermissen wirst.", "erf"], "2": ["Letzter Einkauf", "Kauf nur noch so viele, wie du bis zum letzten Abend brauchst. Keine Reserve, denn ab übermorgen brauchst du keine mehr.", "Letzte Schachtel einteilen: Die App rechnet mit deinem Schnitt aus, wie viele Zigaretten bis zur gewählten Uhrzeit an T-1 reichen. Danach wird nichts mehr gekauft.", "erf"], "1": ["Der letzte Abend", "Heute rauchst du deine letzte Zigarette. Ganz in Ruhe, ganz bewusst und mit Vorfreude. Morgen bist du frei.", "Abschlussritual: Ort und Zeit wählen, die letzte Zigarette allein und bewusst rauchen und dabei die eigene Entscheidung treffen. Übrige Zigaretten einzeln ansehen und durchbrechen. Dann die Packung entsorgen, aufräumen und in der App auf „Das war meine letzte“ tippen. Der Zähler startet.", "erf"], "X": ["Frei", "Guten Morgen, Nichtraucher. Das ist kein Vorsatz, das ist schon wahr. Du musst nicht warten, bis du einer wirst, du bist es seit gestern Abend. Du gibst nichts auf, du startest das Rauchen nur nicht wieder neu. Bis heute Abend ist das Kohlenmonoxid aus deinem Blut.", "Tag-X-Plan von T-7 abrufen und die Sammlung „Erste Male ohne“ starten: Jede Trigger-Situation, die du heute ohne Zigarette erlebst, bekommt einen Haken. Ab hier übernimmt der normale App-Modus mit Zähler, Gift-Zähler, Geld und SOS.", "ok"]};
 /* ===== Vorbereitung (09_Vorbereitung.md): Tageskarten, Schnell-Log, Landkarte, Entkoppel-Karten, Ritual, Erste Male ohne ===== */
@@ -643,13 +676,77 @@ function prepClick(e,q){const el=q("[data-p]");if(!el)return false;const[a,v]=el
   default:return false}
  save();render();return true}
 
+/* Stichtag noch offen: umschauen, dann Plan schmieden */
+const pad2=n=>String(n).padStart(2,"0");
+const isoD=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const isoDT=d=>isoD(d)+`T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const parseD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(v||"");return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
+const tomorrow=()=>isoD(addD(mid(new Date()),1));
+function vOpen(hi){const day=PER_DAY*PRICE,v=st.oday||isoD(addD(mid(new Date()),28));
+ return head()+hi+`<div class="hero"><div class="k">Dein Stichtag</div><div class="v">Noch offen</div><div class="s">Schau dich in Ruhe um, es gibt keine Eile.</div></div>
+ <div class="card hl"><div class="k">Plan schmieden</div><h4>Wann soll dein Tag X sein?</h4>Sobald der Tag feststeht, bereitet dich die App Schritt für Schritt darauf vor. Bis dahin darfst du ganz normal weiterrauchen.
+ <div class="f"><label for="o-day">Dein Tag X</label><input id="o-day" type="date" min="${tomorrow()}" value="${v}"></div>
+ <button class="big" data-ox style="margin:12px 0 0">Stichtag festlegen</button></div>
+ <div class="card"><div class="k">Zum Umschauen</div><h4>Was dich erwartet</h4><p class="small" style="margin:0 0 10px">Hier siehst du schon jetzt, was du zurückbekommst.</p>
+ <button class="big alt" data-go="koerper" style="min-height:44px">Was dein Körper zurückholt</button><button class="big alt" data-go="gifte" style="min-height:44px">Was in einer Zigarette steckt</button><button class="big alt" data-go="ziele" style="min-height:44px;margin:0">Wofür du das Geld nimmst</button></div>`+tilesPre(day)}
+/* Begrüßung beim ersten Start: Name, Menge, Preis, Stand, Datum */
+function obSteps(){return["hi","name","much","price","stand",st.ob.mode==="quit"?"since":"when","done"]}
+function onbOpen(){const past=!cfg.open&&realH()>=0,x=cfg.onb&&!past&&!cfg.open&&kLeft()>=1?tagX():addD(mid(new Date()),28);
+ st.obStart=cfg.start;st.ob={i:0,mode:cfg.onb?(past?"quit":"plan"):"",when:cfg.onb?(cfg.open?"open":"date"):"",since:past?cfg.start:isoDT(new Date()),day:isoD(x)};
+ renderOnb()}
+function obCalc(){const d=PER_DAY*PRICE;return `Pro Zigarette <b>${eur(PRICE)}</b> · pro Tag <b>${eur(d)}</b><br>Im Monat <b>${eur(d*30.44)}</b> · im Jahr <b>${eur(d*365)}</b>`}
+function obOk(){const o=st.ob,k=obSteps()[o.i];
+ if(k==="much")return +cfg.perDay>=1&&+cfg.perDay<=100;
+ if(k==="price")return +cfg.price>0&&+cfg.pack>=1;
+ if(k==="stand")return !!o.mode;
+ if(k==="since"){const d=parseD(o.since);return !!d&&d<=new Date()}
+ if(k==="when")return o.when==="open"||(o.when==="date"&&!!parseD(o.day)&&o.day>=tomorrow());
+ return true}
+function renderOnb(){const el=$("onb"),o=st.ob;
+ if(!o){el.classList.remove("on");el.setAttribute("aria-hidden","true");return}
+ const S=obSteps(),k=S[o.i],nm=cfg.name.trim(),day=PER_DAY*PRICE;let b="",btn="Weiter";
+ const ch=(a,v,t,x)=>`<button class="choice" data-ob="${a}:${v}" aria-pressed="${o[a]===v}"><b>${t}</b><span>${x}</span></button>`;
+ switch(k){
+  case"hi":b=`<svg class="ob-mark"><use href="#mark"/></svg><h2>Willkommen bei <i>u</i>nchayn</h2><p class="ob-t">Schön, dass du da bist. Ein paar kurze Fragen, dann rechnet die App alles für dich aus: Geld, Zeit und was in deinem Körper passiert.</p>`;btn="Los geht's";break;
+  case"name":b=`<div class="ob-k">Kurz vorgestellt</div><h2>Wie heißt du?</h2><p class="ob-t">Damit die App dich mit Namen begrüßt. Ein Spitzname geht auch.</p><input id="ob-name" value="${esc(cfg.name)}" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Dein Name" enterkeyhint="next">`;btn=nm?"Weiter":"Ohne Namen weiter";break;
+  case"much":b=`<div class="ob-k">${nm?"Hallo "+esc(nm):"Dein Rauchen"}</div><h2>Wie viel rauchst du am Tag?</h2><p class="ob-t">An einem ganz normalen Tag. Wenn du schon aufgehört hast: wie viele waren es vorher?</p><input id="ob-perDay" type="number" inputmode="numeric" min="1" max="100" value="${cfg.perDay}" aria-label="Zigaretten pro Tag" enterkeyhint="next"><div class="chips">${[10,15,20,25,30].map(n=>`<button data-ob="pd:${n}" aria-pressed="${+cfg.perDay===n}">${n}</button>`).join("")}</div>`;break;
+  case"price":b=`<div class="ob-k">Dein Geld</div><h2>Was kostet deine Schachtel?</h2><p class="ob-t">Daraus rechnet die App, wie viel Geld du behältst.</p><div class="two"><div><label class="small" for="ob-price">Preis in €</label><input id="ob-price" type="number" inputmode="decimal" min="0" step="0.01" value="${cfg.price}"></div><div><label class="small" for="ob-pack">Stück pro Schachtel</label><input id="ob-pack" type="number" inputmode="numeric" min="1" max="200" value="${cfg.pack}"></div></div><div class="calc" id="ob-calc">${obCalc()}</div>`;break;
+  case"stand":b=`<div class="ob-k">Dein Stand</div><h2>Wo stehst du gerade?</h2><p class="ob-t">Beides ist ein guter Anfang.</p>${ch("mode","quit","Ich hab schon aufgehört","Dann rechnet die App ab deiner letzten Zigarette.")}${ch("mode","plan","Ich will aufhören","Die App hilft dir, einen Plan zu schmieden und dich vorzubereiten.")}`;break;
+  case"since":b=`<div class="ob-k">Stark!</div><h2>Seit wann genau?</h2><p class="ob-t">Wann war deine letzte Zigarette? Ungefähr reicht auch, du kannst es später ändern.</p><input id="ob-since" type="datetime-local" max="${isoDT(new Date())}" value="${o.since}">`;break;
+  case"when":b=`<div class="ob-k">Dein Plan</div><h2>Hast du schon einen Stichtag?</h2><p class="ob-t">Tag X ist dein erster Tag ohne. Bis dahin darfst du ganz normal weiterrauchen.</p>${ch("when","date","Ja, ich hab einen festen Tag","Dann bereitet dich die App Tag für Tag darauf vor.")}${o.when==="date"?`<label class="small" for="ob-day">Dein Tag X</label><input id="ob-day" type="date" min="${tomorrow()}" value="${o.day}" style="margin-bottom:12px">`:""}${ch("when","open","Noch offen","Erst mal umschauen und dann in Ruhe einen Plan schmieden.")}`;break;
+  case"done":{let h,t;
+   if(o.mode==="quit"){h=`${nm?esc(nm)+", du":"Du"} bist seit ${dur(st.h).replace(/(Tage|Monate|Jahre)$/,"$1n")} rauchfrei`;t=`Du hast schon <b>${eur(money())}</b> behalten und <b>${num(cigs(),0)}</b> Zigaretten nicht geraucht. Jede Minute kommt etwas dazu.`}
+   else if(o.when==="date"){const kk=kLeft();h=kk>1?`Noch ${kk} Tage bis Tag X`:"Morgen ist Tag X";t=`Tag X ist ${dLong(tagX())}. Ab dann behältst du <b>${eur(day*365)}</b> im Jahr. Bis dahin bereitet dich die App vor, mit einem kurzen Impuls pro Tag.`}
+   else{h="Kein Druck, schau dich um";t=`Schon jetzt siehst du, worum es geht: <b>${eur(day*365)}</b> im Jahr für dich statt für die Tabakindustrie. Wenn du bereit bist, legst du deinen Tag X fest, direkt auf der Startseite.`}
+   b=`<svg class="ob-mark"><use href="#mark"/></svg><div class="ob-k">Alles bereit</div><h2>${h}</h2><div class="ob-sum">${t}</div><p class="small" style="margin:8px 2px 0">Alles lässt sich später oben rechts in den Einstellungen ändern.</p>`;btn="Zur App";break}
+ }
+ el.innerHTML=`<div class="prog">${o.i?S.slice(1).map((x,j)=>`<i class="${j<o.i?"on":""}"></i>`).join(""):""}</div><div class="ob-top">${o.i?`<button class="lnk" data-ob="back">‹ Zurück</button>`:"<span></span>"}${cfg.onb&&k!=="done"?`<button class="lnk" data-ob="close">Schließen</button>`:""}</div><div class="ob-body">${b}</div><button class="big" data-ob="next"${obOk()?"":" disabled"} style="margin:0;flex:none">${btn}</button>`;
+ el.classList.add("on");el.setAttribute("aria-hidden","false")}
+function obRefresh(){const el=$("onb"),b=el.querySelector('[data-ob="next"]');if(!b)return;b.disabled=!obOk();
+ if(obSteps()[st.ob.i]==="name")b.textContent=cfg.name.trim()?"Weiter":"Ohne Namen weiter";
+ const c=$("ob-calc");if(c)c.innerHTML=obCalc();
+ el.querySelectorAll('[data-ob^="pd:"]').forEach(x=>x.setAttribute("aria-pressed",+x.dataset.ob.slice(3)===+cfg.perDay))}
+function onbClick(el){const o=st.ob,[a,v]=el.dataset.ob.split(":"),S=obSteps(),k=S[o.i];
+ switch(a){
+  case"back":o.i=Math.max(0,o.i-1);break;
+  case"close":st.ob=null;break;
+  case"pd":cfg.perDay=+v;applyCfg();break;
+  case"mode":o.mode=v;break;
+  case"when":o.when=v;break;
+  case"next":if(!obOk())return;
+   if(k==="since"){cfg.start=o.since;cfg.open=false}
+   if(k==="when"){if(o.when==="open")cfg.open=true;else{cfg.start=o.day+"T08:00";cfg.open=false}}
+   if(k==="since"||k==="when"){if(cfg.start!==st.obStart)st.prep=null;st.tt=false;applyCfg();sync();checkMedals(true)}
+   if(k==="done"){cfg.onb=true;st.ob=null;st.pv=null;save();renderOnb();go("heute");return}
+   o.i++;break}
+ save();renderOnb();if(!st.ob)render()}
 function vHeute(){
   const c=cigs(),m=money(),min=c*MIN,[a,b]=heroDur(st.h),n=ms().find(x=>x.h>st.h);
   const p=n?Math.min(100,st.h/n.h*100):100;
   const nm=nextMedal();
   const cough=st.h>=24&&st.h<1008?`<div class="card"><div class="k">Gut zu wissen</div>Mehr Husten in den ersten Wochen ist häufig: Deine Atemwege räumen auf.</div>`:"";
   const hi=`<div class="ttl">Hallo${cfg.name.trim()?" "+esc(cfg.name.trim()):""}</div>`;
-  if(pre())return vPrep(hi);
+  if(pre())return cfg.open?vOpen(hi):vPrep(hi);
   return head()+hi+`<div class="hero"><div class="k">${st.tt?"Rauchfrei seit (Zeitreise)":"Rauchfrei seit"}</div><div class="v">${a}</div><div class="s">${b} · seit ${dLong(shown())}</div></div>
   <div class="tiles">
    <div class="tile"><div class="k">Geld behalten</div><div class="v">${eur(m)}</div></div>
@@ -750,10 +847,11 @@ function render(){
   $("ro").textContent=dur(st.h);
   if(document.activeElement!==$("sl"))$("sl").value=toV(st.h);
   $("presets").innerHTML=PRE.map(([l,h])=>`<button data-h="${h}" aria-pressed="${Math.abs(st.h-h)<0.02}">${l}</button>`).join("");
-  $("nrt").setAttribute("aria-checked",st.nrt);$("tt").setAttribute("aria-checked",st.tt);
+  $("nrt").setAttribute("aria-checked",st.nrt);$("opn").setAttribute("aria-checked",!!cfg.open);
+  $("l-start").textContent=cfg.open?"Stichtag (gilt, sobald du den Schalter ausmachst)":realH()<0?"Stichtag: deine letzte Zigarette":"Letzte Zigarette";$("tt").setAttribute("aria-checked",st.tt);
   $("ttc").classList.toggle("off",!st.tt);
   $("ro").style.color=st.tt?"var(--lil)":"";
-  $("ttsub").textContent=st.tt?"An: die App rechnet mit der eingestellten Zeit":pre()?"Aus: dein Stichtag ist "+startDate().toLocaleDateString("de-DE"):"Aus: alles läuft ab deiner letzten Zigarette";
+  $("ttsub").textContent=st.tt?"An: die App rechnet mit der eingestellten Zeit":cfg.open?"Aus: dein Stichtag ist noch offen":pre()?"Aus: dein Stichtag ist "+startDate().toLocaleDateString("de-DE"):"Aus: alles läuft ab deiner letzten Zigarette";
   if(pre())$("ro").textContent="vor dem Stichtag";
   const day=PER_DAY*PRICE;
   $("calc").innerHTML=`Pro Zigarette <b>${eur(PRICE)}</b> · pro Tag <b>${eur(day)}</b><br>Im Monat <b>${eur(day*30.44)}</b> · im Jahr <b>${eur(day*365)}</b>`;
@@ -764,21 +862,26 @@ function sheet(on,id="sheet"){st.sheet=on?id:false;["sheet","set"].forEach(k=>{c
 function win(){st.run=false;st.wins++;save();checkMedals();render()}
 function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 setInterval(()=>{
-  if(st.tt)st.th+=1/3600;sync();tick();
+  if(st.tt)st.th+=1/3600;sync();tick();if(st.ob)return;
   if(st.run){st.left--;if(st.left<=0){win();return}}
   checkMedals();
-  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf"))return;if(st.rit>=0)return;
+  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf,#o-day"))return;if(st.rit>=0)return;
   render();
 },1000);
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let el;
+  if(el=q("#onb [data-ob]")){onbClick(el);return}
+  if(q("#onb"))return;
+  if(q("[data-ox]")){const v=st.oday||isoD(addD(mid(new Date()),28));if(!parseD(v)||v<tomorrow()){note("Bitte wähl einen Tag ab morgen.");return}
+   cfg.start=v+"T08:00";cfg.open=false;st.prep=null;st.oday="";applyCfg();sync();save();note("<b>Dein Tag X steht.</b> Jetzt geht's an die Vorbereitung.");go("heute");return}
   if(prepClick(e,q))return;
   if(q("#open")||q("[data-open-tt]")){sheet(true);return}
+  if(q("#home")){st.pv=null;go("heute");return}
   if(q("#cfg")){sheet(true,"set");return}
   if(q("[data-close]")||q("#veil")){sheet(false);return}
   if(q("#tt")){st.tt=!st.tt;if(st.tt)st.th=st.h>0.1?st.h:288;sync();checkMedals(true);save();render();return}
-  if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Ziele, Medaillen und Einstellungen gehen verloren. Nochmal tippen.";return}
-   Object.assign(cfg,DEF);st.goals=[];st.wins=0;st.read=[];st.got=[];st.tt=false;st.nrt=false;st.th=288;st.prep=null;st.log=[];st.cards=[];st.answer="";st.firsts={};st.ach=[];st.pv=null;applyCfg();sync();checkMedals(true);save();fill();sheet(false);go("heute");return}
+  if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Ziele, Medaillen und Einstellungen gehen verloren, danach startet die Begrüßung. Nochmal tippen.";return}
+   Object.assign(cfg,DEF);st.goals=[];st.wins=0;st.read=[];st.got=[];st.tt=false;st.nrt=false;st.th=288;st.prep=null;st.log=[];st.cards=[];st.answer="";st.firsts={};st.ach=[];st.pv=null;applyCfg();sync();checkMedals(true);save();fill();sheet(false);go("heute");onbOpen();return}
   if(el=q("[data-t]")){if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
   if(el=q("[data-ks]")){st.ks=st.ks===el.dataset.ks?"":el.dataset.ks;st.kmore=false;st.open="";render();return}
   if(el=q("[data-kv]")){st.kv=el.dataset.kv;st.open="";render();return}
@@ -789,16 +892,27 @@ document.addEventListener("click",e=>{
   if(el=q("[data-del]")){st.goals.splice(+el.dataset.del,1);save();render();return}
   if(el=q("[data-o]")){const id=el.dataset.o;st.open=st.open===id?"":id;if(el.dataset.r!==undefined&&!st.read.includes(+el.dataset.r)){st.read.push(+el.dataset.r);save();checkMedals()}render();return}
   if(q("#nrt")){st.nrt=!st.nrt;save();render();return}
+  if(q("#opn")){cfg.open=!cfg.open;if(cfg.open)st.tt=false;sync();checkMedals(true);save();render();return}
+  if(q("#reonb")){sheet(false);onbOpen();return}
   if(q("#add")){st.adding=true;render();setTimeout(()=>$("gn")&&$("gn").focus(),0);return}
   if(q("#go")){st.run=true;st.left=180;render();return}
   if(q("#won")){win();return}
   if(q("#shuffle")){const p=pool().filter(i=>i!==st.task);st.task=p[Math.floor(Math.random()*p.length)];render();return}
 });
 document.addEventListener("submit",e=>{if(e.target.id!=="gf")return;e.preventDefault();const n=$("gn").value.trim(),p=+$("gp").value;if(n&&p>0){st.goals.push({n,p});save()}st.adding=false;document.activeElement.blur();render()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.closest("#onb")){e.preventDefault();const b=$("onb").querySelector('[data-ob="next"]');b&&!b.disabled&&b.click();return}if((e.key==="Enter"||e.key===" ")&&e.target.id==="home"){e.preventDefault();e.target.click();return}if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
+$("onb").addEventListener("input",e=>{const t=e.target,v=t.value,o=st.ob;if(!o)return;
+  if(t.id==="ob-name")cfg.name=v;
+  else if(t.id==="ob-perDay"){if(v!==""&&+v>=0)cfg.perDay=+v;else cfg.perDay=0}
+  else if(t.id==="ob-price"){cfg.price=v===""?0:+v}
+  else if(t.id==="ob-pack"){cfg.pack=v===""?0:+v}
+  else if(t.id==="ob-since")o.since=v;
+  else if(t.id==="ob-day")o.day=v;
+  applyCfg();obRefresh()});
+document.addEventListener("input",e=>{if(e.target.id==="o-day")st.oday=e.target.value});
 $("sl").addEventListener("input",e=>{st.th=toH(+e.target.value);sync();checkMedals(true);render()});
 $("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;const v=e.target.value;
-  if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;cfg.start=v}else cfg[k]=v;
+  if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;cfg.start=v;cfg.open=false}else cfg[k]=v;
   applyCfg();sync();checkMedals(true);save();render()});
 /* Wischen nach unten schließt die Menüs */
 let sy=null;["sheet","set"].forEach(k=>{const s=$(k);
@@ -807,8 +921,11 @@ let sy=null;["sheet","set"].forEach(k=>{const s=$(k);
 /* Offline-Fähigkeit und Installierbarkeit (Android) */
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyCfg();sync();tick();checkMedals(true);render();
+/* Der Rahmen selbst darf nie verrutschen (z. B. wenn iOS ein Eingabefeld in Sicht schiebt) */
+$("shell").addEventListener("scroll",e=>{if(e.target.scrollTop||e.target.scrollLeft){e.target.scrollTop=0;e.target.scrollLeft=0}});
 $("app").addEventListener("scroll",e=>e.target.classList.toggle("scrolled",e.target.scrollTop>4),{passive:true});
-setTimeout(()=>$("splash").classList.add("gone"),900);
+if(!cfg.onb)onbOpen();
+setTimeout(()=>$("splash").classList.add("gone"),1800);
 }
 </script>
 </body>
