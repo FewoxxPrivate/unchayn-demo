@@ -21,7 +21,7 @@
    PICTURE der ganze Bildschirm ist die App; am Laptop steht sie in einem iPhone-17-Rahmen
    COLOUR Nachtgrund #050b0c, Karten #122022, Mint #5ef2c2 Gewinn, Himmel #8fc9ff vorsichtig, Flieder #c7b8ff Erfahrung
    TYPE Sora für Titel und Zahlen, iOS-Systemschrift für Text; LAYOUT Tabs unten, Demo-Menü als Bottom-Sheet */
-:root{color-scheme:dark;--bg:#050b0c;--card:#122022;--card2:#18292b;--line:#24393b;--ink:#eaf3f1;--mute:#9db0ae;--mint:#5ef2c2;--sky:#8fc9ff;--lil:#c7b8ff;--ash:#7d8a89;--rose:#ff8a7a;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+:root{--hair2:#1c2f31;--lil-line:#4a3f7a;--lil-bg:#1c1830;--nb-grab:rgba(255,255,255,.28);--scrim:rgba(0,0,0,.45);color-scheme:dark;--bg:#050b0c;--card:#122022;--card2:#18292b;--line:#24393b;--ink:#eaf3f1;--mute:#9db0ae;--mint:#5ef2c2;--sky:#8fc9ff;--lil:#c7b8ff;--ash:#7d8a89;--rose:#ff8a7a;--field:#0c1819;--hair:#22383a;--soft:#cfe3de;--on-mint:#062019;--nb-bg:rgba(44,56,58,.80);--nb-ink:#f2f6f5;--nb-sub:#d5dedd;--sys-bg:rgba(44,52,54,.94);--ios-blue:#0a84ff;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -119,8 +119,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .big{font:600 17px -apple-system,Inter,sans-serif;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--mint);color:#062019;cursor:pointer;margin-bottom:8px}
 .big.alt{background:var(--card2);color:var(--ink)}
 .big:active,.demo:active,.tabs button:active{transform:scale(.97)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px max(8px,var(--sb));background:rgba(9,18,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #182728;flex:none}
-.tabs button{background:none;border:0;color:var(--ash);font:500 10.5px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);padding:7px 6px max(8px,var(--sb));background:rgba(9,18,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #182728;flex:none}
+.tabs button{background:none;border:0;color:var(--ash);font:500 10px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--mint)}
 .toast{position:absolute;left:12px;right:12px;top:calc(var(--st) + 8px);z-index:5;background:#1b3b34;border:1px solid #2e6b5b;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px;transform:translateY(calc(-100% - var(--st) - 40px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s .4s;box-shadow:0 10px 30px -10px #000}
@@ -284,6 +284,79 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .onb .ob-wm i{font-style:normal;color:var(--mint)}
 .onb .ob-body.hi h2{text-wrap:balance}
 .onb .ob-body.hi p.ob-t{max-width:310px;margin:0 auto 10px;text-wrap:balance}
+/* Mitteilungen: iOS-Banner (Systemschrift, weil iOS es zeichnet), Großansicht, Erlaubnis-Dialog */
+.nb{position:absolute;left:8px;right:8px;top:calc(var(--st) + 8px);z-index:7;display:flex;gap:11px;align-items:flex-start;padding:11px 13px 15px;border-radius:22px;background:var(--nb-bg);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px -10px #000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:var(--nb-ink);transform:translateY(calc(-100% - var(--st) - 40px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s .4s;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.nb.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+.nb img{width:38px;height:38px;border-radius:9px;flex:none;-webkit-user-drag:none}
+.nb-b{flex:1;min-width:0}
+.nb-h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--mute);margin-bottom:1px}
+.nb-h span+span{letter-spacing:0;font-weight:400}
+.nb b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.nb p{margin:1px 0 0;font-size:15px;line-height:1.3;color:var(--nb-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nb-g{position:absolute;left:50%;bottom:5px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--nb-grab)}
+.nb-o{position:absolute;right:10px;bottom:4px;opacity:0;pointer-events:none;font:600 12px Inter,sans-serif;background:var(--card2);color:var(--ink);border:0;border-radius:999px;padding:4px 10px}
+.nb:focus-visible .nb-o{opacity:1;pointer-events:auto}
+.nb:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.nb.nb-s{position:relative;left:auto;right:auto;top:auto;transform:none;visibility:visible;transition:none;cursor:default;margin:4px 0 16px;z-index:auto;touch-action:auto}
+.nbx{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;padding:calc(var(--st) + 56px) 12px 20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.nbx.on{opacity:1;pointer-events:auto}
+.nbx .nb-s{margin:0 0 8px}
+.nbx .nb-s p{display:block;-webkit-line-clamp:unset}
+.nbx-a{background:var(--nb-bg);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-radius:16px;overflow:hidden}
+.nbx-a button{display:block;width:100%;min-height:48px;text-align:left;padding:0 16px;border:0;border-top:.5px solid rgba(255,255,255,.14);background:none;color:var(--nb-ink);font:400 16px -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer}
+.nbx-a button:first-child{border-top:0}
+.veil.nbv{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#perm{z-index:17}
+.sysd-w{position:absolute;inset:0;background:var(--scrim);display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;animation:fade .2s ease-out}
+.sysd{width:270px;border-radius:14px;background:var(--sys-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);text-align:center;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;overflow:hidden}
+.sysd b{display:block;font-size:17px;font-weight:600;padding:18px 16px 4px;line-height:1.3}
+.sysd p{margin:0;padding:0 16px 16px;font-size:13px;line-height:1.35;color:var(--nb-sub)}
+.sysd-b{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid rgba(255,255,255,.18)}
+.sysd-b button{min-height:44px;border:0;background:none;color:var(--ios-blue);font:400 17px -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer}
+.sysd-b button+button{border-left:.5px solid rgba(255,255,255,.18);font-weight:600}
+.sysd-n{font:600 12px Inter,sans-serif;color:var(--lil)}
+.optb{width:100%;background:none;border:0;border-top:1px solid var(--hair2);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.optb .small{white-space:nowrap}
+.card .chev{color:var(--ash);font:600 18px Inter,sans-serif}
+.nxm .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mrow2{cursor:default}
+.mrow2 .when{font-size:13px}
+.ked .chips button,#perm .chips button,.mrow2 .fmb{min-height:44px}
+#perm .lnk,#mitc .lnk,.kcard .lnk{display:inline-flex;align-items:center;min-height:44px}
+.mrow2 .mtx{margin:4px 0 0;line-height:1.4}
+.pre.lil button{color:var(--lil);border-color:var(--lil-line);background:var(--lil-bg)}
+.demo-l{display:block;margin:12px auto 0;color:var(--lil)!important}
+.sheet .back{margin:-2px 0 6px -2px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:2px 0 4px}
+.stair div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:6px 4px 5px;text-align:center;min-width:0}
+.stair b{display:block;font:700 16px Sora,sans-serif;color:var(--mute)}
+.stair span{display:block;font-size:11px;line-height:1.2;color:var(--ash);overflow:hidden;text-overflow:ellipsis}
+.stair .on{border-color:var(--mint)}.stair .on b{color:var(--mint)}.stair .on span{color:var(--ink)}
+.wegl{margin:8px 0 0;padding-left:18px}.wegl li{margin:2px 0}
+.kurz{margin:8px 2px 0}
+.leicht{margin:0 0 8px;color:var(--sky)}
+/* Trigger-Liste: nach links wischen zeigt Löschen (wie iOS), ganz durchwischen löscht sofort */
+.swl{background:var(--field);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.swr{position:relative;overflow:hidden;border-top:1px solid var(--hair)}
+.swr:first-child{border-top:0}
+.swd{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:#e5484d;color:#fff;font:600 14px -apple-system,Inter,sans-serif;cursor:pointer}
+.swc{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 12px 7px 14px;background:var(--field);touch-action:pan-y;transition:transform .25s cubic-bezier(.2,.8,.2,1);cursor:grab}
+.swc b{font-weight:600;font-size:15px}
+.swc.on b{color:var(--mint)}
+.tradd{display:flex;gap:8px;margin:10px 0 0}
+.tradd input{flex:1;font:16px -apple-system,Inter,sans-serif;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-height:44px;user-select:text;-webkit-user-select:text}
+.onb .tradd input{font:16px -apple-system,Inter,sans-serif;min-height:44px;padding:9px 12px;border-radius:14px}
+.onb .ob-body.top{justify-content:flex-start}
+.onb .ob-body>*{flex-shrink:0}
+.swd{opacity:0}
+.swr.sw .swd{opacity:1}
+.onb .swl{text-align:left}
+.xtra{border-top:1px solid var(--hair);margin-top:12px;padding-top:8px}
+.xtra>.k{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.xt{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.xt span{color:var(--ash);font-size:18px}
+.satz{margin:8px 0 0;padding:9px 12px;background:var(--field);border-radius:14px;font-size:15px;line-height:1.45}
 @media(min-width:620px) and (min-height:620px){
  body{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#12302b,#050b0c 70%)}
  .shell{position:relative;inset:auto;width:402px;height:min(874px,calc(100vh - 40px));border-radius:56px;box-shadow:0 0 0 11px #2b3133,0 0 0 12.5px #6e777a,0 40px 80px -20px #000}
@@ -291,7 +364,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
  .sbar svg{height:12px}
  .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:12}
  .hdr{padding-top:6px}
- .toast{top:58px}
+ .toast,.nb{top:58px}
+ .nbx{padding-top:104px}
   .onb{padding-top:56px;padding-bottom:30px}
  .tabs{padding-bottom:26px}
  .sheet{padding-bottom:30px}
@@ -312,6 +386,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   <div class="island"></div>
   <div class="sbar"><span id="clock">9:41</span><svg viewBox="0 0 64 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 4.5a8 8 0 0 1 11 0l-1.4 1.4a6 6 0 0 0-8.2 0zM29.8 7.3a4 4 0 0 1 5.4 0L32.5 10z"/><rect x="42" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="44" y="3" width="13" height="6" rx="1.5"/><rect x="62" y="4" width="2" height="4" rx="1"/></svg></div>
   <div class="toast" id="toast" role="status"></div>
+  <div class="nb" id="nb" role="button" tabindex="-1" aria-hidden="true" aria-label="Mitteilung von Unchayn, tippen zum Öffnen"></div>
+  <div class="sr" id="nblive" aria-live="polite"></div>
   <main class="app" id="app"></main>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <div class="veil" id="veil"></div>
@@ -324,7 +400,9 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
       <label class="small" for="sl">Feiner einstellen</label>
       <input type="range" id="sl" min="0" max="1000" value="0">
     </div>
-    <p class="note">Nur für die Demo. Die Zeitreise ändert nichts an deinen Einstellungen.</p>
+    <div class="small" style="margin-top:12px;color:var(--lil)">Mitteilung simulieren</div>
+    <div class="pre lil" id="nbsim"></div>
+    <p class="note">Nur für die Demo. Die Zeitreise ändert nichts an deinen Einstellungen. In der iPhone-App kommen die Mitteilungen zur geplanten Zeit.</p>
     <button class="big" data-close style="margin:12px 0 0">Fertig</button>
   </section>
   <section class="sheet" id="set" aria-label="Einstellungen" aria-hidden="true">
@@ -344,12 +422,17 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
     <div class="f"><label for="c-brand">Marke</label><input id="c-brand" data-c="brand" maxlength="30" autocomplete="off" placeholder="optional"></div>
     <div class="calc" id="calc"></div>
     <div class="opt"><div><b>Nikotinersatz</b><div class="small">Pflaster oder Kaugummi: Nikotin-Meilensteine werden ausgeblendet</div></div><button class="sw" id="nrt" role="switch" aria-checked="false" aria-label="Nikotinersatz"></button></div>
+    <button class="opt optb" id="mitrow"><div><b>Mitteilungen</b><div class="small">Impuls, Ritual, Begleitung</div></div><span class="small" id="mitst">Aus ›</span></button>
     <button class="big alt" id="reonb" style="margin:14px 0 0">Begrüßung nochmal durchgehen</button>
-    <button class="danger" id="reset">Alles zurücksetzen</button>
+    <button class="danger" id="reset">App komplett zurücksetzen</button>
+    <p class="note" style="margin:6px 2px 0">Zum Testen: löscht alle Eingaben und startet die App neu wie beim ersten Öffnen, mit der Begrüßung. Die Vorschläge (20 Stück, 6,80 € …) sind dann wieder eingetragen.</p>
     <button class="big" data-close style="margin:12px 0 0">Fertig</button>
   </section>
+  <div class="nbx" id="nbx" role="dialog" aria-modal="true" aria-labelledby="nbx-t" aria-hidden="true"></div>
+  <section class="sheet" id="mit" aria-label="Mitteilungen" aria-hidden="true"><div class="grab"></div><div id="mitc"></div><button class="big" data-close style="margin:14px 0 0">Fertig</button></section>
   <div class="rit" id="rit" aria-hidden="true"></div>
   <div class="onb" id="onb" aria-hidden="true" role="dialog" aria-label="Willkommen bei Unchayn"></div>
+  <div class="onb" id="perm" role="dialog" aria-modal="true" aria-labelledby="pm-h" aria-hidden="true"></div>
   <div class="splash" id="splash"><svg><use href="#mark"/></svg><span><i>u</i>nchayn</span></div>
 </div>
 
@@ -472,7 +555,12 @@ const TASKS=[
  ["Hände beschäftigen","Stift drehen, Gummiband, Schlüsselbund. Die Hände wollen etwas zu tun, gib es ihnen.","büro weg","Idee"],
  ["3 Minuten aufräumen","Eine Schublade, der Schreibtisch, die Spüle. Wenn du fertig bist, ist der Drang es auch.","haus büro","Idee"],
  ["Nacken lösen","Kopf langsam nach links, rechts, vorne neigen. Je 20 Sekunden. Schultern fallen lassen.","büro haus weg","Idee"],
- ["Laut mitsingen","Ein Lied, Kopfhörer rein, mitsummen oder mitsingen. Rauchen und Singen geht nicht gleichzeitig.","haus weg","Idee"]
+ ["Laut mitsingen","Ein Lied, Kopfhörer rein, mitsummen oder mitsingen. Rauchen und Singen geht nicht gleichzeitig.","haus weg","Idee"],
+ ["Foto von etwas Schönem","Schau dich um und fotografier eine Sache, die dir gefällt. Licht, ein Gesicht, ein Detail.","büro haus weg","Idee"],
+ ["Deinen Brief lesen","Lies die Zeilen, die du dir vor Tag X geschrieben hast. Sie sind für genau so einen Moment.","büro haus weg","Idee"],
+ ["Kopf-Rätsel","Spiel im Kopf eine Pokerhand durch oder zähl von 100 in Siebenerschritten rückwärts.","büro haus weg","Idee"],
+ ["Hunger oder Verlangen?","Wann hast du zuletzt gegessen? Unter 2 Stunden: eher das Verlangen. Ein Glas Wasser, 20 Schritte.","büro haus weg","Idee"],
+ ["Den Satz kenn ich","„Nur heute“, „eine geht doch“: alter Takt. Lächeln, weitergehen.","büro haus weg","Idee"]
 ];
 const PLACES=[["büro","Arbeit"],["haus","Zuhause"],["weg","Unterwegs"]];
 /* Medaillen als Ketten: jede Kette hat Bronze, Silber, Gold und Platin */
@@ -526,8 +614,9 @@ const MAXH=21*H, MINH=0.1;
 let saved={};try{saved=JSON.parse(localStorage.getItem("unchayn-v2")||"{}")}catch(e){}
 const DEF={name:"",start:"2027-01-04T08:00",perDay:20,mins:5,pack:20,price:6.8,brand:"",open:false,onb:false};
 const cfg=Object.assign({},DEF,saved.cfg||{});
-const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false,kv:"next",ks:"",kmore:false,prep:saved.prep??null,pv:null,log:saved.log??[],cards:saved.cards??[],answer:saved.answer??"",firsts:saved.firsts??{},ach:saved.ach??[],qb:false,ke:null,rit:-1};
-const save=()=>{try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg,prep:st.prep,log:st.log,cards:st.cards,answer:st.answer,firsts:st.firsts,ach:st.ach}))}catch(e){}};
+const st={h:0,th:saved.th??saved.h??288,tt:saved.tt??false,tab:"heute",nrt:saved.nrt??false,open:"",wins:saved.wins??3,read:saved.read??[],goals:saved.goals??[{n:"Rennrad",p:600},{n:"Wochenende am Meer",p:350},{n:"Weltreise",p:8000}],place:"büro",task:-1,left:0,run:false,adding:false,got:[],sheet:false,kv:"next",ks:"",kmore:false,prep:saved.prep??null,pv:null,log:saved.log??[],cards:saved.cards??[],answer:saved.answer??"",firsts:saved.firsts??{},ach:saved.ach??[],trig:saved.trig??null,trigc:saved.trigc??[],fml:saved.fml??[],dop:"",qb:false,ke:null,rit:-1};
+let NOSAVE=false;
+const save=()=>{if(NOSAVE)return;try{localStorage.setItem("unchayn-v2",JSON.stringify({wins:st.wins,read:st.read,goals:st.goals,th:st.th,tt:st.tt,nrt:st.nrt,cfg,prep:st.prep,log:st.log,cards:st.cards,answer:st.answer,firsts:st.firsts,ach:st.ach,mit:st.mit,fav:st.fav,fired:st.fired,trig:st.trig,trigc:st.trigc,fml:st.fml}))}catch(e){}};
 function applyCfg(){PER_DAY=Math.max(0,+cfg.perDay||0);MIN=Math.max(0,+cfg.mins||0);PRICE=Math.max(0,+cfg.price||0)/Math.max(1,+cfg.pack||1)}
 function startDate(){const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(cfg.start||"");return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):new Date()}
 const realH=()=>(Date.now()-startDate())/36e5;
@@ -551,108 +640,144 @@ const ms=()=>MS.filter(m=>!(st.nrt&&m.nrt));
 const pctTxt=p=>p>=100?"100 %":num(p,p<10?3:2)+" %";
 const ICON={
  heute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+ ent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 7H7a5 5 0 0 0 0 10h2.5M14.5 7H17a5 5 0 0 1 0 10h-2.5M8 12h2.5M13.5 12H16"/></svg>',
  koerper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v7M12 11c-2 1-5 1-6 5s1 5 3 4 3-5 3-9zM12 11c2 1 5 1 6 5s-1 5-3 4-3-5-3-9z"/></svg>',
  gifte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
  ziele:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="6"/><path d="M9 15l-2 6 5-2 5 2-2-6"/></svg>',
  sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>'
 };
 const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
-const TABS=[["heute","Heute"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
+const TABS=[["heute","Heute"],["ent","Entkoppeln"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const head=t=>`<div class="hdr"><span class="brand" id="home" role="button" tabindex="0" aria-label="Zur Startansicht"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo${st.tt?" tt":""}" id="open" aria-label="Zeitreise öffnen">${CLK}${st.tt?dur(st.h):pre()?"Stichtag":dur(st.h)}</button><button class="gear" id="cfg" aria-label="Einstellungen">${GEAR}</button></span></div>`;
 
-const PD={"28": ["Der Tag steht", "In 28 Tagen darfst du aufhören. Bis dahin musst du gar nichts ändern, nur ein bisschen genauer hinschauen. Das hier wird kein Verzicht, das wird ein Countdown.", "Stichtag-Karte gestalten: Datum, Farbe und ein Satz „Am Tag X freue ich mich auf …“. Die Karte wird zum Countdown auf dem Startbildschirm.", "erf"], "27": ["Rauch ruhig weiter", "Reduzieren macht jede Zigarette kostbarer, deshalb lassen wir das. Wer an einem festen Tag ganz aufhört, schafft es sogar häufiger als jemand, der erst runterfährt.", "Trigger-Tagebuch starten: Bei jeder Zigarette heute einmal tippen und einen Trigger wählen (Bahn, Laden, Kaffee, nach dem Essen, Pause, einfach so …). Nur beobachten, nicht bewerten.", "ok"], "26": ["Was du gewinnst", "Du verlierst nichts. Du holst dir etwas zurück: Luft, Geschmack, Geld, Zeit und Freiheit. Heute schreibst du auf, was genau.", "Gewinn-Liste: 5 Dinge, auf die du dich nach dem Aufhören freust. Sie sind der Grundstein für den Brief an dich. Zum Einstieg die Frage: „Könntest du zurück vor deine allererste Zigarette, würdest du sie noch einmal rauchen?“ (F22). Optional zeigt die App die Lebenserwartungs-Zahl mit Hinweis.", "ok"], "25": ["Die erste des Tages", "Die erste Zigarette am Morgen gilt als die beste. Sie knallt am stärksten rein, weil sich dein Körper über Nacht schon ein Stück vom Nikotin erholt hat. Heute prüfst du, wie sie sich wirklich anfühlt.", "Bewusst-Rauchen #1: die erste Zigarette ohne Handy, ohne Kaffee und ohne Gespräch. Danach 3 Wörter notieren: Geschmack, Gefühl, eine Minute später.", "erf"], "24": ["Dein Rhythmus", "Schau dir deine Uhrzeiten an. Fällt dir ein Takt auf? Nikotin baut sich schnell ab, und der Körper meldet sich in recht festen Abständen.", "Erste Trigger-Landkarte ansehen: Wann rauchst du, und wie groß sind die Abstände? Tipp: Welche Zigarette war reine Automatik? Markiere sie mit 🤖. Optional der Umräum-Test: Stell heute deine Kaffeetassen an einen anderen Platz und beobachte, wie schnell du dich daran gewöhnst. Eine echte Gewohnheit stellt man in ein paar Tagen um.", "ok"], "23": ["Was es kostet", "Rund 6,80 € und 1 Std. 40 Min. jeden Tag. Das sind im Jahr etwa 2.480 € und rund 25 volle Tage.", "Ersten Wunsch anlegen: Foto und Preis. Die App rechnet aus, wie viele rauchfreie Tage er kostet. Beispiel: „Ab Tag X in 41 Tagen erreicht.“", "ok"], "22": ["Deine Top 5", "Eine Woche Daten! Jetzt weißt du, wo die Zigarette in deinem Alltag festhängt.", "Trigger taufen: Die App zeigt die 5 häufigsten Trigger und hochgerechnet, wie oft du jede Verknüpfung im Jahr „übst“ (z. B. „Kaffee + Zigarette: ca. 1.100-mal im Jahr“). Gib jedem Trigger einen Spitznamen (z. B. „Bahnsteig-Reflex“). Was einen Namen hat, verliert an Macht.", "erf"], "21": ["Die Nikotin-Schleife", "Jede Zigarette lindert ein leises Unbehagen, das die vorige ausgelöst hat, wie ein Jucken, das vom Kratzen kommt. Du rauchst, um dich so zu fühlen, wie Nichtraucher sich die ganze Zeit fühlen.", "Spüren statt rauchen, kurz: Halte bei 3 Zigaretten vorher 10 Sekunden inne. Was genau fehlt gerade? Notiere ein Wort. Danach ganz normal rauchen.", "ok"], "20": ["Der Entspannungs-Test", "Fühlt sich Rauchen entspannend an? Es nimmt dir nur den Stress, den es dir eine halbe Stunde vorher selbst gemacht hat. Und Ex-Raucher sind auf Dauer im Schnitt ruhiger als vorher.", "Puls-Experiment mit der Watch: Ruhepuls vor einer Zigarette und 5 Minuten danach. Das Ergebnis kommt in die Landkarte.", "ok"], "19": ["Ein Produkt mit Entwicklungsabteilung", "Die Zigarette ist kein Stück Natur. Irgendwo sitzen Leute und tüfteln daran, wie sie dir möglichst lange dein Geld abnehmen: Nikotin schnell rein, Rauch schön sanft, und morgen brauchst du die nächste. Du trägst ihnen das Geld hinterher, bei Regen und bei Schnee. Wie lange noch?", "Schachtel-Detektiv und Werbe-Check: Schau dir deine Packung an wie ein Produktdesigner. Mini-Quiz in der App: „Was steckt drin, und warum?“ (Zusatzstoffe, Ammoniak, Aromen, Filterlöcher). Danach: Welches Bild von Rauchen hast du im Kopf (Freiheit, Entspannung, Pause mit Kollegen)? Und wo kommt es her? Zum Schluss: „Wie viel hast du ihnen schon gezahlt?“ Die App rechnet aus Raucherjahren und Packungspreis eine grobe Summe hoch (bei Jonas zu heutigen Preisen rund 62.000 € in 25 Jahren, real etwas weniger, weil Zigaretten früher billiger waren; als Schätzung kennzeichnen).", "erf"], "18": ["Was wirklich drin ist", "Im Rauch stecken Tausende Stoffe. Kohlenmonoxid zum Beispiel. Das Schöne: Es ist schon einen Tag nach deiner letzten Zigarette aus dem Blut.", "Drei Stoffe im Gift-Lexikon aufklappen und lesen. Einer davon wird dein „Lieblings-Weg-damit-Stoff“ für den Gift-Zähler ab Tag X.", "ok"], "17": ["Der Genuss-Test", "Heute rauchst du eine Zigarette ganz bewusst, so wie ein Weinkenner probiert. Ehrlich: Wie schmeckt sie wirklich?", "Bewusst-Rauchen #2 mit Paff-Test und Nase-zu-Test: die ersten Züge nur paffen, ohne zu inhalieren. Wie schmeckt der Rauch pur? Dann einen Zug mit zugehaltener Nase. Was bleibt vom „Geschmack“? Danach normal weiterrauchen und auf Geruch an den Fingern und Gefühl im Hals achten. Bewertung 1 bis 10. Wird mit T-25 verglichen.", "erf"], "16": ["Gründe-Check", "Warum man aufhören sollte, weißt du längst. Heute drehen wir es um: Was ist eigentlich so toll am Rauchen? Wir prüfen jeden Grund einzeln.", "Gründe-Check als Quiz: Stress, Genuss, Gewohnheit, Geselligkeit, Langeweile, Konzentration, Schlanksein. Zu jedem Grund eine kurze Karte: Was steckt wirklich dahinter? (z. B. Stress → T-20, Genuss → T-17, Gewohnheit → Umräum-Test von T-24, Schlanksein → war ein Werbespruch, Zunehmen hängt vor allem davon ab, ob man Rauchen durch Essen ersetzt). Jede Karte mit Quelle bzw. Kennzeichnung. Keine Kilo-Prognose.", "ok"], "15": ["Halbzeit", "Zwei Wochen geschafft, ohne irgendetwas aufzugeben. Du weißt jetzt mehr über deine Zigaretten als die meisten Raucher je wissen.", "Der Satz-Test: Vervollständige „Ich rauche, weil …“. Die App zeigt dann, was Woche 2 dazu ergeben hat (z. B. „… weil es entspannt“ → Puls-Experiment).", "erf"], "14": ["Deine Entkoppel-Karten", "Ein Trigger ist nur ein Signal, eine eingeübte Verknüpfung. Ab Tag X erlebst du jede dieser Situationen einmal ganz bewusst ohne Zigarette. Nach zwei- oder dreimal ist die Verknüpfung schon schwächer. Du brauchst keinen Ersatz, nur einen Plan.", "3 Entkoppel-Karten für die Top-3-Trigger. Jede Karte hat einen Satz für den Moment („Aus der Bahn, und ich geh einfach weiter.“) und höchstens eine kleine Handlung ohne Essen (Atemzüge, Musik, Schritte). Die App schlägt vor, du wählst aus.", "ok"], "13": ["Probelauf", "Heute probierst du eine Karte schon einmal aus. Danach darfst du ganz normal rauchen.", "Generalprobe: Bei einem Trigger zuerst die Karte durchspielen und erst dann rauchen. Wie hat es sich angefühlt? (leicht, okay, komisch)", "idee"], "12": ["Dein Körperplan", "Der Grund für den Rückfall damals war das Gewicht, deshalb planen wir es diesmal von Anfang an mit. Zwei Dinge sind wichtig: Der Entzug fühlt sich an wie Hunger, ist aber keiner, also iss ihn nicht weg. Und Bewegung ist doppelt gut, denn sie dämpft auch das Verlangen.", "Körperplan festlegen: Ausgangsgewicht (optional, über Apple Health), tägliches Schritte- oder Bewegungsziel und deine Essensregel ab Tag X: so essen wie bisher und langsam essen, keine neuen Snacks, kein Nachtisch und kein Zucker im Kaffee, wenn es das vorher nicht gab. Gleich mit einplanen, dass das Essen bald besser schmeckt. Das ist schön, aber eine Falle, wenn man zu schnell isst. Ob bei Appetit zwischendurch wasserreiches Obst oder Gemüse erlaubt ist, ist offen (Frage 20). Keine Diät, nur Bewegung und Plan.", "ok"], "11": ["Die Welle", "Ein starkes Verlangen fühlt sich endlos an, ist es aber nicht. Es steigt, erreicht nach Minuten seinen Höhepunkt und ebbt dann ab.", "SOS-Knopf testen: einmal die 3-Minuten-Übung durchspielen (Atmen, Wasser, kurz gehen) und 3 Lieblings-Aktivitäten aus der Ideen-Liste wählen. So kennt man sie, bevor man sie braucht.", "ok"], "10": ["Wer feiert mit?", "Aufhören ist schöner, wenn jemand Bescheid weiß und sich mitfreut.", "Verbündete wählen: 1 bis 3 Menschen, die von Tag X erfahren. Die App schlägt eine Nachricht vor, du schickst sie selbst ab, wenn du willst. Dazu 3 Regeln für den Umgang mit Rauchern ab Tag X: freundlich bleiben, nicht missionieren, Mut machen. Und die eigene Antwort-Karte, falls jemand eine anbietet: ein fröhlicher Satz, z. B. „Nee danke, mir geht's gerade richtig gut ohne.“", "erf"], "9": ["Geld bekommt ein Zuhause", "Ab Tag X bleibt jeden Tag Geld übrig. Damit es nicht einfach verdunstet, bekommt es heute einen festen Ort.", "Spar-Topf einrichten: ein Unterkonto, ein Sparschwein oder ein PayPal-Topf. In der App den Wochen-Reminder einstellen („Leg 47,60 € zurück“, #14) und die Wunschliste ordnen.", "idee"], "8": ["Die fertige Landkarte", "Drei Wochen Beobachtung, und jetzt siehst du dein ganzes Raucherleben auf einen Blick. Und für fast alles hast du schon eine neue Antwort.", "Landkarte abschließen: Welche häufigen Trigger haben noch keine Karte? Dafür 1 bis 2 Karten ergänzen. Die App zeigt den Anteil abgedeckter Trigger („82 % deiner Zigaretten haben eine neue Antwort“).", "idee"], "7": ["Noch 7 Mal schlafen", "Eine Woche noch. Was machst du am ersten freien Tag? Plan dir etwas Schönes, du hast es dir verdient.", "Tag X planen: grob in Morgen, Mittag und Abend aufteilen. Mindestens eine Sache, auf die du dich freust (Essen gehen, Ausflug, Kino), plus Bewegung.", "erf"], "6": ["Die ersten 3 Tage", "Die ersten 3 Tage sind die intensivsten, danach wird es Tag für Tag leichter. Viele spüren körperlich erstaunlich wenig. Du schläfst ja auch jede Nacht 8 Stunden ohne. Und wenn du mehr hustest, räumt deine Lunge gerade auf.", "3-Tage-Plan: für Tag X, X+1 und X+2 je ein Programm mit Bewegung, Beschäftigung für die Trigger-Zeiten und früh schlafen. Ausdrücklich alle normalen Situationen einplanen (Bahn, Einkaufen, Kaffee), nicht meiden, sondern das erste Mal ohne erleben. Dazu kommt die Liste „Was mich erwarten kann“ (Unruhe, Gereiztheit, Konzentration, Husten, ein Gefühl wie Hunger) mit zwei Hinweisen. Erstens: Wenn das Verlangen kommt, ist das ein gutes Zeichen, denn gerade stirbt ein Stück Sucht. Zweitens: Wenn du aus Versehen zur Schachtel greifst, ist das kein Drama. Du hast nur kurz vergessen, dass du frei bist.", "ok"], "5": ["Aufräumplan", "Wo überall hat sich das Rauchen eingenistet? Jacke, Auto, Balkon, Schublade …", "Fundorte-Liste: Feuerzeuge, Aschenbecher, Reserveschachteln. Am letzten Abend kommt alles weg. Optional: Jacke waschen, Auto reinigen lassen, damit Tag X frisch riecht.", "erf"], "4": ["Brief an dich", "Schreib dir selbst, warum du dich auf das freust, was jetzt kommt. Dieser Brief ist dein Anker für schwierige Minuten.", "Brief fertigstellen, aus der Gewinn-Liste von T-26. Er erscheint später im SOS-Moment. Optional als Sprachmemo.", "erf"], "3": ["Abschiedsrunde", "Die letzten Tage mit der Zigarette. Schau ihr noch einmal genau zu, ohne Wehmut. Du verlierst keinen Freund.", "Bewusst-Rauchen #3: die „Lieblingszigarette“ (z. B. zum Kaffee) ganz bewusst. Danach 3 Dinge notieren, die du sicher nicht vermissen wirst.", "erf"], "2": ["Letzter Einkauf", "Kauf nur noch so viele, wie du bis zum letzten Abend brauchst. Keine Reserve, denn ab übermorgen brauchst du keine mehr.", "Letzte Schachtel einteilen: Die App rechnet mit deinem Schnitt aus, wie viele Zigaretten bis zur gewählten Uhrzeit an T-1 reichen. Danach wird nichts mehr gekauft.", "erf"], "1": ["Der letzte Abend", "Heute rauchst du deine letzte Zigarette. Ganz in Ruhe, ganz bewusst und mit Vorfreude. Morgen bist du frei.", "Abschlussritual: Ort und Zeit wählen, die letzte Zigarette allein und bewusst rauchen und dabei die eigene Entscheidung treffen. Übrige Zigaretten einzeln ansehen und durchbrechen. Dann die Packung entsorgen, aufräumen und in der App auf „Das war meine letzte“ tippen. Der Zähler startet.", "erf"], "X": ["Frei", "Guten Morgen, Nichtraucher. Das ist kein Vorsatz, das ist schon wahr. Du musst nicht warten, bis du einer wirst, du bist es seit gestern Abend. Du gibst nichts auf, du startest das Rauchen nur nicht wieder neu. Bis heute Abend ist das Kohlenmonoxid aus deinem Blut.", "Tag-X-Plan von T-7 abrufen und die Sammlung „Erste Male ohne“ starten: Jede Trigger-Situation, die du heute ohne Zigarette erlebst, bekommt einen Haken. Ab hier übernimmt der normale App-Modus mit Zähler, Gift-Zähler, Geld und SOS.", "ok"]};
+const PD={"28": ["Der Tag steht", "In 28 Tagen darfst du aufhören. Bis dahin musst du gar nichts ändern, nur ein bisschen genauer hinschauen. Das hier wird kein Verzicht, das wird ein Countdown.", "Stichtag-Karte gestalten: Datum, Farbe und ein Satz „Am Tag X freue ich mich auf …“. Die Karte wird zum Countdown auf dem Startbildschirm.", "erf", "Datum bestätigen und „Am Tag X freue ich mich auf …“ antippen."], "27": ["Rauch ruhig weiter", "Reduzieren macht jede Zigarette kostbarer, deshalb lassen wir das. Wer an einem festen Tag ganz aufhört, schafft es sogar häufiger als jemand, der erst runterfährt.", "Trigger-Tagebuch starten: Bei jeder Zigarette heute einmal tippen und einen Trigger wählen (Bahn, Laden, Kaffee, nach dem Essen, Pause, einfach so …). Nur beobachten, nicht bewerten. Der Trigger ist optional, „weiß nicht“ zählt auch. Die ersten 7 Tage tippst du jede an, danach nur noch, wenn du magst.", "ok", "Die nächste Zigarette einmal antippen. Fertig."], "26": ["Was du gewinnst", "Du verlierst nichts. Du holst dir etwas zurück: Luft, Geschmack, Geld, Zeit und Freiheit. Heute schreibst du auf, was genau.", "Gewinn-Liste: 5 Dinge, auf die du dich nach dem Aufhören freust, zum Antippen aus Vorschlägen oder als eigener Text. Sie sind der Grundstein für den Brief an dich. Zum Einstieg: Stell dir den ersten Morgen nach Tag X vor. Was ist anders?", "ok", "3 Gewinne aus den Vorschlägen antippen."], "25": ["Die erste des Tages", "Die erste Zigarette am Morgen gilt als die beste. Sie knallt am stärksten rein, weil sich dein Körper über Nacht schon ein Stück vom Nikotin erholt hat. Heute prüfst du, wie sie sich wirklich anfühlt.", "Bewusst-Rauchen #1: die erste Zigarette ohne Handy, ohne Kaffee und ohne Gespräch. Danach 3 Wörter notieren: Geschmack, Gefühl, eine Minute später.", "erf", "Bei der ersten Zigarette heute ein Wort zum Geschmack notieren."], "24": ["Dein Rhythmus", "Schau dir deine Uhrzeiten an. Fällt dir ein Takt auf? Nikotin baut sich schnell ab, und der Körper meldet sich in recht festen Abständen.", "Erste Trigger-Landkarte ansehen: Wann rauchst du, und wie groß sind die Abstände? Tipp: Welche Zigarette war reine Automatik? Markiere sie mit 🤖. Optional der Umräum-Test: Stell heute deine Kaffeetassen an einen anderen Platz und beobachte, wie schnell du dich daran gewöhnst. Eine echte Gewohnheit stellt man in ein paar Tagen um.", "ok", "Die Landkarte ansehen: Wo ist dein längster Abstand?"], "23": ["Was es kostet", "Rund 6,80 € und 1 Std. 40 Min. jeden Tag. Das sind im Jahr etwa 2.480 € und rund 25 volle Tage.", "Ersten Wunsch anlegen: Foto und Preis. Die App rechnet aus, wie viele rauchfreie Tage er kostet. Beispiel: „Ab Tag X in 41 Tagen erreicht.“", "ok", "Wunsch mit Namen und Preis anlegen, das Foto kommt später."], "22": ["Deine Top 5", "Eine Woche Daten! Jetzt weißt du, wo die Zigarette in deinem Alltag festhängt. Übrigens: Rauchen musstest du dir damals erst mühsam angewöhnen. Ab Tag X übst du das Gegenteil.", "Trigger taufen: Die App zeigt die 5 häufigsten Trigger und hochgerechnet, wie oft du jede Verknüpfung im Jahr „übst“ (z. B. „Kaffee + Zigarette: ca. 1.100-mal im Jahr“). Gib jedem Trigger einen Spitznamen (z. B. „Bahnsteig-Reflex“). Was einen Namen hat, verliert an Macht.", "erf", "Deinem häufigsten Trigger einen Spitznamen geben."], "21": ["Die Nikotin-Schleife", "Jede Zigarette beruhigt die Unruhe, die die vorige erst ausgelöst hat. Unterm Strich holst du dir nur den Normalzustand zurück, den Nichtraucher den ganzen Tag haben.", "Kurz innehalten: Bei der nächsten Zigarette, die du loggst, einmal 10 Sekunden innehalten. Was fehlt gerade? Ein Wort genügt. Danach ganz normal rauchen.", "ok", "Bei einer Zigarette 10 Sekunden innehalten, ein Wort."], "20": ["Der Entspannungs-Test", "Fühlt sich Rauchen entspannend an? Es nimmt dir nur den Stress, den es dir eine halbe Stunde vorher selbst gemacht hat. Und Ex-Raucher sind auf Dauer im Schnitt ruhiger als vorher.", "Puls-Experiment mit der Watch: Ruhepuls vor einer Zigarette und 5 Minuten danach. Das Ergebnis kommt in die Landkarte. Wenn du magst: Achte heute darauf, wie oft du prüfst, ob Schachtel und Feuer dabei sind.", "ok", "Puls vor einer Zigarette und 5 Minuten danach ablesen, zwei Zahlen."], "19": ["Ein Produkt mit Entwicklungsabteilung", "Die Zigarette ist kein Stück Natur. Irgendwo sitzen Leute und tüfteln daran, wie sie dir möglichst lange dein Geld abnehmen: Nikotin schnell rein, Rauch schön sanft, und morgen brauchst du die nächste. Du trägst ihnen das Geld hinterher, bei Regen und bei Schnee. Wie lange noch?", "Teil 1, der Kern: „Wie viel hast du ihnen schon gezahlt?“ Die App rechnet aus Raucherjahren und Packungspreis eine grobe Summe hoch, zu heutigen Preisen und als Schätzung gekennzeichnet (real etwas weniger, weil Zigaretten früher billiger waren). Teil 2, wenn du magst: Schachtel-Detektiv und Werbe-Check. Schau dir deine Packung an wie ein Produktdesigner (Mini-Quiz: Was steckt drin, und warum?) und frag dich, woher dein Bild vom Rauchen kommt (Freiheit, Entspannung, Pause mit Kollegen).", "erf", "Die Summe „Wie viel hast du ihnen schon gezahlt?“ ansehen."], "18": ["Was wirklich drin ist", "Im Rauch stecken Tausende Stoffe. Kohlenmonoxid zum Beispiel. Das Schöne: Es ist schon einen Tag nach deiner letzten Zigarette aus dem Blut.", "Drei Stoffe im Gift-Lexikon aufklappen und lesen. Einer davon wird dein „Lieblings-Weg-damit-Stoff“ für den Gift-Zähler ab Tag X.", "ok", "Einen Stoff im Gift-Lexikon aufklappen."], "17": ["Der Genuss-Test", "Heute rauchst du eine Zigarette ganz bewusst, so wie ein Weinkenner probiert. Ehrlich: Wie schmeckt sie wirklich?", "Bewusst-Rauchen #2 mit Paff-Test und Nase-zu-Test: die ersten Züge nur paffen, ohne zu inhalieren. Wie schmeckt der Rauch pur? Dann einen Zug mit zugehaltener Nase. Was bleibt vom „Geschmack“? Danach normal weiterrauchen und auf Geruch an den Fingern und Gefühl im Hals achten. Bewertung 1 bis 10. Wird mit T-25 verglichen.", "erf", "Einen Zug nur paffen und eine Note von 1 bis 10 geben."], "16": ["Gründe-Check", "Warum man aufhören sollte, weißt du längst. Heute drehen wir es um: Was ist eigentlich so toll am Rauchen? Wir prüfen jeden Grund einzeln.", "Gründe-Check als Quiz: Stress, Genuss, Gewohnheit, Geselligkeit, Langeweile, Konzentration, Schlanksein. Zu jedem Grund eine kurze Karte: Was steckt wirklich dahinter? (z. B. Stress → T-20, Genuss → T-17, Gewohnheit → Umräum-Test von T-24, Schlanksein → war ein Werbespruch, Zunehmen hängt vor allem davon ab, ob man Rauchen durch Essen ersetzt). Jede Karte mit Quelle bzw. Kennzeichnung. Keine Kilo-Prognose.", "ok", "Deinen Hauptgrund antippen und seine Karte lesen."], "15": ["Halbzeit", "Zwei Wochen geschafft, ohne irgendetwas aufzugeben. Du weißt jetzt mehr über deine Zigaretten als die meisten Raucher je wissen.", "Der Satz-Test: Vervollständige „Ich rauche, weil …“. Die App zeigt dann, was Woche 2 dazu ergeben hat (z. B. „… weil es entspannt“ → Puls-Experiment).", "erf", "„Ich rauche, weil …“: eine Antwort antippen."], "14": ["Deine Trigger", "Ein Trigger ist nur ein Signal, eine eingeübte Verknüpfung. Ab Tag X erlebst du jede dieser Situationen einmal bewusst ohne Zigarette, und jedes Mal wird es leichter. Du brauchst keinen Ersatz. Oft meldet sich nicht der Körper, sondern der Moment: Die ganze Fahrt geht es ohne, erst an der Tür kommt der Wunsch.", "Deine Trigger-Liste im Reiter Entkoppeln prüfen: Was fehlt, was passt nicht? Dann lies die Sätze für den Moment und such dir einen aus, z. B. „Interessant: Hier hätte ich sonst eine geraucht.“", "ok", "Einen Satz für den Moment aussuchen."], "13": ["Probelauf", "Heute probierst du deinen Satz schon einmal aus. Danach darfst du ganz normal rauchen.", "Generalprobe: Bei einem Trigger zuerst kurz innehalten und deinen Satz denken, erst dann rauchen. Wie hat es sich angefühlt? (leicht, okay, komisch)", "idee", "Bei einem Trigger einmal deinen Satz denken, dann normal rauchen."], "12": ["Dein Körperplan", "Viele fürchten, dass sie zunehmen. Das muss nicht sein: Es hängt vor allem daran, ob Essen die Zigarette ersetzt. Der Entzug fühlt sich manchmal an wie Hunger, ist aber keiner. Und Bewegung hilft doppelt, sie dämpft auch das Verlangen.", "Körperplan festlegen: Ausgangsgewicht (optional, über Apple Health), tägliches Schritte- oder Bewegungsziel und deine Essensregel ab Tag X: so essen wie bisher und langsam essen, keine neuen Snacks, kein Nachtisch und kein Zucker im Kaffee, wenn es das vorher nicht gab. Gleich mit einplanen, dass das Essen bald besser schmeckt. Das ist schön, aber eine Falle, wenn man zu schnell isst. Ob bei Appetit zwischendurch wasserreiches Obst oder Gemüse erlaubt ist, ist offen (Frage 20). Keine Diät, nur Bewegung und Plan.", "ok", "Schrittziel antippen."], "11": ["Die Welle", "Ein starkes Verlangen fühlt sich endlos an, ist es aber nicht. Es steigt, erreicht nach Minuten seinen Höhepunkt und ebbt dann ab.", "SOS-Knopf testen: einmal die 3-Minuten-Übung durchspielen (Atmen, Wasser, kurz gehen) und 3 Lieblings-Aktivitäten aus der Ideen-Liste wählen. So kennt man sie, bevor man sie braucht.", "ok", "3 SOS-Lieblinge antippen."], "10": ["Wer feiert mit?", "Aufhören ist schöner, wenn jemand Bescheid weiß und sich mitfreut.", "Die Antwort-Karte ist der Kern: ein fröhlicher Satz, falls dir jemand eine anbietet, z. B. „Nee danke, mir geht's gerade richtig gut ohne.“ Wenn du magst, wählst du dazu 1 bis 3 Verbündete, die von Tag X erfahren. Die App schlägt eine Nachricht vor, du schickst sie selbst ab. Und 3 Regeln für den Umgang mit Rauchern ab Tag X: freundlich bleiben, nicht missionieren, Mut machen.", "erf", "Eine Antwort-Karte antippen."], "9": ["Geld bekommt ein Zuhause", "Ab Tag X bleibt jeden Tag Geld übrig. Damit es nicht einfach verdunstet, bekommt es heute einen festen Ort.", "Spar-Topf wählen: Tipp an, wo dein Geld hin soll, Unterkonto, Sparschwein, Online-Topf oder „weiß ich noch nicht“. Einrichten reicht bis Tag X. Dazu die Wunschliste ordnen.", "idee", "Antippen, wo das Geld hin soll."], "8": ["Die fertige Landkarte", "Drei Wochen Beobachtung, und jetzt siehst du dein ganzes Raucherleben auf einen Blick. Jede dieser Situationen erlebst du ab Tag X einmal ohne.", "Landkarte abschließen: Stimmt deine Trigger-Liste mit der Landkarte überein? Was oft vorkommt und noch fehlt, kommt dazu, was nie vorkommt, darf weg.", "idee", "Ansehen, ob dein häufigster Trigger in deiner Liste steht."], "7": ["Noch 7 Mal schlafen", "Eine Woche noch. Was machst du am ersten freien Tag? Plan dir etwas Schönes, du hast es dir verdient. Sehr viele haben das schon geschafft, und sie hatten nichts, was du nicht auch hast.", "Tag X planen: grob in Morgen, Mittag und Abend aufteilen. Mindestens eine Sache, auf die du dich freust (Essen gehen, Ausflug, Kino), plus Bewegung.", "erf", "Eine Sache für Tag X antippen, auf die du dich freust."], "6": ["Die ersten 3 Tage", "Die ersten 3 Tage sind die intensivsten, danach wird es Tag für Tag leichter. Viele spüren körperlich erstaunlich wenig: Jede Nacht kommst du stundenlang ohne aus und merkst es kaum. Und wenn du mehr hustest, räumen deine Atemwege auf.", "3-Tage-Plan: für Tag X, X+1 und X+2, vorbefüllt aus deinem Tag-X-Plan, du passt nur an. Bewegung, Beschäftigung für die Trigger-Zeiten, früh schlafen. Alle normalen Situationen einplanen (Bahn, Einkaufen, Kaffee), nicht meiden, sondern das erste Mal ohne erleben. Dazu die Karten „Kann sein, muss nicht“: Unruhe, Gereiztheit, Konzentration, Husten, ein Gefühl wie Hunger. Jede Karte sagt, was hilft (gehen, Wasser, dein SOS-Liebling) und wie lange es meist dauert (2 bis 4 Wochen). Zwei Hinweise bleiben: Wenn das Verlangen kommt, ist das ein gutes Zeichen, denn gerade stirbt ein Stück Sucht. Und wenn du aus Versehen zur Schachtel greifst, ist das kein Drama. Du hast nur kurz vergessen, dass du frei bist.", "ok", "Die Karten „Kann sein, muss nicht“ einmal durchblättern."], "5": ["Aufräumplan", "Wo überall hat sich das Rauchen eingenistet? Jacke, Auto, Balkon, Schublade …", "Fundorte-Liste: Feuerzeuge, Aschenbecher, Reserveschachteln. Am letzten Abend kommt alles weg. Optional: Jacke waschen, Auto reinigen lassen, damit Tag X frisch riecht.", "erf", "3 Fundorte antippen (Jacke, Auto, Balkon …)."], "4": ["Brief an dich", "Schreib dir selbst, warum du dich auf das freust, was jetzt kommt. Dieser Brief ist dein Anker für schwierige Minuten.", "Brief fertigstellen, aus der Gewinn-Liste von T-26. Er erscheint später im SOS-Moment. Optional als Sprachmemo.", "erf", "Einen Satz an dich: „Ich freue mich auf …“ (vorbefüllt)."], "3": ["Abschiedsrunde", "Die letzten Tage mit der Zigarette. Schau ihr noch einmal genau zu, ohne Wehmut. Du verlierst keinen Freund.", "Bewusst-Rauchen #3: die „Lieblingszigarette“ (z. B. zum Kaffee) ganz bewusst. Danach 3 Dinge notieren, die du sicher nicht vermissen wirst.", "erf", "Bei der Lieblingszigarette eine Sache notieren, die du nicht vermissen wirst."], "2": ["Letzter Einkauf", "Kauf nur noch so viele, wie du bis zum letzten Abend brauchst. Keine Reserve, denn ab übermorgen brauchst du keine mehr. Ab übermorgen musst du an Schachtel, Feuer und Nachschub nie mehr denken.", "Letzte Schachtel einteilen: Die App rechnet mit deinem Schnitt aus, wie viele Zigaretten bis zur gewählten Uhrzeit an T-1 reichen. Danach wird nichts mehr gekauft.", "erf", "Die ausgerechnete Zahl für den letzten Einkauf ansehen."], "1": ["Der letzte Abend", "Heute rauchst du deine letzte Zigarette. Ganz in Ruhe, ganz bewusst und mit Vorfreude. Morgen bist du frei.", "Abschlussritual: Wann, wo und was du direkt danach machst, wählst du gleich hier in der Karte. Dann die letzte Zigarette allein und bewusst rauchen und dabei die eigene Entscheidung treffen. Übrige Zigaretten einzeln durchbrechen, die Packung entsorgen, aufräumen und in der App auf „Das war meine letzte“ tippen. Der Zähler startet.", "erf", "Uhrzeit fürs Ritual antippen. Das Ritual selbst bleibt ganz."], "X": ["Frei", "Guten Morgen, Nichtraucher. Das ist kein Vorsatz, das ist schon wahr. Du musst nicht warten, bis du einer wirst, du bist es seit gestern Abend. Du gibst nichts auf, du startest das Rauchen nur nicht wieder neu. Bis heute Abend ist das Kohlenmonoxid aus deinem Blut.", "Tag-X-Plan von T-7 abrufen und die Sammlung „Erste Male ohne“ starten: Jede Trigger-Situation, die du heute ohne Zigarette erlebst, bekommt einen Haken. Ab hier übernimmt der normale App-Modus mit Zähler, Gift-Zähler, Geld und SOS.", "ok"]};
 /* ===== Vorbereitung (09_Vorbereitung.md): Tageskarten, Schnell-Log, Landkarte, Entkoppel-Karten, Ritual, Erste Male ohne ===== */
-const TRIG=[["kaffee","Kaffee"],["morgen","Nach dem Aufstehen"],["pause","Arbeitspause"],["essen","Nach dem Essen"],["bahn","Bahn & Wege"],["auto","Auto"],["tel","Telefon"],["stress","Stress"],["lw","Langeweile"],["leute","Mit anderen"],["feier","Bier & Feiern"],["abend","Feierabend"]];
+/* Typische Trigger (Jonas 10.12.): Vorschläge; die eigene Liste (st.trig) fragt die Begrüßung ab, eigene kommen dazu (st.trigc) */
+const TRIG=[["morgen","Nach dem Aufstehen"],["kaffee","Zum Kaffee"],["tuer","Aus der Haustür"],["bahn","Aus Bahn oder Bus"],["auto","Aus dem Auto steigen"],["essen","Nach dem Essen"],["pause","Arbeitspause"],["abend","Feierabend"],["tel","Telefonieren"],["stress","Stress"],["lw","Langeweile"],["leute","Mit anderen"],["feier","Bier & Feiern"],["wn","Weiß nicht"]];
 const TN=Object.fromEntries(TRIG);
+const TDEF=["morgen","kaffee","tuer","bahn","auto","essen","pause","abend"];
+st.trigc.forEach(([k,l])=>TN[k]=l);
+if(!Array.isArray(st.trig))st.trig=[...TDEF];
+st.trig=st.trig.filter(k=>TN[k]);
+const SATZ=["Ach, interessant. Gerade denke ich ans Rauchen, und gleich ist der Gedanke wieder weg.","Interessant: Hier hätte ich sonst eine geraucht.","Lustig, nur ein schwacher Gedanke. Früher stand ich jetzt schon draußen.","Das ist nur ein altes Signal. Ich geh einfach weiter.","Wieder ein Moment, den ich ohne erlebt habe. Nächstes Mal wird's noch leichter."];
 const RARE=[["party","Feier oder Party"],["urlaub","Urlaub"],["xmas","Weihnachten"],["geb","Geburtstag"],["hochzeit","Hochzeit"],["konzert","Konzert oder Festival"]];
 const STAGE=["Hinschauen","Durchschauen","Umbauen","Vorfreude"];
 const PV={28:Array.from({length:28},(_,i)=>{const k=28-i;return[[k],k>=22?0:k>=15?1:k>=8?2:3]}),
  14:[[[28,27],0],[[26,23],0],[[25],0],[[21],1],[[20,17],1],[[19,18],1],[[22,16],1],[[14,13],2],[[12,11],2],[[9,10],2],[[7,6],3],[[5,4],3],[[3,2],3],[[1],3]],
  7:[[[28,27,26],0],[[21,17],1],[[19,18,16],1],[[22,14],2],[[12,11,9,23],2],[[7,6,5,4],3],[[1],3]]};
-const PACT={1:["Abschlussritual starten","rit"],14:["Entkoppel-Karte anlegen","ke"],13:["Entkoppel-Karten ansehen","ke"],11:["SOS ausprobieren","sos"],18:["Gifte-Tab öffnen","gifte"],23:["Wunsch anlegen","ziele"],9:["Ziele öffnen","ziele"],22:["Landkarte ansehen","map"],24:["Landkarte ansehen","map"],8:["Landkarte ansehen","map"],10:["Antwort-Karte wählen","ans"],27:["Zum Schnell-Log","log"]};
-const KSATZ=["Das ist nur ein Signal. Ich geh einfach weiter.","Ach, interessant. Und weiter geht's.","Das geht auch ohne. Heute finde ich es raus.","Das erste Mal ohne. Ich bin gespannt, wie es ist."];
-const KHAND=["3 tiefe Atemzüge","ein Lieblingssong","20 Schritte gehen","ein Glas Wasser","nur der Satz"];
+const PACT={1:["Abschlussritual starten","rit"],14:["Zu deinen Triggern","ent"],13:["Sätze für den Moment","ent"],11:["SOS ausprobieren","sos"],18:["Gifte-Tab öffnen","gifte"],23:["Wunsch anlegen","ziele"],9:["Ziele öffnen","ziele"],22:["Landkarte ansehen","map"],24:["Landkarte ansehen","map"],8:["Landkarte ansehen","map"],10:["Antwort wählen","ans"],27:["Zum Schnell-Log","log"]};
+/* Kompaktsystem (Jonas 10.12.): Die Vorbereitung passt sich jeder Restzeit an (1 bis 28 Tage), das Wichtigste zuerst.
+   PRIO 1 = Kern, 2 = wichtig, 3 = schön. NEEDS = so viele Tage braucht der Inhalt mindestens (Log-Daten). 28, 14 und 7 bleiben die Fassungen aus 09_Vorbereitung.md. */
+const PRIO={28:1,27:1,21:1,19:1,14:1,12:1,6:1,2:1,1:1,26:2,25:2,17:2,16:2,11:2,10:2,7:2,4:2,22:2,24:3,23:3,20:3,18:3,15:3,13:3,9:3,8:3,5:3,3:3};
+const NEEDS={27:3,22:5,24:4,8:7,13:5};
+const stgOf=k=>k>=22?0:k>=15?1:k>=8?2:3;
+function planFor(N){N=Math.max(1,Math.min(28,Math.round(+N)||1));if(PV[N])return PV[N];
+ const lv=N>=10?3:N>=4?2:1,ks=Object.keys(PRIO).map(Number).filter(k=>k!==1&&PRIO[k]<=lv&&N>=(NEEDS[k]||0)&&!(N<3&&k===28)).sort((a,b)=>b-a);
+ if(N===1)return[[[1,...ks],3]];
+ const D=N-1,out=[];for(let j=0;j<D;j++){const g=ks.slice(Math.round(j*ks.length/D),Math.round((j+1)*ks.length/D));out.push([g.sort((a,b)=>PRIO[a]-PRIO[b]||b-a),stgOf(Math.max(...g))])}
+ out.push([[1],3]);return out}
 const ANTW=["Nee danke, mir geht's gerade richtig gut ohne.","Danke, ich bin raus. Und es fühlt sich super an.","Nein danke, ich rieche wieder alles. Das behalte ich."];
 const ACH=["Wieder ein Stück Sucht weniger.","Gut bemerkt. Und weiter geht's.","Interessant, oder? Früher hättest du jetzt eine geraucht.","Nur ein altes Signal. Es wird leiser."];
 const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
 const tagX=()=>{const s=startDate(),x=mid(s);if(s.getHours()>=12)x.setDate(x.getDate()+1);return x};
 const kLeft=()=>Math.round((tagX()-mid(new Date()))/864e5);
 const dShort=d=>d.toLocaleDateString("de-DE",{day:"numeric",month:"numeric"});
-const verFor=k=>k>=28?28:k>=14?14:7;
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 function note(t){const el=$("toast");el.innerHTML=`<svg viewBox="0 0 24 24" style="width:34px;height:34px"><use href="#mark"/></svg><div>${t}</div>`;el.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove("on"),2600)}
 function counts(){const c={};st.log.forEach(x=>c[x.r]=(c[x.r]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])}
 function logDays(){if(!st.log.length)return 1;const t=st.log.map(x=>x.t);return Math.max(1,Math.round((mid(Math.max(...t))-mid(Math.min(...t)))/864e5)+1)}
 function mapHTML(){
   const c=counts(),n=st.log.length,days=logDays(),top=c.slice(0,5),mx=top.length?top[0][1]:1;
-  const cov=n?Math.round(c.filter(([r])=>st.cards.some(k=>k.tr===r)).reduce((a,[,v])=>a+v,0)/n*100):0;
   const today=st.log.filter(x=>x.t>=+mid(new Date())).length;
-  const body=n?top.map(([r,v])=>`<div style="margin-top:8px"><div class="pct" style="color:var(--ink)"><span>${TN[r]||r}${st.cards.some(k=>k.tr===r)?" · <b>Karte ✓</b>":""}</span><span>${v}× · ca. ${num(v/days*365,0)}-mal im Jahr</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${v/mx*100}%"></i></div></div>`).join("")+
-   `<div class="pct" style="margin-top:10px"><span>${n} Zigaretten an ${days} ${days===1?"Tag":"Tagen"} · heute ${today}</span><b>${cov} % mit Karte</b></div>`
+  const body=n?top.map(([r,v])=>`<div style="margin-top:8px"><div class="pct" style="color:var(--ink)"><span>${TN[r]||r}${st.trig.includes(r)||r==="wn"?"":" · <b>nicht in deiner Liste</b>"}</span><span>${v}× · ca. ${num(v/days*365,0)}-mal im Jahr</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${v/mx*100}%"></i></div></div>`).join("")+
+   `<div class="pct" style="margin-top:10px"><span>${n} Zigaretten an ${days} ${days===1?"Tag":"Tagen"} · heute ${today}</span></div>`
    :`<p class="small" style="margin:4px 0 8px">Noch leer. Jede Zigarette, die du loggst, landet hier. Nach ein paar Tagen siehst du, wo sie in deinem Alltag festhängt.</p><button class="big alt" data-p="demo" style="min-height:42px;margin:0">Demo: Beispielwoche einfüllen</button>`;
   return `<div class="card" id="map"><div class="k">Deine Trigger-Landkarte</div><h4>Wo die Zigarette festhängt</h4>${body}</div>`;
 }
 function logHTML(){
+  const cur=st.prep&&st.prep.len?st.prep.len-kLeft():0;
+  if(cur>=7&&!st.logMore)return `<div class="card" id="qlog"><div class="k">Schnell-Log</div><h4>Loggen ist ab jetzt freiwillig</h4><p class="small" style="margin:0 0 8px">Eine Woche hast du genau hingeschaut. Deine Landkarte rechnet ab hier hoch.</p><button class="big alt" data-p="logm" style="min-height:44px;margin:0">Trotzdem loggen</button></div>`;
   return `<div class="card" id="qlog"><div class="k">Schnell-Log</div><h4>Ich rauche gerade eine</h4><p class="small" style="margin:0 0 8px">Ruhig weiterrauchen, nur kurz antippen, wobei. Ein Tipp genügt.</p>
-  <div class="chips" style="margin-bottom:6px">${TRIG.map(([k,l])=>`<button data-p="lg:${k}">${l}</button>`).join("")}</div>
+  <div class="chips" style="margin-bottom:6px">${[...st.trig,"wn"].map(k=>`<button data-p="lg:${k}">${esc(TN[k])}</button>`).join("")}<button data-go="ent" style="color:var(--mint)">+ Anderer</button></div>
   <div class="opt" style="margin-top:4px;padding-bottom:0"><div><b>Bewusst geraucht</b><div class="small">ohne Handy, ohne Gespräch, nur hingeschaut</div></div><button class="sw" data-p="qb" role="switch" aria-checked="${st.qb}" aria-label="Bewusst geraucht"></button></div></div>`;
 }
-function cardsHTML(){
-  const list=st.cards.map((k,i)=>`<div class="kcard"><div class="r"><b>${TN[k.tr]||k.tr}</b><button class="x" data-p="kdel:${i}" aria-label="Karte löschen">×</button></div><div class="ks">„${esc(k.s)}“</div>${k.a&&k.a!=="nur der Satz"?`<div class="small">+ ${esc(k.a)}</div>`:""}</div>`).join("");
-  let ed="";
-  if(st.ke){const used=st.cards.map(k=>k.tr),c=counts().map(([r])=>r).filter(r=>!used.includes(r)),rest=TRIG.map(([k])=>k).filter(k=>!used.includes(k)&&!c.includes(k)),opts=[...c,...rest];
-   ed=`<div class="ked" data-keep><div class="small">1. Welcher Trigger?${c.length?" (deine häufigsten zuerst)":""}</div><div class="chips">${opts.map(k=>`<button data-p="ket:${k}" aria-pressed="${st.ke.tr===k}">${TN[k]}</button>`).join("")}</div>
-   <div class="small">2. Dein Satz für den Moment</div><div class="chips">${KSATZ.map((s,i)=>`<button data-p="kes:${i}" aria-pressed="${st.ke.s===s}">${s}</button>`).join("")}</div>
-   <div class="small">3. Höchstens eine kleine Handlung, kein Essen</div><div class="chips">${KHAND.map((s,i)=>`<button data-p="kea:${i}" aria-pressed="${st.ke.a===s}">${s}</button>`).join("")}</div>
-   <button class="big" data-p="kesave" ${st.ke.tr&&st.ke.s?"":"disabled style=\"opacity:.45\""}>Karte speichern</button><button class="big alt" data-p="kecancel">Abbrechen</button></div>`}
-  return `<div class="card" id="ke"><div class="k">Entkoppel-Karten · ${st.cards.length}</div><h4>Deine neuen Antworten</h4><p class="small" style="margin:0 0 8px">Kein Ersatz für die Zigarette, nur ein Plan: Diese Situation geht auch ohne.</p>${list}${ed||`<button class="big alt" data-p="kenew" style="min-height:42px;margin:4px 0 0">+ Karte anlegen</button>`}
-  <div class="kans" id="ans"><div class="small">Deine Antwort-Karte, falls dir jemand eine anbietet</div><div class="chips" style="margin:6px 0 0">${ANTW.map((s,i)=>`<button data-p="ans:${i}" aria-pressed="${st.answer===s}">${s}</button>`).join("")}</div></div></div>`;
-}
-function dayHTML(P,i,cur){
-  const [keys,stg]=P[i],D=keys.map(k=>PD[k]),T=st.prep.len-i,done=st.prep.done.includes(i);
+function trigRow(k,cnt){const n=st.firsts[k]||0,nd=needOf(k),dn=n>=nd;
+  const sub=cnt?`<div class="small">${dn?n+"× ohne · entkoppelt":n?n+" von "+nd+" · wird leichter":"noch nicht ohne erlebt"}</div>`:"";
+  return `<div class="swr"><div class="swc${cnt&&dn?" on":""}" data-swk="${k}"><div style="flex:1;min-width:0"><b>${esc(TN[k])}</b>${sub}</div>${cnt?`<button class="fmb" data-p="fm:${k}" aria-label="${esc(TN[k])} ohne Zigarette erlebt">${n?"+1 ohne":"Ohne erlebt"}</button>`:""}</div><button class="swd" data-tr="del:${k}" aria-label="${esc(TN[k])} löschen">Löschen</button></div>`}
+function trigEdHTML(cnt){const sug=TRIG.filter(([k])=>k!=="wn"&&!st.trig.includes(k));
+  return `<div class="swl">${st.trig.map(k=>trigRow(k,cnt)).join("")||'<p class="small" style="margin:12px 14px">Noch keine Trigger. Tipp unten welche an.</p>'}</div>
+  <p class="small" style="margin:6px 4px 0">Zum Löschen nach links wischen.</p>
+  ${sug.length?`<div class="small" style="margin:12px 2px 6px">Antippen zum Hinzufügen</div><div class="chips" style="margin:0">${sug.map(([k,l])=>`<button data-tr="add:${k}">+ ${l}</button>`).join("")}</div>`:""}
+  <form class="tradd" data-tradd><input id="tr-new" maxlength="30" placeholder="Eigener, z. B. Nach dem Sport" autocomplete="off" enterkeyhint="done" aria-label="Eigenen Trigger hinzufügen"><button class="fmb" type="submit">Hinzufügen</button></form>`}
+const satzHTML=()=>`<div class="card" id="saetze"><div class="k">Sätze für den Moment</div><h4>Ins Hier und Jetzt holen</h4><p class="small" style="margin:0">Kein Kampf, nur Neugier. Wenn ein Trigger kommt, sag dir einen davon und schau zu, wie der Gedanke vorbeizieht.</p>${SATZ.map(x=>`<div class="satz">„${x}“</div>`).join("")}</div>`;
+const ansHTML=()=>`<div class="card" id="ans"><div class="k">Falls dir jemand eine anbietet</div><h4>Deine Antwort</h4><div class="chips" style="margin:6px 0 0">${ANTW.map((s,i)=>`<button data-p="ans:${i}" aria-pressed="${st.answer===s}" style="text-align:left">${s}</button>`).join("")}</div></div>`;
+function trRe(){save();if(st.ob)renderOnb();else render()}
+function trClick(v){const[a,k]=v.split(/:(.*)/s);
+  if(a==="del")st.trig=st.trig.filter(x=>x!==k);
+  else if(a==="add"&&!st.trig.includes(k))st.trig.push(k);
+  trRe()}
+function trAdd(l){l=l.trim();if(!l)return;const f=Object.entries(TN).find(([,x])=>x.toLowerCase()===l.toLowerCase());let k=f&&f[0];
+  if(!k){k="c"+Date.now().toString(36);TN[k]=l;st.trigc.push([k,l])}
+  if(!st.trig.includes(k))st.trig.push(k);trRe()}
+/* Reiter Entkoppeln: vor Tag X kennenlernen, ab Tag X jede nicht gerauchte antippen und feiern */
+function vEnt(){
+  const f=st.firsts,tot=st.trig.reduce((a,k)=>a+(f[k]||0),0),dec=st.trig.filter(isDec).length,td=st.fml.filter(t=>t>=+mid(new Date())).length;
+  if(pre())return head()+`<div class="ttl">Entkoppeln</div><div class="hero"><div class="k">Ab Tag X</div><div class="v" style="font-size:30px">Jedes Mal leichter</div><div class="s">Jede Situation, die du einmal ohne Zigarette erlebst, verliert an Kraft. Ab Tag X tippst du sie hier an und lässt dich feiern.</div></div>
+  <div class="card" id="firstc"><div class="k">Deine Trigger · ${st.trig.length}</div><h4>Wann du sonst zur Zigarette greifst</h4><p class="small" style="margin:0 0 10px">Häufige Momente wie der Morgen oder der Kaffee brauchen rund drei Wochen, seltene nur ein paar Mal. Es zählt die Wiederholung, nicht die Zeit.</p>${trigEdHTML(false)}</div>`+satzHTML()+mapHTML()+ansHTML();
+  const ach=`<div class="card" id="achc"><div class="k">Nur ein Gedanke an eine Zigarette?</div><h4>Kein SOS nötig</h4><p class="small" style="margin:0 0 10px">Antippen, neugierig statt kämpfen. Auch wenn du aus Versehen zur Schachtel gegriffen hast: kein Drama, du hattest nur kurz vergessen, dass du frei bist.</p><button class="big" data-p="ach">Ach, interessant</button><div class="pct"><span>${st.ach.length}× bemerkt</span></div></div>`;
+  const rare=`<div class="card"><div class="k">Seltene Trigger</div><h4>Ein paarmal im Jahr</h4><p class="small" style="margin:0 0 6px">Die brauchen länger, auch wenn du längst frei bist. Vorher meldet sich die App.</p>${RARE.map(([r,l])=>{const n=f[r]||0,nd=needOf(r);return `<div class="fm${n>=nd?" on":""}"><div style="flex:1;min-width:0"><b>${l}</b><div class="small">${n>=nd?n+"× · entkoppelt":n?n+" von "+nd:"noch nicht ohne erlebt"}</div></div><button class="fmb" data-p="fm:${r}" aria-label="${l} ohne erlebt">${n?"+1":"Erlebt"}</button></div>`}).join("")}</div>`;
+  return head()+`<div class="ttl">Entkoppeln</div><div class="hero"><div class="k">Bewusst nicht geraucht</div><div class="v">${tot}×</div><div class="s">${dec} von ${st.trig.length} Situationen entkoppelt${td?" · heute schon "+td+"×":""}</div></div>
+  <div class="card hl" id="firstc"><div class="k">Gerade eine nicht geraucht?</div><h4>Tipp an, wo</h4><p class="small" style="margin:0 0 10px">Jedes Mal zählt, und jedes Mal wird es leichter.</p>${trigEdHTML(true)}</div>`+ach+satzHTML()+rare+ansHTML()}
+function dayHTML(P,i){
+  const [keys,stg]=P[i],D=keys.map(k=>PD[k]),T=st.prep.len-i,done=st.prep.done.includes(i),kk=kLeft();
   const ev=D.some(d=>d[3]==="ok")?["b-ok","teils belegt"]:D.some(d=>d[3]==="erf")?["b-erf","Erfahrungswert"]:["b-vor","eigene Idee"];
   const acts=keys.filter(k=>PACT[k]).map(k=>PACT[k]).filter((a,j,A)=>A.findIndex(b=>b[1]===a[1])===j);
-  const lbl=i===cur?"Heute":i<cur?"Vergangener Tag":"Vorschau";
-  return `<div class="day"><div class="dnav"><button class="x" data-p="pv:${i-1}" ${i>0?"":"disabled style=\"visibility:hidden\""} aria-label="Vorheriger Tag">‹</button><div class="k" style="text-align:center">${lbl} · Tag ${i+1} von ${st.prep.len} · T-${T} · ${STAGE[stg]}</div><button class="x" data-p="pv:${i+1}" ${i<P.length-1?"":"disabled style=\"visibility:hidden\""} aria-label="Nächster Tag">›</button></div>
-  ${D.map((d,j)=>`<div class="dsec">${j?`<div class="dline"></div>`:""}<h4 class="dt">${d[0]}</h4><p class="imp">„${d[1].replace("In 28 Tagen","In "+(st.prep.len+1)+" Tagen")}“</p><div class="tk"><span class="k">Aufgabe</span>${d[2]}</div></div>`).join("")}
+  const lt=leichtOf(new Date());
+  const sec=(d,k)=>`<p class="imp">„${d[1].replace("In 28 Tagen",kk>1?"In "+kk+" Tagen":"Morgen")}“</p><div class="tk"><span class="k">Aufgabe</span>${d[2]}</div>${d[4]?`<p class="small kurz">Keine Zeit? In 1 Minute: ${d[4]}</p>`:""}${k===1?ritPlanHTML():""}${k===11?favHTML():""}`;
+  const extra=keys.slice(1).map(k=>{const d=PD[k],o=st.dop===String(k);return `<div class="xsec"><button class="xt" data-p="dop:${k}" aria-expanded="${o}">${d[0]}<span>${o?"–":"+"}</span></button>${o?sec(d,k):""}</div>`}).join("");
+  return `<div class="day" id="pday"><div class="k" style="text-align:center;margin:4px 0 2px">Heute · Tag ${i+1} von ${st.prep.len} · ${STAGE[stg]}</div>
+  ${lt?`<p class="small leicht">${lt}: heute zählt schon der Impuls. Die Aufgabe darfst du kurz machen oder auslassen.</p>`:""}
+  <h4 class="dt">${D[0][0]}</h4>${sec(D[0],keys[0])}
+  ${extra?`<div class="xtra"><span class="k">Wenn du Lust hast</span>${extra}</div>`:""}
   <span class="badge ${ev[0]}">${ev[1]}</span>
   <div style="margin-top:12px">${acts.map(a=>`<button class="big alt" data-p="go:${a[1]}" style="min-height:44px">${a[0]}</button>`).join("")}
-  <button class="big${done?" alt":""}" data-p="done:${i}">${done?"✓ Erledigt":"Erledigt"}</button></div>
-  ${i!==cur&&cur>=0&&cur<P.length?`<button class="lnk small" data-p="pv:${cur}" style="display:block;margin:2px auto 0">Zurück zu heute</button>`:""}</div>`;
+  <button class="big${done?" alt":""}" data-p="done:${i}">${done?"✓ Erledigt":"Erledigt"}</button></div></div>`;
 }
 function vPrep(hi){
   const k=kLeft(),X=tagX(),day=PER_DAY*PRICE;
   const hero=`<div class="hero"><div class="k">${k>1?"Noch":"Morgen ist es so weit"}</div><div class="v">${k>1?k+" Tage":"Tag X"}</div><div class="s">bis du frei bist · ${dLong(X)}</div></div>`;
-  if(!st.prep){const L=verFor(k),b=addD(X,-L);
-   return head()+hi+hero+`<div class="card hl"><div class="k">Dein Stichtag steht</div><h4>Vorbereitung starten?</h4>${k>=7?`Du hast noch ${k} Tage, also passt die <b>${L}-Tage-Vorbereitung</b> (Start am ${dShort(b)}).`:`Du hast noch ${k} ${k===1?"Tag":"Tage"}. Wir packen das Wichtigste aus der 7-Tage-Vorbereitung hinein.`} Jeden Tag ein kurzer Impuls und eine kleine Aufgabe. Du musst nichts aufgeben, bis Tag X rauchst du ganz normal weiter.
+  if(!st.prep){const L=Math.min(28,Math.max(1,k)),b=addD(X,-L);
+   return head()+hi+hero+`<div class="card hl"><div class="k">Dein Stichtag steht</div><h4>Vorbereitung starten?</h4>${k>=28?`Du hast noch ${k} Tage, also passt die volle <b>28-Tage-Vorbereitung</b>${k>28?` (Start am ${dShort(b)})`:""}.`:k>=2?`Du hast noch ${k} Tage. Die Vorbereitung passt sich an: <b>${k} Tage ab heute</b>, das Wichtigste zuerst.`:`Tag X ist schon morgen. Kein Problem: Heute bekommst du die <b>Kompakt-Vorbereitung</b> an einem Abend, mit dem Abschlussritual als Herzstück.`}${k>=2?" Jeden Tag ein kurzer Impuls und eine kleine Aufgabe.":""} Du musst nichts aufgeben, bis Tag X rauchst du ganz normal weiter.
    <div style="margin-top:12px"><button class="big" data-p="start:${L}">Ja, los geht's</button><button class="big alt" data-p="skip">Ohne Vorbereitung</button></div></div>`+tilesPre(day);}
-  if(st.prep.off)return head()+hi+hero+`<div class="card"><div class="k">Bis dahin</div><h4>Ohne Vorbereitung</h4>Leg dir einen Plan für die ersten 3 Tage zurecht. Der SOS-Tab hat Aufgaben für jeden Drang. <button class="lnk" data-p="unskip">Doch vorbereiten</button></div>`+tilesPre(day);
-  const P=PV[st.prep.len],L=st.prep.len,cur=Math.min(P.length-1,L-k),start=addD(X,-L);
-  if(st.pv==null||st.pv<0||st.pv>=P.length)st.pv=Math.max(0,cur);
-  const path=`<div class="path">${STAGE.map((s,g)=>{const idx=P.map((p,j)=>p[1]===g?j:-1).filter(j=>j>=0);return `<div class="seg2"><div class="sl${idx.includes(cur)?" now":""}">${s}</div><div class="dots">${idx.map(j=>`<button class="dt2${st.prep.done.includes(j)?" on":""}${j===cur?" cur":""}${j===st.pv?" sel":""}" data-p="pv:${j}" aria-label="Tag ${j+1}"></button>`).join("")}</div></div>`}).join("")}</div>`;
+  if(st.prep.off)return head()+hi+hero+`<div class="card"><div class="k">Bis dahin</div><h4>Ohne Vorbereitung</h4>Leg dir einen Plan für die ersten 3 Tage zurecht. Der SOS-Tab hat Aufgaben für jeden Drang. <button class="lnk" data-p="unskip">Doch vorbereiten</button>${st.mit.perm==="offen"?`<br><button class="lnk" data-p="perm">Soll ich dich an Tag X erinnern?</button>`:""}</div>`+tilesPre(day);
+  const P=planFor(st.prep.len),L=P.length,cur=Math.max(0,Math.min(P.length-1,L-k)),start=addD(X,-L);
+  const path=`<div class="path" aria-label="Fortschritt">${STAGE.map((s,g)=>{const idx=P.map((p,j)=>p[1]===g?j:-1).filter(j=>j>=0);return idx.length?`<div class="seg2"><div class="sl${idx.includes(cur)?" now":""}">${s}</div><div class="dots">${idx.map(j=>`<span class="dt2${st.prep.done.includes(j)?" on":""}${j===cur?" cur":""}" style="cursor:default"></span>`).join("")}</div></div>`:""}).join("")}</div>`;
   const rules=st.prep.rules?"":`<div class="card hl"><div class="k">Drei Regeln für die ganze Vorbereitung</div><ol class="rl"><li><b>Rauch ruhig weiter.</b> Bis Tag X darf jede Zigarette sein, kein Reduzieren. Die Wissenskarten liest du am besten gleich bei einer Zigarette.</li><li><b>Schau genauer hin.</b> Nicht weniger rauchen, sondern bewusster: wann, warum, wie es sich anfühlt.</li><li><b>Du kannst nichts verpassen.</b> Einen Tag ausgelassen? Einfach weitermachen. Keine Strafe, keine roten Kreuze.</li></ol><button class="big" data-p="rules" style="margin:10px 0 0">Verstanden</button></div>`;
-  const wait=k>L?`<div class="card"><div class="k">Noch ${k-L} ${k-L===1?"Tag":"Tage"} Pause</div><h4>Deine Vorbereitung beginnt am ${dShort(start)}</h4>Bis dahin musst du nichts tun. Wenn du magst, kannst du schon loggen oder dir die Tage ansehen.</div>`:"";
-  return head(`${st.prep.done.length}/${L} erledigt`)+hi+hero+rules+wait+path+dayHTML(P,st.pv,k>L?-1:cur)+logHTML()+mapHTML()+cardsHTML()+tilesPre(day);
+  const ask2=k===2&&(st.mit.perm==="leise"||st.mit.perm==="offen")&&st.mit.asked<2?`<div class="card hl"><div class="k">Morgen Abend</div><h4>Soll ich dich zum Ritual mit einem Banner erinnern?</h4>Eine Mitteilung zu deiner Uhrzeit, damit der Moment nicht im Alltag untergeht. Tipp: Erlaube Unchayn auch in deinem Fokus-Modus.<div style="margin-top:12px"><button class="big" data-p="perm">Ja, gern</button></div></div>`:"";
+  const wait=k>L?`<div class="card"><div class="k">Noch ${k-L} ${k-L===1?"Tag":"Tage"} Pause</div><h4>Deine Vorbereitung beginnt am ${dShort(start)}</h4>Bis dahin musst du nichts tun. Wenn du magst, loggst du schon und schaust dir im Reiter Entkoppeln deine Trigger an.</div>`:"";
+  return head(`${st.prep.done.length}/${L} erledigt`)+hi+hero+rules+wait+path+(k>L?"":dayHTML(P,cur))+nextMitHTML()+ask2+logHTML()+tilesPre(day);
 }
 const tilesPre=day=>`<div class="cat"><span>Ab Tag X</span></div><div class="tiles"><div class="tile"><div class="k">Pro Tag behalten</div><div class="v">${eur(day)}</div></div><div class="tile"><div class="k">Pro Jahr behalten</div><div class="v">${eur(day*365)}</div></div><div class="tile"><div class="k">Zeit zurück pro Tag</div><div class="v">${MIN*PER_DAY<60?MIN*PER_DAY+" Min.":num(MIN*PER_DAY/60,1)+" Std."}</div></div><div class="tile"><div class="k">Zigaretten im Jahr</div><div class="v">${num(PER_DAY*365,0)}</div></div></div>`;
 /* Nach Tag X: Frei-Karte, Ach-interessant, Erste Male ohne, seltene Trigger */
 const STUF=[[25,"25× · fest entkoppelt"],[10,"10× · stabil"],[3,"3× · entkoppelt"],[1,"1× · erstes Mal"]];
+/* Entkoppeln nach Häufigkeit (Jonas 10.12.): täglich 21× ohne, mehrmals pro Woche 10×, selten 3×. Aus dem Log, sonst Vorgabe. */
+const NEED0={morgen:21,kaffee:21};
+function needOf(r){if(RARE.some(([k])=>k===r))return 3;const L=st.log.filter(x=>x.r===r);const days=new Set(st.log.map(x=>isoD(new Date(x.t)))).size;
+ if(L.length>=3&&days>=3){const f=L.length/days;return f>=.8?21:f>=.25?10:3}return NEED0[r]||10}
+const isDec=r=>(st.firsts[r]||0)>=needOf(r);
 function postCards(){
   const frei=st.h<24?`<div class="card hl"><div class="k">Tag X</div><h4>${PD.X[0]}</h4>„${PD.X[1]}“</div>`:"";
   const a=st.ach,gaps=a.slice(1).map((t,i)=>t-a[i]),lg=gaps.length?Math.max(...gaps)/36e5:0;
-  const ach=`<div class="card"><div class="k">Gedanke an eine Zigarette?</div><h4>Kein SOS nötig</h4><p class="small" style="margin:0 0 10px">Einfach antippen, neugierig statt kämpfen. Auch wenn du aus Versehen zur Schachtel gegriffen hast: kein Drama, du hattest nur kurz vergessen, dass du frei bist.</p><button class="big" data-p="ach">Ach, interessant</button><div class="pct"><span>${a.length}× bemerkt</span><span>${lg?"Längster Abstand: "+dur(lg):a.length?"Abstand folgt beim nächsten Mal":""}</span></div></div>`;
-  const used=counts().map(([r])=>r),tr=(used.length?used:TRIG.map(([k])=>k)).slice(0,8),f=st.firsts;
-  const got=tr.filter(r=>(f[r]||0)>=1).length,dec=tr.filter(r=>(f[r]||0)>=3).length;
-  const row=(r,l)=>{const n=f[r]||0,s=STUF.find(x=>n>=x[0]);return `<div class="fm${n>=3?" on":""}"><div style="flex:1;min-width:0"><b>${l}</b><div class="small">${s?s[1]:"noch nicht ohne erlebt"}</div></div><button class="fmb" data-p="fm:${r}" aria-label="${l} ohne erlebt">${n?"+1":"Erlebt"}</button></div>`};
-  const firsts=`<div class="card"><div class="k">Erste Male ohne · ${got} von ${tr.length}${dec?" · "+dec+" entkoppelt":""}</div><h4>Jede Situation einmal ohne</h4><p class="small" style="margin:0 0 6px">Ab dem dritten Mal ohne gilt sie als entkoppelt. Hier zählt die Wiederholung, nicht die Zeit.</p>${tr.map(r=>row(r,TN[r]||r)).join("")}
-  <div class="cat" style="margin:14px 2px 4px"><span>Seltene Trigger</span></div><p class="small" style="margin:0 0 6px">Kommen nur ein paarmal im Jahr. Die brauchen länger, auch wenn du längst frei bist. Vorher meldet sich die App.</p>${RARE.map(([r,l])=>row(r,l)).join("")}
-  ${st.answer?`<div class="kans"><div class="small">Deine Antwort, wenn dir jemand eine anbietet</div><div class="ks">„${esc(st.answer)}“</div></div>`:""}</div>`;
-  return frei+ach+firsts;
+  const f=st.firsts,tot=st.trig.reduce((x,k)=>x+(f[k]||0),0),td=st.fml.filter(t=>t>=+mid(new Date())).length,dec=st.trig.filter(isDec).length;
+  const ent=`<div class="card hl" data-go="ent" role="button" tabindex="0"><div class="k">Entkoppeln · ${dec} von ${st.trig.length} entkoppelt</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="margin:0">${tot?tot+"× bewusst nicht geraucht":"Gerade eine nicht geraucht?"}</h4><span class="chev" aria-hidden="true">›</span></div><p class="small" style="margin:4px 0 0">${td?"Heute schon "+td+"×. Jedes Mal wird es leichter.":"Kaffee, Haustür, Bahn ohne Zigarette? Tipp es an und lass dich feiern."}</p></div>`;
+  const beg=st.mit.perm==="offen"&&st.h<24*21?`<div class="card hl"><div class="k">Begleitung in den ersten Wochen</div><h4>Soll ich mich ab und zu melden?</h4>Ein Satz am Morgen, deine Meilensteine und ein Stups vor deinen alten Rauch-Zeiten. In den ersten Tagen bis zu drei am Tag, dann immer seltener.<div style="margin-top:12px"><button class="big" data-p="perm">Ja, gern</button><button class="big alt" data-p="nobeg">Lieber nicht</button></div></div>`:"";
+  const early=st.h<24*21;
+  return beg+frei+ent+(early?archCard():"")+gutHTML()+(early?"":archCard())+nextMitHTML();
 }
 /* Abschlussritual (7.6) */
-function ritSteps(){const y=PER_DAY*PRICE*365;return[
- ["Heute Abend ist es so weit","Such dir einen ruhigen Ort. Allein, ohne Handy-Ablenkung, ohne Gespräch. Zünde sie an, wenn du bereit bist. Die Impulse kommen nacheinander, nimm dir Zeit.","Ich bin bereit"],
+function ritSteps(){const y=PER_DAY*PRICE*365,R=st.prep&&st.prep.rit;return[
+ ["Heute Abend ist es so weit",(R?R.zeit+" Uhr, "+esc(R.ort)+".":"Such dir einen ruhigen Ort.")+" Allein, ohne Handy-Ablenkung, ohne Gespräch. Zünde sie an, wenn du bereit bist. Die Impulse kommen nacheinander, nimm dir Zeit.","Ich bin bereit"],
  ["Hinspüren","Wie schmeckt sie wirklich? Achte auf den ersten Zug, auf den Hals, auf die Finger. Ist das der Genuss, an den du gedacht hast?","Weiter"],
  ["Durchschauen","Was hat sie dir all die Jahre wirklich gegeben? Ruhe, die du ohne sie gar nicht gebraucht hättest. Pausen, die du dir auch so nehmen darfst.","Weiter"],
  ["Wer verdient daran","Jede Packung war Geld für Leute, die sich genau dafür ein Produkt ausgedacht haben. Bei dir rund "+eur(y)+" im Jahr. Ab morgen bekommen sie keinen Cent mehr.","Weiter"],
@@ -661,8 +786,8 @@ function ritSteps(){const y=PER_DAY*PRICE*365;return[
  ["Deine Entscheidung","Das ist die eine Entscheidung, bei der du sicher weißt, dass sie richtig ist. Du triffst sie jetzt, ganz für dich allein. Und du musst sie nie wieder neu treffen.","Ich hab entschieden"],
  ["Aufräumen","Mach sie aus. Die übrigen Zigaretten nimmst du einzeln und brichst sie durch. Dann kommen Packung, Feuerzeug und Aschenbecher weg.","Erledigt"],
  ["Das war's","Ab jetzt läuft dein Zähler, auf die Sekunde.","Das war meine letzte"],
- ["Und jetzt direkt etwas tun","Nicht rumsitzen, gleich los: einkaufen fahren, eine Runde gehen, duschen oder jemanden anrufen, der sich mitfreut.","Mach ich"],
- ["Gute Nacht","Morgen wachst du als Nichtraucher auf.","Gute Nacht"]]}
+ ["Und jetzt direkt etwas tun","In der ersten Stunde klingt der Puls- und Blutdruckschub ab. "+(R?"Wie geplant: "+esc(R.danach)+". Nicht rumsitzen, gleich los.":"Nicht rumsitzen, gleich los: einkaufen fahren, eine Runde gehen, duschen oder jemanden anrufen, der sich mitfreut."),"Mach ich"],
+ ["Gute Nacht",MTI["ritual-gutenacht"].text,"Gute Nacht"]]}
 function renderRit(){const r=$("rit");if(st.rit<0){r.classList.remove("on");r.setAttribute("aria-hidden","true");return}
  const S=ritSteps(),[t,x,b]=S[st.rit],last=st.rit===8;
  r.innerHTML=`<div class="rin"><div class="rk">${st.rit===0||st.rit>=8?"":"Rubrik "+st.rit+" von 6"}</div><svg class="rm"><use href="#mark"/></svg><h3>${t}</h3><p>${x}</p><button class="big${last?" glow":""}" data-p="rn">${b}</button>${st.rit<8?`<button class="lnk small" data-p="rx">Abbrechen</button>`:""}</div>`;
@@ -670,34 +795,340 @@ function renderRit(){const r=$("rit");if(st.rit<0){r.classList.remove("on");r.se
 function prepClick(e,q){const el=q("[data-p]");if(!el)return false;const[a,v]=el.dataset.p.split(/:(.*)/s);
  const P=st.prep&&PV[st.prep.len];
  switch(a){
-  case"start":st.prep={len:+v,done:[],rules:false};st.pv=null;break;
+  case"start":st.prep={len:+v,done:[],rules:false};st.pv=null;st.dop="";break;
+  case"dop":st.dop=st.dop===v?"":v;break;
   case"skip":st.prep={off:true};break;
   case"unskip":st.prep=null;break;
-  case"rules":st.prep.rules=true;break;
+  case"rules":st.prep.rules=true;save();render();if(st.mit.perm==="offen")setTimeout(permOpen,250);return true;
+  case"perm":permOpen();return true;
+  case"nobeg":st.mit.perm="später";st.mit.asked=2;break;
+  case"rpe":st.rp=Object.assign({zeit:"",ort:"",danach:""},st.prep.rit||{});break;
+  case"rpz":st.rp.zeit=v;break;
+  case"rpo":st.rp.ort=v;break;
+  case"rpd":st.rp.danach=v;break;
+  case"rpx":st.rp=null;break;
+  case"rps":if(st.rp.zeit&&st.rp.ort&&st.rp.danach){st.prep.rit=st.rp;st.rp=null;note(mitOn()?"<b>Dein Abend steht.</b> Um "+st.prep.rit.zeit+" meldet sich die App.":"<b>Dein Abend steht.</b>")}break;
+  case"fav":{const i=+v,f=st.fav;if(f.includes(i))f.splice(f.indexOf(i),1);else if(f.length>=3){note("Du hast schon 3. Tipp einen an, um ihn abzuwählen.");return true}else f.push(i);break}
+  case"arch":st.arch=true;st.pv=null;render();$("app").scrollTop=0;slide("push");return true;
+  case"archx":st.arch=false;st.pv=null;render();$("app").scrollTop=0;slide("pop");return true;
+  case"apv":st.pv=+v;break;
   case"pv":st.pv=+v;break;
   case"done":{const i=+v,d=st.prep.done;d.includes(i)?d.splice(d.indexOf(i),1):(d.push(i),note("<b>Schön!</b> Tag "+(i+1)+" erledigt."));break}
   case"lg":st.log.push({t:Date.now(),r:v,b:st.qb});note(`<b>Geloggt:</b> ${TN[v]}${st.qb?" · bewusst":""}`);break;
   case"qb":st.qb=!st.qb;break;
   case"demo":{const W=[["kaffee",4],["morgen",1],["pause",3],["essen",3],["bahn",2],["tel",1],["stress",2],["lw",1],["leute",1],["abend",2]],now=Date.now();for(let d=6;d>=0;d--)W.forEach(([r,n])=>{for(let j=0;j<n;j++)st.log.push({t:now-d*864e5-Math.random()*5e7,r,b:false})});note("Beispielwoche eingefüllt.");break}
-  case"kenew":st.ke={tr:"",s:"",a:""};break;
-  case"kecancel":st.ke=null;break;
-  case"ket":st.ke.tr=v;break;
-  case"kes":st.ke.s=KSATZ[+v];break;
-  case"kea":st.ke.a=st.ke.a===KHAND[+v]?"":KHAND[+v];break;
-  case"kesave":if(st.ke.tr&&st.ke.s){st.cards.push(st.ke);st.ke=null;note("<b>Neue Entkoppel-Karte</b>")}break;
-  case"kdel":st.cards.splice(+v,1);break;
   case"ans":st.answer=ANTW[+v];break;
   case"go":if(v==="rit"){st.rit=0;renderRit();return true}
-   if(["sos","gifte","ziele"].includes(v)){go(v);return true}
-   if(v==="ke"&&!st.ke)st.ke={tr:"",s:"",a:""};
+   if(["sos","gifte","ziele","ent"].includes(v)){go(v);return true}
+   if(v==="map"||v==="ans"){go("ent");nbScroll(v);return true}
    save();render();setTimeout(()=>{const t=$(v==="log"?"qlog":v),A=$("app");t&&A.scrollTo({top:A.scrollTop+t.getBoundingClientRect().top-A.getBoundingClientRect().top-64,behavior:"smooth"})},30);return true;
   case"ach":st.ach.push(Date.now());note(ACH[Math.floor(Math.random()*ACH.length)]);break;
-  case"fm":{st.firsts[v]=(st.firsts[v]||0)+1;const n=st.firsts[v];note(n===1?"<b>Das erste Mal ohne!</b> Gut gemacht.":n===3?"<b>Entkoppelt!</b> Dreimal ohne geschafft.":"<b>"+n+"× ohne.</b> Wird immer leichter.");break}
+  case"fm":st.fml.push(Date.now());note(mitFm(v));break;
+  case"logm":st.logMore=true;break;
   case"rx":st.rit=-1;renderRit();return true;
   case"rn":if(st.rit===8){const d=new Date(),p=n=>String(n).padStart(2,"0");cfg.start=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;st.tt=false;applyCfg();sync();checkMedals(true)}
    st.rit++;if(st.rit>=ritSteps().length){st.rit=-1;go("heute")}save();renderRit();render();return true;
   default:return false}
  save();render();return true}
+
+/* ===== Mitteilungen (gremium/2026-12-10_mitteilungen, Beschluss 00): Planer, Banner-Simulation, Erlaubnis, Menü =====
+   Leitsatz: Unchayn wird leiser, je freier du wirst, und sagt dir das.
+   Gleiche Logik wie später NotificationPlanner in Swift: Budget-Treppe, Rangfolge, ein Morgen-Platz, 2 Std. Abstand,
+   Ruhezeit (das Ritual darf hinein), 14 Tage rollend, höchstens 60. Nach Tag X nennen Banner weder Zigarette noch Verlangen. */
+const MT=[{"id":"prep-28-morgen","phase":"prep","tag":-28,"slot":"morgen","titel":"T-28 · Der Tag steht","text":"In 28 Tagen darfst du aufhören. Bis dahin musst du nichts ändern. Heute gestaltest du deine Stichtag-Karte.","kennz":"idee"},{"id":"prep-27-morgen","phase":"prep","tag":-27,"slot":"morgen","titel":"T-27 · Rauch ruhig weiter","text":"Ein fester Tag statt Runterfahren klappt häufiger. Also rauch ganz normal und tipp nur kurz an, warum.","kennz":"belegt","quelle":"V1"},{"id":"prep-26-morgen","phase":"prep","tag":-26,"slot":"morgen","titel":"T-26 · Was du gewinnst","text":"Luft, Geschmack, Geld, Zeit, Freiheit: Worauf freust du dich am meisten? Heute schreibst du 5 Dinge auf.","kennz":"erfahrung","quelle":"T-26, Gewinn-Liste"},{"id":"prep-25-morgen","phase":"prep","tag":-25,"slot":"morgen","titel":"T-25 · Die erste des Tages","text":"Die erste am Morgen wirkt am stärksten. Rauch sie heute ohne Handy und Kaffee und spür genau hin.","kennz":"erfahrung","quelle":"F4"},{"id":"prep-24-morgen","phase":"prep","tag":-24,"slot":"morgen","titel":"T-24 · Dein Rhythmus","text":"Nikotin wird schnell abgebaut, darum meldet sich dein Körper in recht festen Abständen. Wie ist dein Takt?","kennz":"belegt","quelle":"Q6"},{"id":"prep-23-morgen","phase":"prep","tag":-23,"slot":"morgen","titel":"T-23 · Was es kostet","text":"Rund {geld_tag} und {zeit_tag} am Tag. Heute bekommt dein erster Wunsch ein Foto und einen Preis.","kennz":"belegt","quelle":"Q29 + eigene Rechnung"},{"id":"prep-22-morgen","phase":"prep","tag":-22,"slot":"morgen","titel":"T-22 · Deine Top 5","text":"Eine Woche Daten! Heute siehst du, wo die Zigarette in deinem Alltag festhängt, und gibst ihr Spitznamen.","kennz":"erfahrung","quelle":"F7"},{"id":"prep-21-morgen","phase":"prep","tag":-21,"slot":"morgen","titel":"T-21 · Die Nikotin-Schleife","text":"Jede Zigarette beruhigt die Unruhe, die die vorige ausgelöst hat. Spür heute dreimal kurz vorher hin.","kennz":"erfahrung","quelle":"F2 (Mechanismus Q6, Q10)"},{"id":"prep-20-morgen","phase":"prep","tag":-20,"slot":"morgen","titel":"T-20 · Der Entspannungs-Test","text":"Ex-Raucher sind auf Dauer im Schnitt ruhiger als vorher. Heute misst du deinen Puls vor und nach einer.","kennz":"belegt","quelle":"Q13"},{"id":"prep-19-morgen","phase":"prep","tag":-19,"slot":"morgen","titel":"T-19 · Wer verdient daran?","text":"Irgendwo tüftelt eine Abteilung daran, dass du morgen wieder kaufst. Heute schaust du ihr in die Karten.","kennz":"erfahrung","quelle":"3.1b Jonas, F9"},{"id":"prep-18-morgen","phase":"prep","tag":-18,"slot":"morgen","titel":"T-18 · Was wirklich drin ist","text":"Kohlenmonoxid ist schon einen Tag nach der letzten Zigarette aus dem Blut. Heute: 3 Stoffe im Lexikon.","kennz":"belegt","quelle":"Q4"},{"id":"prep-17-morgen","phase":"prep","tag":-17,"slot":"morgen","titel":"T-17 · Der Genuss-Test","text":"Heute probierst du wie ein Weinkenner: erst nur paffen, dann mit zugehaltener Nase. Was bleibt übrig?","kennz":"erfahrung","quelle":"F6, A4"},{"id":"prep-16-morgen","phase":"prep","tag":-16,"slot":"morgen","titel":"T-16 · Gründe-Check","text":"Warum aufhören, weißt du längst. Heute drehen wir es um: Jeder Grund fürs Rauchen bekommt einen Faktencheck.","kennz":"erfahrung","quelle":"A2"},{"id":"prep-15-morgen","phase":"prep","tag":-15,"slot":"morgen","titel":"T-15 · Halbzeit","text":"Halbzeit! Zwei Wochen, nichts aufgegeben, und du kennst deine Zigaretten besser als die meisten Raucher.","kennz":"idee"},{"id":"prep-14-morgen","phase":"prep","tag":-14,"slot":"morgen","titel":"T-14 · Entkoppel-Karten","text":"Jede Rauch-Situation ist eine eingeübte Verknüpfung. Heute bekommen deine Top 3 je einen eigenen Plan.","kennz":"erfahrung","quelle":"F12, A6"},{"id":"prep-13-morgen","phase":"prep","tag":-13,"slot":"morgen","titel":"T-13 · Probelauf","text":"Generalprobe: Spiel heute bei einem Trigger erst deine Karte durch. Danach darfst du ganz normal rauchen.","kennz":"idee"},{"id":"prep-12-morgen","phase":"prep","tag":-12,"slot":"morgen","titel":"T-12 · Dein Körperplan","text":"Bewegung dämpft das Verlangen, 15 Minuten zügig gehen reichen schon. Heute legst du dein Bewegungsziel fest.","kennz":"belegt","quelle":"Q26"},{"id":"prep-11-morgen","phase":"prep","tag":-11,"slot":"morgen","titel":"T-11 · Die Welle","text":"Ein starkes Verlangen steigt, erreicht nach Minuten den Gipfel und ebbt ab. Heute testest du den SOS.","kennz":"erfahrung","quelle":"Q12 (Faustregel, Gelb)"},{"id":"prep-10-morgen","phase":"prep","tag":-10,"slot":"morgen","titel":"T-10 · Wer feiert mit?","text":"Aufhören macht mehr Spaß, wenn sich jemand mitfreut. Wer darf von deinem Tag X wissen?","kennz":"erfahrung","quelle":"F20, A15"},{"id":"prep-9-morgen","phase":"prep","tag":-9,"slot":"morgen","titel":"T-9 · Geld bekommt ein Zuhause","text":"Ab Tag X bleiben jeden Tag {geld_tag} übrig. Heute bekommt das Geld einen festen Ort, damit es bleibt.","kennz":"idee"},{"id":"prep-8-morgen","phase":"prep","tag":-8,"slot":"morgen","titel":"T-8 · Die fertige Landkarte","text":"Drei Wochen hingeschaut. Heute siehst du alles auf einer Karte, und für fast alles hast du eine Antwort.","kennz":"idee"},{"id":"prep-7-morgen","phase":"prep","tag":-7,"slot":"morgen","titel":"T-7 · Noch 7 Mal schlafen","text":"Eine Woche noch! Was machst du an deinem ersten freien Tag? Plan dir etwas, auf das du dich freust.","kennz":"idee"},{"id":"prep-6-morgen","phase":"prep","tag":-6,"slot":"morgen","titel":"T-6 · Die ersten 3 Tage","text":"Die ersten 3 Tage sind die intensivsten, danach wird es Tag für Tag leichter. Heute planst du sie.","kennz":"belegt","quelle":"Q11, Q10"},{"id":"prep-5-morgen","phase":"prep","tag":-5,"slot":"morgen","titel":"T-5 · Aufräumplan","text":"Jacke, Auto, Balkon, Schublade: Wo wohnt das Rauchen bei dir überall? Heute entsteht deine Fundorte-Liste.","kennz":"erfahrung","quelle":"T-5"},{"id":"prep-4-morgen","phase":"prep","tag":-4,"slot":"morgen","titel":"T-4 · Brief an dich","text":"Heute schreibst du dir selbst, worauf du dich freust. Der Brief kommt wieder, wenn du ihn brauchst.","kennz":"erfahrung","quelle":"T-4, #8"},{"id":"prep-3-morgen","phase":"prep","tag":-3,"slot":"morgen","titel":"T-3 · Abschiedsrunde","text":"Rauch heute deine Lieblingszigarette ganz bewusst. Und notier 3 Dinge, die du gern hinter dir lässt.","kennz":"erfahrung","quelle":"T-3"},{"id":"prep-2-morgen","phase":"prep","tag":-2,"slot":"morgen","titel":"T-2 · Letzter Einkauf","text":"Heute der letzte Einkauf: so viele, wie du bis zum Ritual brauchst. Die App rechnet es dir aus.","kennz":"erfahrung","quelle":"3.1b Jonas"},{"id":"prep-1-morgen","phase":"prep","tag":-1,"slot":"morgen","titel":"T-1 · Der letzte Abend","text":"Heute Abend ist es so weit. Ganz in Ruhe, ganz bewusst, mit Vorfreude. Wann und wo soll es sein?","kennz":"erfahrung","quelle":"F19"},{"id":"prep-27-abend","phase":"prep","tag":-27,"slot":"abend","titel":"Schon angetippt?","text":"Kurzer Blick: Sind deine Zigaretten von heute angetippt? Nachtragen geht auch jetzt noch.","kennz":"idee"},{"id":"prep-25-abend","phase":"prep","tag":-25,"slot":"abend","titel":"Drei Wörter","text":"Wie war die erste heute früh? Drei Wörter genügen: Geschmack, Gefühl, eine Minute danach.","kennz":"idee"},{"id":"prep-19-abend","phase":"prep","tag":-19,"slot":"abend","titel":"Wie viel war es?","text":"Noch offen: Wie viel Geld hast du ihnen schon gegeben? Die Summe wartet in der App auf dich.","kennz":"erfahrung","quelle":"3.1b Jonas"},{"id":"prep-17-abend","phase":"prep","tag":-17,"slot":"abend","titel":"Genuss-Test offen","text":"Noch Zeit für den Paff-Test? Eine Zigarette, ganz bewusst. Deine Note von 1 bis 10 zählt.","kennz":"idee"},{"id":"prep-14-abend","phase":"prep","tag":-14,"slot":"abend","titel":"Deine Karten","text":"Drei Situationen, drei Pläne. Wenn du magst, baust du heute Abend deine Entkoppel-Karten.","kennz":"idee"},{"id":"prep-12-abend","phase":"prep","tag":-12,"slot":"abend","titel":"Dein Körperplan","text":"Schrittziel und Essensregel fehlen noch. Zwei Minuten, dann steht dein Körperplan.","kennz":"idee"},{"id":"prep-10-abend","phase":"prep","tag":-10,"slot":"abend","titel":"Deine Antwort-Karte","text":"Falls dir jemand eine anbietet: Welcher fröhliche Satz passt zu dir? Heute Abend ist Zeit dafür.","kennz":"erfahrung","quelle":"A15"},{"id":"prep-4-abend","phase":"prep","tag":-4,"slot":"abend","titel":"Dein Brief","text":"Dein Brief wartet noch. Ein paar Sätze reichen, gern auch als Sprachmemo.","kennz":"erfahrung","quelle":"#8"},{"id":"prep-3-countdown","phase":"prep","tag":-3,"slot":"abend","titel":"Noch 3 Mal schlafen","text":"Was machst du am ersten freien Abend? Schreib es in deinen Tag-X-Plan.","kennz":"idee"},{"id":"prep-2-countdown","phase":"prep","tag":-2,"slot":"abend","titel":"Noch 2 Mal schlafen","text":"Der Plan steht, der Brief ist geschrieben, die Schachtel eingeteilt. Übermorgen bist du frei.","kennz":"idee"},{"id":"prep-1-countdown","phase":"prep","tag":-1,"slot":"mittag","titel":"Noch 1 Mal schlafen","text":"Morgen früh wachst du als Nichtraucher auf. Heute Abend nimmst du dir Zeit nur für dich.","kennz":"idee"},{"id":"ritual-vorher","phase":"ritual","tag":-1,"slot":"abend","titel":"In 30 Minuten","text":"Gleich ist dein Moment am {ort}. Schachtel, Feuerzeug, ein ruhiger Platz: mehr brauchst du nicht.","kennz":"idee"},{"id":"ritual-start","phase":"ritual","tag":-1,"slot":"abend","titel":"Es ist so weit","text":"Deine Zeit, dein Ort. Handy auf leise, die App begleitet dich durch deine letzte Zigarette.","kennz":"erfahrung","quelle":"F19, 7.6"},{"id":"ritual-danach","phase":"ritual","tag":-1,"slot":"abend","titel":"Die erste Stunde frei","text":"In der ersten Stunde klingt der Puls- und Blutdruckschub deiner letzten Zigarette ab.","kennz":"belegt","quelle":"Q3 (Gelb-Formulierung)"},{"id":"ritual-gutenacht","phase":"ritual","tag":-1,"slot":"abend","titel":"Gute Nacht","text":"Morgen wachst du als Nichtraucher auf. Du hast heute die eine Entscheidung getroffen, die sicher stimmt.","kennz":"erfahrung","quelle":"A10"},{"id":"tagx-morgen","phase":"tagx","tag":0,"slot":"morgen","titel":"Guten Morgen, frei","text":"Du bist Nichtraucher, seit gestern Abend. Heute sammelst du deine ersten Male ohne.","kennz":"erfahrung","quelle":"A12, F12"},{"id":"tagx-mittag","phase":"tagx","tag":0,"slot":"mittag","titel":"Dein Blut atmet auf","text":"Bis heute Abend ist das Kohlenmonoxid aus deinem Blut. Es transportiert wieder mehr Sauerstoff.","kennz":"belegt","quelle":"Q4"},{"id":"tagx-abend","phase":"tagx","tag":0,"slot":"abend","titel":"Dein erster freier Tag","text":"{anzahl} erste Male ohne, an einem einzigen Tag. Klopf dir auf die Schulter und geh heute früh schlafen.","kennz":"erfahrung","quelle":"F18, T-6"},{"id":"w1-1-morgen","phase":"w1","tag":1,"slot":"morgen","titel":"Zweiter Morgen frei","text":"Viele Situationen erlebst du heute zum zweiten Mal ohne. Das zweite Mal geht schon leichter.","kennz":"erfahrung","quelle":"F12"},{"id":"w1-2-morgen","phase":"w1","tag":2,"slot":"morgen","titel":"Der dritte Tag","text":"Heute endet die intensivste Phase. Ab morgen wird es Tag für Tag leichter.","kennz":"belegt","quelle":"Q11, Q10"},{"id":"w1-3-morgen","phase":"w1","tag":3,"slot":"morgen","titel":"Gut zu wissen","text":"Mehr Husten ist in den ersten Wochen häufig und heißt meist: Deine Atemwege räumen auf.","kennz":"belegt","quelle":"Q9"},{"id":"w1-4-morgen","phase":"w1","tag":4,"slot":"morgen","titel":"Zeit zurück","text":"Schon rund {zeit} Rauchzeit zurückgewonnen. Was machst du heute mit deiner Extrazeit?","kennz":"belegt","quelle":"Q29"},{"id":"w1-5-morgen","phase":"w1","tag":5,"slot":"morgen","titel":"Hunger oder Verlangen?","text":"Gerade gegessen und schon wieder Appetit? Das ist eher das Verlangen. Ein paar Schritte helfen.","kennz":"erfahrung","quelle":"F14, A18 · Gehen Q26"},{"id":"w1-6-morgen","phase":"w1","tag":6,"slot":"morgen","titel":"Fast eine Woche","text":"Deine Taschen sind leichter: Feuerzeug, Schachtel, Nachschub, darum musst du dich nie mehr kümmern.","kennz":"erfahrung","quelle":"L5 (Carr, Frädrich)"},{"id":"w1-7-morgen","phase":"w1","tag":7,"slot":"morgen","titel":"Eine Woche frei","text":"7 Tage, {geld} gespart, {anzahl} erste Male ohne. Die Woche mit dem Gipfel liegt hinter dir.","kennz":"belegt","quelle":"Q10"},{"id":"w1-trigger-kaffee","phase":"w1","slot":"trigger","titel":"Kaffee, ganz pur","text":"Dein Kaffee gehört heute ganz dir. Wenn die Tasse leer ist, gibt es einen Haken bei „Erste Male ohne“.","kennz":"erfahrung","quelle":"F12, F18"},{"id":"w1-trigger-bahn","phase":"w1","slot":"trigger","titel":"Tür auf, weiter geht's","text":"Früher kam hier die Zigarette. Heute steigst du aus und gehst einfach weiter. Haken dran?","kennz":"erfahrung","quelle":"F12, 3.1b Jonas"},{"id":"w1-trigger-laden","phase":"w1","slot":"trigger","titel":"Raus aus dem Laden","text":"Tüte in der Hand, Hände frei. Merkst du es? Dieser Moment funktioniert auch ganz ohne.","kennz":"erfahrung","quelle":"F12"},{"id":"w1-trigger-essen","phase":"w1","slot":"trigger","titel":"Nach dem Essen","text":"Satt und frei. Steh kurz auf, ein paar Schritte, und schau, wie schnell der Moment vorbeizieht.","kennz":"erfahrung","quelle":"F15, A18"},{"id":"w1-trigger-pause","phase":"w1","slot":"trigger","titel":"Deine Pause","text":"Die Pause gehört jetzt ganz dir, drinnen im Warmen. Wofür nutzt du die fünf Minuten heute?","kennz":"erfahrung","quelle":"3.1b Jonas (Regen und Schnee)"},{"id":"w1-trigger-morgen","phase":"w1","slot":"trigger","titel":"Dein Morgen","text":"Um diese Zeit kam früher die erste. Heute kommt einfach dein Morgen. Haken bei „Erste Male ohne“?","kennz":"erfahrung","quelle":"F12"},{"id":"w1-trigger-ach","phase":"w1","slot":"trigger","titel":"Ach, interessant","text":"Um diese Zeit hast du früher oft geraucht. Wenn der Gedanke kommt: einmal tippen, weitermachen.","kennz":"erfahrung","quelle":"3.1b Jonas, #40"},{"id":"w1-trigger-zeichen","phase":"w1","slot":"trigger","titel":"Ein gutes Zeichen","text":"Kommt ein Ziehen? Jedes Mal wird die Sucht ein Stück schwächer. Tipp „Ach, interessant“.","kennz":"erfahrung","quelle":"A8"},{"id":"w1-trigger-welle","phase":"w1","slot":"trigger","titel":"Dein alter Takt","text":"Dein Körper kennt noch den alten Takt. So ein Moment dauert meist nur Minuten, dann ebbt er ab.","kennz":"erfahrung","quelle":"Q12 (Faustregel, Gelb)"},{"id":"w1-trigger-gehen","phase":"w1","slot":"trigger","titel":"15 Minuten raus","text":"Verlangen? 15 Minuten zügig gehen dämpfen es nachweislich. Und dein Schrittziel freut sich mit.","kennz":"belegt","quelle":"Q26"},{"id":"w2_4-8","phase":"w2_4","tag":8,"slot":"morgen","titel":"Weißt du noch?","text":"Auf deiner Gewinn-Liste steht: {gewinn}. Was davon spürst du schon?","kennz":"erfahrung","quelle":"A16"},{"id":"w2_4-10","phase":"w2_4","tag":10,"slot":"morgen","titel":"Dein Brief","text":"Vor ein paar Wochen hast du dir geschrieben. Lies heute noch mal rein, er ist für genau jetzt.","kennz":"erfahrung","quelle":"A16, #8"},{"id":"w2_4-11","phase":"w2_4","tag":11,"slot":"morgen","titel":"Raucher in Sicht?","text":"Kommt kurz Neid auf? Ganz normal. Viele von ihnen würden gern mit dir tauschen.","kennz":"erfahrung","quelle":"3.4 Sprachregel, A14"},{"id":"w2_4-12","phase":"w2_4","tag":12,"slot":"morgen","titel":"Den Satz kennst du","text":"Taucht ein Gedanke wie „nur heute“ auf? Das ist der alte Takt, der redet. Lächeln, weitergehen.","kennz":"erfahrung","quelle":"L8 (A16, F17)"},{"id":"w2_4-14","phase":"w2_4","tag":14,"slot":"morgen","titel":"Schmeck mal hin","text":"Ab etwa 2 Wochen kann dein Geschmack zurückkommen. Iss heute ganz langsam und genieß jeden Bissen.","kennz":"belegt","quelle":"Q7 · langsam essen A18"},{"id":"w2_4-16","phase":"w2_4","tag":16,"slot":"morgen","titel":"Keinen Cent mehr","text":"{geld} in gut zwei Wochen, und nichts davon fürs Hinterzimmer. Wie weit ist dein Wunsch?","kennz":"erfahrung","quelle":"3.1b Jonas"},{"id":"w2_4-17","phase":"w2_4","tag":17,"slot":"morgen","titel":"Essen schmeckt wieder","text":"Das ist ein Geschenk. Portion wie früher, langsam essen, dann bleibt es eins.","kennz":"erfahrung","quelle":"F13, A18"},{"id":"w2_4-18","phase":"w2_4","tag":18,"slot":"morgen","titel":"Bewegung zählt doppelt","text":"Bewegung tut deinem Körper gut und dämpft das Verlangen. Was ist heute dein Schrittziel?","kennz":"belegt","quelle":"Q26"},{"id":"w2_4-20","phase":"w2_4","tag":20,"slot":"morgen","titel":"Deine Entscheidung","text":"Erinnerst du dich an deinen Ritual-Abend? Die Entscheidung von damals gilt. Sie ist deine.","kennz":"erfahrung","quelle":"A10, L9"},{"id":"w2_4-21","phase":"w2_4","tag":21,"slot":"morgen","titel":"Drei Wochen frei","text":"Die meisten Entzugssymptome sind nach 2 bis 4 Wochen vorbei. Du bist mitten im Leichterwerden.","kennz":"belegt","quelle":"Q10"},{"id":"w2_4-23","phase":"w2_4","tag":23,"slot":"morgen","titel":"Schon entkoppelt","text":"{anzahl} Situationen sind schon entkoppelt. Welche fehlt noch? Vielleicht erlebst du sie diese Woche.","kennz":"erfahrung","quelle":"F12"},{"id":"w2_4-25","phase":"w2_4","tag":25,"slot":"morgen","titel":"Gedanken-Abstand","text":"Dein längster Abstand ohne Gedanken ans Rauchen: {abstand}. Weißt du noch, wann es zuletzt war?","kennz":"erfahrung","quelle":"3.1b Jonas, #40"},{"id":"w2_4-26","phase":"w2_4","tag":26,"slot":"morgen","titel":"Kopf wieder klar","text":"Konzentrationsprobleme zählen zum Entzug und sind meist nach 2 bis 4 Wochen vorbei. Merkst du's schon?","kennz":"belegt","quelle":"Q10"},{"id":"w2_4-28","phase":"w2_4","tag":28,"slot":"morgen","titel":"Vier Wochen frei","text":"Laut NHS steigt ab 28 rauchfreien Tagen die Chance deutlich, dauerhaft frei zu bleiben.","kennz":"belegt","quelle":"Q30 (Gelb, sekundär)"},{"id":"m2_12-35","phase":"m2_12","tag":35,"slot":"morgen","titel":"Seltene Momente","text":"Ein paar Momente warten noch auf ihr erstes Mal ohne: Feier, Reise, Geburtstag. Trag sie ein.","kennz":"erfahrung","quelle":"3.1b Jonas, #41"},{"id":"m2_12-42","phase":"m2_12","tag":42,"slot":"morgen","titel":"Sechs Wochen frei","text":"Husten und Halskratzen der ersten Wochen sind meist nach etwa 6 Wochen abgeklungen. Wie atmet es sich?","kennz":"belegt","quelle":"Q9"},{"id":"m2_12-50","phase":"m2_12","tag":50,"slot":"morgen","titel":"50 Tage","text":"{geld} gespart. Liegt es schon im Spar-Topf? Ein kurzer Übertrag, und dein Wunsch rückt näher.","kennz":"idee"},{"id":"m2_12-60","phase":"m2_12","tag":60,"slot":"morgen","titel":"Zwei Monate frei","text":"Rund {zeit} Rauchzeit zurück, das sind mehrere volle Tage. Wofür hast du sie genutzt?","kennz":"belegt","quelle":"Q29"},{"id":"m2_12-75","phase":"m2_12","tag":75,"slot":"morgen","titel":"Neue Strecke?","text":"Deine Schritte sind dein bester Verbündeter. Lust auf eine neue Runde diese Woche?","kennz":"idee"},{"id":"m2_12-90","phase":"m2_12","tag":90,"slot":"morgen","titel":"Ein Vierteljahr","text":"Das Hinterzimmer wartet vergeblich: {geld} in drei Monaten, alles bei dir geblieben.","kennz":"erfahrung","quelle":"3.1b Jonas"},{"id":"m2_12-100","phase":"m2_12","tag":100,"slot":"morgen","titel":"100 Tage frei","text":"Dreistellig! Weißt du noch, wann du zuletzt ans Rauchen gedacht hast?","kennz":"erfahrung","quelle":"3.1b Jonas, #40"},{"id":"m2_12-120","phase":"m2_12","tag":120,"slot":"morgen","titel":"Vier Monate","text":"Dein Geschmack erholt sich über Monate Schritt für Schritt. Zeit für ein Lieblingsessen, ganz langsam.","kennz":"belegt","quelle":"Q7"},{"id":"m2_12-150","phase":"m2_12","tag":150,"slot":"morgen","titel":"Mut machen","text":"Raucher-Freunde? Ein ehrliches „ging leichter als gedacht“ macht mehr Mut als jeder Vortrag.","kennz":"erfahrung","quelle":"F20"},{"id":"m2_12-180","phase":"m2_12","tag":180,"slot":"morgen","titel":"Ein halbes Jahr","text":"Ex-Raucher fühlen sich im Schnitt ruhiger und besser gelaunt als vorher. Merkst du das auch?","kennz":"belegt","quelle":"Q13"},{"id":"m2_12-200","phase":"m2_12","tag":200,"slot":"morgen","titel":"200 Tage","text":"{geld} gespart. Was steht als Nächstes auf deiner Wunschliste?","kennz":"idee"},{"id":"m2_12-250","phase":"m2_12","tag":250,"slot":"morgen","titel":"Was steht an?","text":"Urlaub oder Feier, die du noch nicht ohne kennst? Trag sie ein, Unchayn bereitet dich darauf vor.","kennz":"erfahrung","quelle":"3.1b Jonas, #41"},{"id":"m2_12-270","phase":"m2_12","tag":270,"slot":"morgen","titel":"Herz im Plus","text":"In den ersten Jahren nach dem Aufhören sinkt dein Herzrisiko deutlich. Jeder Tag zählt mit.","kennz":"belegt","quelle":"Q16 (Gelb-Formulierung)"},{"id":"m2_12-300","phase":"m2_12","tag":300,"slot":"morgen","titel":"300 Tage","text":"{anzahl} Situationen entkoppelt, viele davon 25-mal und öfter. Das ist dein neuer Alltag.","kennz":"erfahrung","quelle":"F12"},{"id":"m2_12-365","phase":"m2_12","tag":365,"slot":"morgen","titel":"Ein Jahr frei","text":"Nach einem Jahr arbeiten deine Blutgefäße messbar besser. Und rund {geld} sind bei dir geblieben.","kennz":"belegt","quelle":"Q27"},{"id":"m2_12-365-lunge","phase":"m2_12","tag":365,"slot":"abend","titel":"Deine Lunge","text":"Im ersten Jahr legt deine Lunge messbar ein Stück zu. Danach altert sie nur noch etwa halb so schnell.","kennz":"belegt","quelle":"Q8"},{"id":"event-feier-morgen","phase":"event","slot":"event","titel":"Heute: {ereignis}","text":"Dein erstes Mal ohne. Das wird nochmal ein Moment, und er geht vorbei. Deine Antwort-Karte ist bereit.","kennz":"erfahrung","quelle":"3.1b Jonas, A15","event":"feier"},{"id":"event-feier-vorher","phase":"event","slot":"event","titel":"Gleich geht's los","text":"Falls dir jemand eine anbietet: „{antwort}“ Viel Spaß, du darfst einfach feiern.","kennz":"erfahrung","quelle":"A13, A15","event":"feier"},{"id":"event-feier-danach","phase":"event","slot":"event","titel":"Haken dran","text":"{ereignis} ohne Zigarette erlebt! Wieder ein seltener Moment entkoppelt.","kennz":"erfahrung","quelle":"F18, #41","event":"feier"},{"id":"event-urlaub-start","phase":"event","slot":"event","titel":"Gute Reise","text":"Neuer Ort, neue erste Male: Bahnhof, Strand, Abendessen. Jedes davon bekommt einen Haken.","kennz":"erfahrung","quelle":"F12, #41","event":"urlaub"},{"id":"event-urlaub-ankunft","phase":"event","slot":"event","titel":"Angekommen","text":"Ankommen war früher ein Rauch-Moment. Heute: tief durchatmen, Tasche abstellen, Urlaub beginnt.","kennz":"erfahrung","quelle":"A6","event":"urlaub"},{"id":"event-silvester","phase":"event","slot":"event","titel":"Ritual vor der Party","text":"Silvester ist Tag X minus 1. Leg dein Ritual auf den Nachmittag, dann feierst du schon frei.","kennz":"idee","quelle":"L2","event":"silvester"},{"id":"event-preis","phase":"event","slot":"event","titel":"Tabak wird teurer","text":"Die Preise steigen, dein Gewinn mit: Jeder freie Tag ist ab heute ein bisschen mehr wert.","kennz":"idee","quelle":"Vision: Preis-Hinweis","event":"preis"},{"id":"event-verschoben-1","phase":"event","slot":"event","titel":"Neuer Tag X","text":"Kein Problem: Ein gut gewählter Tag zählt mehr als ein früher. Alles Erledigte bleibt erhalten.","kennz":"idee","quelle":"7.8","event":"verschoben"},{"id":"event-verschoben-2","phase":"event","slot":"event","titel":"Nochmal verschieben?","text":"Den perfekten Zeitpunkt gibt es selten, irgendwas ist immer. Magst du bei deinem Datum bleiben?","kennz":"erfahrung","quelle":"A17","event":"verschoben"},{"id":"event-ausgelassen-1","phase":"event","slot":"event","titel":"Gestern offen","text":"Die Karte von gestern wartet noch auf dich, ganz ohne Eile. Du verpasst nichts.","kennz":"idee","quelle":"Regel 3","event":"ausgelassen"},{"id":"event-ausgelassen-3","phase":"event","slot":"event","titel":"Schön, dass du da bist","text":"Ein paar Tage offen? Unchayn fasst sie zu einer Karte zusammen. Weiter geht's ab heute.","kennz":"idee","quelle":"7.8","event":"ausgelassen"},{"id":"event-ausgelassen-nachx","phase":"event","slot":"event","titel":"Dein Zähler läuft","text":"{n} Tage frei. Magst du schauen, was in der Zeit alles dazugekommen ist?","kennz":"idee","event":"ausgelassen"},{"id":"event-meilenstein-koerper","phase":"event","slot":"event","titel":"{meilenstein}","text":"{meilenstein_text}","kennz":"belegt","quelle":"je Meilenstein (nur Grün/Gelb-Ampel)","event":"meilenstein"},{"id":"event-meilenstein-kette","phase":"event","slot":"event","titel":"Neue Kette: {stufe}","text":"{n} Tage frei, das ergibt die {stufe}-Kette. Sie hängt ab jetzt in deiner Sammlung.","kennz":"idee","event":"meilenstein"},{"id":"event-meilenstein-entkoppelt","phase":"event","slot":"event","titel":"{trigger} entkoppelt","text":"Zum dritten Mal ohne Zigarette. Die Verknüpfung wird schwächer, die Situation leuchtet jetzt.","kennz":"erfahrung","quelle":"F12","event":"meilenstein"},{"id":"event-meilenstein-abstand","phase":"event","slot":"event","titel":"Neuer Rekord","text":"{abstand} ohne einen Gedanken ans Rauchen. Dein bisher längster Abstand.","kennz":"erfahrung","quelle":"3.1b Jonas, #40","event":"meilenstein"},{"id":"event-geldziel-erreicht","phase":"event","slot":"event","titel":"{wunsch} ist drin!","text":"{geld} gespart, dein Wunsch ist bezahlt. Das Geld fürs Hinterzimmer arbeitet jetzt für dich.","kennz":"erfahrung","quelle":"3.1b Jonas","event":"geldziel"},{"id":"event-geldziel-haelfte","phase":"event","slot":"event","titel":"Halber Weg","text":"Die Hälfte für {wunsch} ist zusammen. Noch {tage} freie Tage, dann gehört er dir.","kennz":"idee","event":"geldziel"},{"id":"event-geldziel-woche","phase":"event","slot":"event","titel":"Spar-Topf füttern","text":"Diese Woche {geld}. Leg es in deinen Topf, dann bleibt das Geld wirklich bei dir.","kennz":"idee","quelle":"#14","event":"geldziel"}];
+const MTI=Object.fromEntries(MT.map(m=>[m.id,m]));
+/* Änderungen an der Bibliothek laut Beschluss 4.2 */
+Object.assign(MTI["w1-trigger-bahn"],{titel:"Gleich: Tür auf",text:"Aussteigen, weitergehen, Hände frei. {geld_tag} hast du heute schon behalten."});
+Object.assign(MTI["w1-trigger-morgen"],{titel:"Dein Morgen",text:"Der Tag gehört dir. Licht, Kaffee, frische Luft: Was kommt zuerst?"});
+Object.assign(MTI["w2_4-21"],{text:"Drei Wochen und {geld} bei dir. Ab jetzt wird es von Woche zu Woche leichter."});
+Object.assign(MTI["w2_4-26"],{text:"Die Konzentration kommt meist nach 2 bis 4 Wochen ganz zurück. Merkst du's schon?"});
+/* Texte über Verlangen, Neid oder Ausreden kommen nach Tag X nicht als Banner, sondern als Karte „Gut zu wissen“ */
+const NOPUSH=new Set(["w1-trigger-ach","w1-trigger-zeichen","w1-trigger-welle","w1-trigger-gehen","w1-5-morgen","w2_4-11","w2_4-12","w2_4-18","w2_4-25","m2_12-100"]);
+const MDEF={perm:"offen",asked:0,on:false,imp:true,auto:true,zeit:"08:00",abend:false,azeit:"19:30",trig:true,beg:true,diskret:false,ruhe:["22:00","07:00"],abschied:[]};
+st.mit=Object.assign({},MDEF,{abschied:[]},saved.mit||{});st.fav=saved.fav??[];st.fired=saved.fired??[];st.rp=null;st.arch=false;
+const hm=s=>{const[a,b]=String(s||"0:0").split(":").map(Number);return (a||0)*60+(b||0)};
+const atMin=(day,m)=>{const d=new Date(day);d.setHours(0,0,0,0);d.setMinutes(m);return d};
+const fmtHM=d=>d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+const minOf=d=>d.getHours()*60+d.getMinutes();
+const quiet=m=>{const a=hm(st.mit.ruhe[0]),b=hm(st.mit.ruhe[1]);return a>b?(m>=a||m<b):(m>=a&&m<b)};
+const RANK={ritual:100,tagx:90,ereignis:80,impuls:60,frei:60,abschied:58,meilenstein:55,trigger:40,abend:30,wiederkommen:0};
+const MORNING=new Set(["frei","meilenstein","abschied"]),SHIFT=new Set(["frei","meilenstein","abschied","ereignis"]);
+/* Budget-Treppe (Beschluss 2.3, vorläufig): n = Tage seit Tag X, negativ = Vorbereitung */
+const budgetFuer=n=>n<0?2:n<=3?3:n<=7?2:1;
+const STUFEN=[["Vorher","2"],["Tag X bis +3","3"],["bis Tag 7","2"],["danach","selten"]];
+/* Ab Woche 2 nur noch an diesen Tagen ein Begleit-Banner (sonst Karte in der App); Meilensteine kommen dazu */
+const SELTEN=new Set([10,14,21,28,35,42,50,60,75,90,100,120,150,180,200,250,270,300,365]);
+const stufeNow=()=>{if(pre())return 0;const n=Math.floor(st.h/24);return n<=3?1:n<=7?2:3};
+const KIND={impuls:["b-ok","Impuls"],abend:["b-vor","Abend"],ritual:["b-erf","Ritual"],tagx:["b-ok","Tag X"],frei:["b-ok","Begleitung"],meilenstein:["b-erf","Meilenstein"],abschied:["b-erf","Abschied"],trigger:["b-vor","Alte Rauch-Zeit"],ereignis:["b-erf","Seltener Moment"],wiederkommen:["b-vor","Wiederkommen"]};
+const ACTL={done:"Erledigt",abend:"Heute Abend",morgen:"Morgen",rit:"Ich bin bereit",later:"In 30 Minuten",ach:"Ach, interessant",open:"Öffnen"};
+const TRIGMT={kaffee:"kaffee",bahn:"bahn",essen:"essen",pause:"pause",morgen:"morgen"};
+const LEICHT={"12-24":"Heiligabend","12-25":"1. Weihnachtstag","12-26":"2. Weihnachtstag","12-31":"Silvester","01-01":"Neujahr"};
+const leichtOf=d=>LEICHT[String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")];
+const ABEND0={id:"abend",titel:"Noch offen, ganz ohne Eile",text:"Die Aufgabe von heute wartet noch auf dich. Zwei Minuten reichen, oder morgen weiter.",kennz:"idee"};
+const fillT=(s,c)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>c[k]??"");
+function mitCtx(n){const day=PER_DAY*PRICE,f=Object.values(st.firsts),g=[...st.goals].sort((a,b)=>a.p-b.p)[0],a=st.ach,gp=a.slice(1).map((t,i)=>t-a[i]),lg=gp.length?Math.max(...gp)/36e5:0,d=Math.max(1,n);
+ return{n:String(n),geld:eur(day*d),geld_tag:eur(day),zeit:dur(MIN*PER_DAY*d/60),zeit_tag:MIN*PER_DAY<60?MIN*PER_DAY+" Min.":num(MIN*PER_DAY/60,1)+" Std.",
+  anzahl:String(f.filter(v=>v>=1).length||"Etliche"),dec:String(Object.keys(st.firsts).filter(isDec).length||"Einige"),gewinn:"mehr Luft beim Treppensteigen",abstand:lg?dur(lg):"mehrere Stunden",
+  ort:(st.prep&&st.prep.rit&&st.prep.rit.ort)||"an deinem Platz",antwort:st.answer||ANTW[0],wunsch:g?g.n:"dein Wunsch",tage:g?String(Math.max(0,Math.ceil((g.p-day*d)/day))):"",ereignis:"Feier"}}
+/* Ein Plan-Eintrag: Zeit, Art, Titel, Text, Ziel beim Tippen, bis zu 2 Aktionen */
+function mItem(t,kind,m,c,route,acts){let tx=m.text;if(/entkoppelt/.test(tx))tx=tx.replace("{anzahl}","{dec}");
+ const it={t,kind,id:"unchayn."+kind+"."+isoD(t)+"."+m.id,ti:fillT(m.titel,c).replace(/^T-\d+ · /,""),tx:fillT(tx,c),kennz:m.kennz,route,acts:acts||["open"]};
+ if(st.mit.diskret){it.ti="Unchayn";it.tx="Ein neuer Impuls wartet auf dich."}return it}
+/* Typische Uhrzeit eines Triggers: häufigstes 30-Minuten-Fach aus dem Schnell-Log, erst ab 3 Einträgen */
+function trigZeit(r){const L=st.log.filter(x=>x.r===r).map(x=>minOf(new Date(x.t)));if(L.length<3)return null;const B={};L.forEach(m=>{const b=Math.floor(m/30);(B[b]=B[b]||[]).push(m)});
+ const best=Object.values(B).sort((a,b)=>b.length-a.length||a[0]-b[0])[0];return Math.round(best.reduce((a,b)=>a+b,0)/best.length)}
+const trigTop=()=>counts().map(([r])=>r).filter(r=>r!=="wn"&&trigZeit(r)!=null).slice(0,3);
+const trigLive=()=>trigTop().filter(r=>!isDec(r)&&!st.mit.abschied.includes(r));
+/* Der Planer. days: wie weit voraus; opt.all: alle Kandidaten ohne Schalter, Budget und Ruhezeit (Demo-Simulation); opt.since: frühester Zeitpunkt.
+   Rückgabe: Liste, sortiert nach Zeit; .weg enthält, was wegfiel, mit Grund. */
+/* Erste Zigarette des Tages: Mittel der ersten Log-Einträge je Tag, ab 3 Tagen. Tagesimpuls 10 Min. vorher, nie vor dem Tagesstart. */
+function ersteZig(){const D={};st.log.forEach(x=>{const d=new Date(x.t),k=isoD(d),m=minOf(d);if(D[k]==null||m<D[k])D[k]=m});const v=Object.values(D);return v.length>=3?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+const impMin=M=>{const t=hm(M.zeit),e=M.auto?ersteZig():null;return e==null?t:Math.max(t,e-10)};
+const impHM=()=>{const m=impMin(st.mit);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+function mitPlan(days=14,opt={}){
+ const M=opt.all?Object.assign({},MDEF,{abend:true,abschied:st.mit.abschied}):st.mit,cand=[],weg=[],Z=impMin(M);const res=[];res.weg=weg;if(cfg.open)return res;
+ const real=new Date(),vnow=pre()?real:new Date(+startDate()+st.h*36e5),X=tagX(),S=startDate();
+ for(let d=-1;d<days;d++){const day=addD(mid(vnow),d),k=Math.round((X-day)/864e5),its=[],lt=leichtOf(day);
+  if(k>=1){ /* vor Tag X */
+   if(!st.prep||st.prep.off){if(k===1&&M.imp)its.push(mItem(atMin(day,hm("20:00")),"ritual",MTI["ritual-start"],mitCtx(0),{rit:1},["rit","later"]));}
+   else{const P=planFor(st.prep.len),L=P.length,i=L-k;if(i>=0&&i<P.length){const key=P[i][0][0],c=mitCtx(0),m=MTI["prep-"+key+"-morgen"];
+    if(M.imp&&m){const it=mItem(atMin(day,Z),"impuls",m,c,{pv:i},["done","abend"]);if(!M.diskret){if(k>=2&&k<=7&&!/^Noch/.test(it.ti))it.ti="Noch "+k+" Mal schlafen · "+it.ti;if(lt)it.tx+=" Heute nur ein Gedanke."}its.push(it)}
+    if(k===1){const r=st.prep.rit;its.push(mItem(atMin(day,hm(r&&r.zeit||"20:00")),"ritual",MTI["ritual-start"],c,{rit:1},["rit","later"]));weg.push({day,kind:"abend",g:"Am letzten Abend ersetzt das Ritual die Abend-Erinnerung."});if(!r)weg.push({day,kind:"ritual",g:"Uhrzeit fürs Ritual noch offen, vorläufig 20 Uhr. Du wählst sie in der Karte vom letzten Abend."})}
+    else if(M.abend&&!st.prep.done.includes(i)){if(lt)weg.push({day,kind:"abend",g:lt+": leichter Tag, keine Abend-Erinnerung."});else its.push(mItem(atMin(day,hm(M.azeit)),"abend",MTI["prep-"+k+"-countdown"]&&k<=3?MTI["prep-"+k+"-countdown"]:MTI["prep-"+key+"-abend"]||ABEND0,c,{pv:i},["done","morgen"]))}}}
+  }else{ /* ab Tag X: n = Tag seit Tag X */
+   const n=-k,c=mitCtx(n);
+   if(M.beg&&n===0){its.push(mItem(atMin(day,Z),"tagx",MTI["tagx-morgen"],c,{to:"firstc"}));its.push(mItem(atMin(day,hm("12:30")),"tagx",MTI["tagx-mittag"],c,{tab:"koerper"}));its.push(mItem(atMin(day,hm("20:00")),"tagx",MTI["tagx-abend"],c,{to:"firstc"}))}
+   const id=n<=7?"w1-"+n+"-morgen":n<=28?"w2_4-"+n:"m2_12-"+n,m=MTI[id];
+   if(M.beg&&n>=1&&m&&(n<=7||SELTEN.has(n))){if(NOPUSH.has(id))weg.push({day,kind:"frei",g:"Heute steht „"+m.titel+"“ als Karte in der App, nicht als Banner."});else its.push(mItem(atMin(day,Z),"frei",m,c,{to:"heute"}))}
+   /* Trigger-Karten: Top 3, 10 Min. vorher, bis Tag 14, je Situation nur bis zur Entkopplung, rotierend */
+   if(M.trig&&n>=1&&n<=60){if(lt)weg.push({day,kind:"trigger",g:lt+": leichter Tag, keine Trigger-Karten."});
+    else{const L0=trigLive(),L=n<=7?L0:L0.slice(0,1);L.forEach((_,j)=>{const r=L[(j+n)%L.length],card=st.cards.find(x=>x.tr===r),mm=MTI["w1-trigger-"+TRIGMT[r]]||{id:"trigger-"+r,titel:TN[r],text:"{geld_tag} hast du heute schon behalten. Dieser Moment gehört dir.",kennz:"idee"};
+     const it=mItem(atMin(day,Math.max(0,trigZeit(r)-10)),"trigger",mm,c,{to:"firstc"},["fm:"+r,"ach"]);it.tr=r;if(n>7)it.extra=1;if(card&&!M.diskret){it.ti=TN[r];it.tx="„"+card.s+"“"+(card.a&&card.a!=="nur der Satz"?" Dann: "+card.a+".":"")}its.push(it)})}}
+   /* Meilensteine und Geldziele konkurrieren um den Morgen-Platz */
+   if(M.beg&&n>=1){const h0=(day-S)/36e5,ml=ms().find(x=>x.h>=h0&&x.h<h0+24&&x.h>=6);if(ml)its.push({t:atMin(day,Z),kind:"meilenstein",id:"unchayn.meilenstein."+isoD(day)+"."+ml.id,ti:M.diskret?"Unchayn":ml.t,tx:M.diskret?"Ein neuer Impuls wartet auf dich.":ml.d,kennz:ml.v==="ok"?"belegt":"erfahrung",route:{tab:"koerper",kd:ml.k},acts:["open"]});
+    const dd=PER_DAY*PRICE;st.goals.forEach(g=>{if(dd>0&&Math.ceil(g.p/dd)===n)its.push(mItem(atMin(day,Z),"meilenstein",MTI["event-geldziel-erreicht"],Object.assign({},c,{wunsch:g.n,geld:eur(g.p)}),{tab:"ziele"}))})}
+  }
+  /* Sperre: nach Tag X kein Banner mit Zigarette oder Verlangen (Beschluss S7) */
+  if(k<1)for(let j=its.length-1;j>=0;j--){const x=its[j];if(x.kind!=="trigger"&&x.kind!=="abschied"&&/zigarett|verlang|\brauchen\b/i.test(x.ti+" "+x.tx)){weg.push({day,kind:x.kind,g:"„"+x.ti+"“ steht heute als Karte in der App."});its.splice(j,1)}}
+  if(opt.all){cand.push(...its);continue}
+  /* Ruhezeit: Begleitung rückt ans Ende, anderes entfällt; das Ritual darf hinein */
+  const ok=[];its.forEach(x=>{const m=minOf(x.t);if(x.kind==="ritual"||!quiet(m)){ok.push(x);return}
+   if(SHIFT.has(x.kind)&&m<hm(M.ruhe[1])){x.t=atMin(day,hm(M.ruhe[1]));ok.push(x)}else weg.push({day,kind:x.kind,g:KIND[x.kind][1]+" fiele in die Ruhezeit und kommt nicht."})});
+  /* ein Morgen-Platz, dann nach Rang mit Budget und 2 Std. Abstand */
+  ok.sort((a,b)=>RANK[b.kind]-RANK[a.kind]||a.t-b.t);let morn=false;const keep=[],bud=budgetFuer(-k);
+  ok.forEach(x=>{if(MORNING.has(x.kind)){if(morn){weg.push({day,kind:x.kind,g:"„"+x.ti+"“ steht heute in der App, der Morgen-Platz ist vergeben."});return}morn=true}
+   if(!x.extra&&keep.filter(y=>!y.extra).length>=bud){weg.push({day,kind:x.kind,g:"Tagesgrenze erreicht: „"+x.ti+"“ entfällt."});return}
+   if(!keep.every(y=>Math.abs(y.t-x.t)>=72e5||y.kind==="ritual"||x.kind==="ritual")){weg.push({day,kind:x.kind,g:"Zu dicht an einer anderen Mitteilung: „"+x.ti+"“ entfällt."});return}keep.push(x)});
+  cand.push(...keep);
+ }
+ const since=opt.since??+(pre()?real:vnow);
+ const list=cand.filter(x=>+x.t>since).sort((a,b)=>a.t-b.t).slice(0,60);
+ if(!opt.all&&list.length){const last=list[list.length-1].t,w=atMin(addD(mid(last),1),Z);list.push({t:w,kind:"wiederkommen",id:"unchayn.wiederkommen."+isoD(w),ti:"Deine nächsten Impulse warten",tx:"Einmal öffnen, dann geht's weiter.",kennz:"idee",route:{to:"heute"},acts:["open"]})}
+ res.push(...list);return res;
+}
+const mitOn=()=>st.mit.on&&(st.mit.perm==="erlaubt"||st.mit.perm==="leise");
+const vnowD=()=>pre()?new Date():new Date(+startDate()+st.h*36e5);
+const dayLbl=d=>{const k=Math.round((mid(d)-mid(vnowD()))/864e5);return k===0?"Heute":k===1?"Morgen":d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})};
+function nextMitHTML(){if(!mitOn())return"";const n=mitPlan(7)[0];if(!n)return"";
+ return `<div class="card nxm" data-m="open" role="button" tabindex="0"><div class="k">Nächste Mitteilung · ${dayLbl(n.t)} ${fmtHM(n.t)}${st.mit.perm==="leise"?" · leise":""}</div><div class="r"><b>${esc(n.ti)}</b><span class="chev" aria-hidden="true">›</span></div></div>`}
+/* Abschied je Situation: nach dem 3. Mal ohne meldet sich die App dort nicht mehr (Beschluss P1-9) */
+function mitFm(k){st.firsts[k]=(st.firsts[k]||0)+1;const c=st.firsts[k],nd=needOf(k);
+ if(c===nd&&trigTop().includes(k)&&!st.mit.abschied.includes(k)){st.mit.abschied.push(k);const z=trigZeit(k),t=new Date();t.setHours(0,Math.max(0,z-10),0,0);
+  setTimeout(()=>nbShow({t:new Date(),kind:"abschied",id:"unchayn.abschied."+k,ti:TN[k]+" entkoppelt",tx:"Um "+fmtHM(t)+" melde ich mich da nicht mehr. Du brauchst mich da nicht.",route:{to:"firstc"},acts:["open"]},mitOn()?0:1),900)}
+ return c===1?"<b>Das erste Mal ohne!</b> Gut gemacht.":c===nd?"<b>Entkoppelt!</b> "+c+"× ohne geschafft.":c>nd?"<b>"+c+"× ohne.</b> Sitzt.":"<b>"+c+" von "+nd+".</b> Wird immer leichter."}
+
+/* --- Banner (wie iOS): gleitet herein, 6 s, Tippen öffnet, nach oben wischen schließt, lange drücken zeigt Aktionen --- */
+const NBQ=[];let NBC=null,NBT=0;
+/* force: auch zeigen, wenn Mitteilungen „leise“ sind (Demo-Simulation und Vorschau) */
+function nbShow(n,force){if(!force&&st.mit.perm==="leise"){note("Leise in der Mitteilungszentrale: <b>"+esc(n.ti)+"</b>");return}
+ if(NBC||st.ob||st.rit>=0||$("perm").classList.contains("on")){NBQ.push([n,force]);return}NBC=n;const el=$("nb");
+ el.innerHTML=`<img src="icons/icon-180.png" alt=""><div class="nb-b"><div class="nb-h"><span>UNCHAYN</span><span>jetzt</span></div><b>${esc(n.ti)}</b><p>${esc(n.tx)}</p></div><span class="nb-g" aria-hidden="true"></span><span class="nb-o" data-nbo aria-hidden="true">Optionen</span>`;
+ el.style.transform="";el.classList.add("on");el.setAttribute("aria-hidden","false");el.tabIndex=0;const lv=$("nblive");lv.textContent="";setTimeout(()=>lv.textContent="Mitteilung von Unchayn: "+n.ti+". "+n.tx,50);el.setAttribute("aria-label","Mitteilung von Unchayn: "+n.ti+". Öffnen mit Enter, Optionen mit Umschalt+F10");nbArm()}
+function nbArm(ms=6000){clearTimeout(NBT);NBT=setTimeout(nbHide,ms)}
+function nbNext(){setTimeout(()=>{const q=NBQ.shift();if(q)nbShow(q[0],q[1])},600)}
+function nbHide(){clearTimeout(NBT);const el=$("nb");el.classList.remove("on");el.style.transform="";el.setAttribute("aria-hidden","true");el.tabIndex=-1;NBC=null;nbNext()}
+function nbScroll(id){setTimeout(()=>{const t=$(id),A=$("app");t&&A.scrollTo({top:A.scrollTop+t.getBoundingClientRect().top-A.getBoundingClientRect().top-64,behavior:"smooth"})},40)}
+function nbRoute(n){const r=n.route||{};nbHide();nbClose(true);sheet(false);
+ if(r.rit){st.rit=0;renderRit();return}
+ if(r.pv!=null){st.pv=r.pv;go("heute");nbScroll("pday");return}
+ if(r.tab){go(r.tab);if(r.kd){st.ky=0;st.kd=r.kd;render();slide("push")}return}
+ if(["firstc","achc","map","ans"].includes(r.to)){go("ent");nbScroll(r.to);return}
+ go("heute");if(r.to&&r.to!=="heute")nbScroll(r.to)}
+function nbExpand(){const n=NBC;if(!n)return;st.pmFrom=st.pmFrom||document.activeElement;$("app").inert=$("tabs").inert=true;clearTimeout(NBT);const x=$("nbx");
+ x.innerHTML=`<div class="nbx-c"><div class="nb nb-s"><img src="icons/icon-180.png" alt=""><div class="nb-b"><div class="nb-h"><span>UNCHAYN</span><span>jetzt</span></div><b id="nbx-t">${esc(n.ti)}</b><p>${esc(n.tx)}</p></div></div>
+ <div class="nbx-a">${n.acts.map(a=>`<button data-nba="${a}">${a.startsWith("fm:")?"Ohne erlebt":ACTL[a]}</button>`).join("")}</div></div>`;
+ $("nb").classList.remove("on");x.classList.add("on");x.setAttribute("aria-hidden","false");$("veil").classList.add("on","nbv");setTimeout(()=>{const b=x.querySelector("[data-nba]");b&&b.focus()},50)}
+function nbClose(keep){const x=$("nbx");if(!x.classList.contains("on"))return;x.classList.remove("on");x.setAttribute("aria-hidden","true");$("veil").classList.remove("nbv");if(!st.sheet)$("veil").classList.remove("on");unInert();if(!keep){NBC=null;nbNext()}}
+function nbAct(a){const n=NBC;if(!n)return;const r=n.route||{};
+ if(a==="open"||a==="rit"){nbRoute(n);return}
+ nbClose(true);NBC=null;nbNext();
+ if(a==="done"&&r.pv!=null){if(!st.prep.done.includes(r.pv))st.prep.done.push(r.pv);note("<b>Schön!</b> Tag "+(r.pv+1)+" erledigt.")}
+ else if(a==="abend")note("Gern. Heute um "+st.mit.azeit+" erinnere ich dich nochmal.");
+ else if(a==="morgen")note("Alles gut. Morgen ist auch ein guter Tag dafür.");
+ else if(a==="later")note("Okay, ich melde mich in 30 Minuten wieder.");
+ else if(a==="ach"){st.ach.push(Date.now());note(ACH[Math.floor(Math.random()*ACH.length)])}
+ else if(a.startsWith("fm:"))note(mitFm(a.slice(3)));
+ save();render()}
+/* Gesten auf dem Banner */
+(()=>{const el=$("nb");let y0=null,x0=0,dy=0,moved=false,lp=0,long=false;
+ el.addEventListener("pointerdown",e=>{if(!NBC||e.target.closest("[data-nbo]"))return;y0=e.clientY;x0=e.clientX;dy=0;moved=false;long=false;clearTimeout(NBT);try{el.setPointerCapture(e.pointerId)}catch(_){}
+  lp=setTimeout(()=>{if(!moved){long=true;nbExpand()}},500)});
+ el.addEventListener("pointermove",e=>{if(y0===null)return;dy=e.clientY-y0;if(Math.abs(dy)>6||Math.abs(e.clientX-x0)>6){moved=true;clearTimeout(lp)}if(moved)el.style.transform=`translateY(${dy<0?dy:dy*.3}px)`});
+ const end=()=>{if(y0===null)return;y0=null;clearTimeout(lp);el.style.transform="";if(long)return;
+  if(moved){if(dy<-30)nbHide();else if(dy>40)nbExpand();else nbArm(3000);return}nbRoute(NBC)};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",()=>{y0=null;clearTimeout(lp);el.style.transform="";nbArm(3000)});
+ el.addEventListener("pointerenter",()=>clearTimeout(NBT));el.addEventListener("pointerleave",()=>{if(NBC&&y0===null)nbArm(3000)});
+ el.addEventListener("focusin",()=>clearTimeout(NBT));
+ el.addEventListener("keydown",e=>{if(!NBC)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();nbRoute(NBC)}else if(e.key==="Escape")nbHide();else if(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10")){e.preventDefault();nbExpand()}});
+ el.addEventListener("contextmenu",e=>{e.preventDefault();if(NBC)nbExpand()});
+ el.addEventListener("click",e=>{if(e.target.closest("[data-nbo]")){e.stopPropagation();nbExpand()}});
+ $("nbx").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-nba]");if(b)nbAct(b.dataset.nba);else if(!e.target.closest(".nbx-c"))nbClose()});
+})();
+
+/* --- Erlaubnis: erst der eigene Erklär-Screen, dann (simuliert) der iOS-Dialog, nur einmal --- */
+const PMZ=["07:00","08:00","12:00","18:00"];
+const unInert=()=>{$("app").inert=$("tabs").inert=false;const f=st.pmFrom;st.pmFrom=null;if(f&&f.isConnected)f.focus()};
+function permOpen(){st.pmFrom=document.activeElement;$("app").inert=$("tabs").inert=true;st.pm={z:st.mit.zeit,sys:false,own:!PMZ.includes(st.mit.zeit)};st.mit.asked++;save();sheet(false);renderPerm()}
+function renderPerm(){const el=$("perm"),p=st.pm;if(!p){if(el.classList.contains("on"))unInert();el.classList.remove("on");el.setAttribute("aria-hidden","true");return}
+ const q=quiet(hm(p.z));
+ el.innerHTML=`<div class="ob-top"><span></span><button class="lnk" data-pm="no">Jetzt nicht</button></div><div class="ob-body">
+ <div class="ob-k">Mitteilungen</div><h2 id="pm-h" tabindex="-1">Ein Impuls am Tag, mehr nicht</h2>
+ <p class="ob-t">${pre()?"Morgens kommen der Titel und ein Satz zu deinem Vorbereitungstag. Höchstens zwei Mitteilungen am Tag, nachts nie. Und je freier du wirst, desto leiser wird die App.":"Ein Satz am Morgen und deine Meilensteine. In den ersten Tagen bis zu drei am Tag, dann immer seltener, nachts nie."}</p>
+ <div class="nb nb-s" aria-hidden="true"><img src="icons/icon-180.png" alt=""><div class="nb-b"><div class="nb-h"><span>UNCHAYN</span><span>${p.z}</span></div><b>Wie viel war es?</b><p>Heute rechnest du nach, wie viel Geld du ihnen schon gegeben hast. Lies es gern bei einer Zigarette.</p></div></div>
+ <label class="small">Wann passt es dir?</label><div class="chips">${PMZ.map(z=>`<button data-pm="z:${z}" aria-pressed="${!p.own&&p.z===z}">${z}</button>`).join("")}<button data-pm="own" aria-pressed="${p.own}">Andere Zeit</button></div>
+ ${p.own?`<div class="f"><label for="pm-t">Eigene Uhrzeit</label><input id="pm-t" type="time" value="${p.z}"></div>`:""}
+ ${q?`<p class="small" style="margin:8px 0 0">Das ist in deiner Ruhezeit (${st.mit.ruhe[0]} bis ${st.mit.ruhe[1]}). Magst du eine andere Zeit nehmen?</p>`:""}
+ </div><button class="big" data-pm="yes" ${q?"disabled":""}>Ja, erinnere mich</button>
+ ${p.sys?`<div class="sysd-w"><div class="sysd" role="alertdialog" aria-modal="true" aria-labelledby="sysd-t"><b id="sysd-t">„Unchayn“ möchte dir Mitteilungen senden</b><p>Mitteilungen können Hinweise, Töne und Symbole enthalten. Du kannst das in den Einstellungen ändern.</p><div class="sysd-b"><button data-pm="deny">Nicht erlauben</button><button data-pm="allow">Erlauben</button></div></div><div class="sysd-n">Simulation des iPhone-Dialogs</div></div>`:""}`;
+ el.classList.add("on");el.setAttribute("aria-hidden","false");setTimeout(()=>{const f=el.querySelector(p.sys?"[data-pm=allow]":"#pm-h");f&&f.focus()},60)}
+function permClick(b){const p=st.pm,[a,v]=b.dataset.pm.split(/:(.*)/s);
+ if(a==="z"){p.z=v;p.own=false}
+ else if(a==="own")p.own=true;
+ else if(a==="no"){if(st.mit.perm!=="erlaubt"&&st.mit.perm!=="abgelehnt"){st.mit.perm="leise";st.mit.on=true;st.mit.zeit=p.z}st.pm=null;note("Kein Problem. Die Impulse landen leise in der Mitteilungszentrale, ohne Banner. Alles steht auch hier in der App.")}
+ else if(a==="yes"){if(st.mit.perm==="abgelehnt"){st.pm=null;note("Mitteilungen sind in den iPhone-Einstellungen aus. Dort kannst du sie für Unchayn erlauben.")}else p.sys=true}
+ else if(a==="allow"){st.mit.perm="erlaubt";st.mit.on=true;st.mit.zeit=p.z;st.pm=null;renderPerm();save();render();
+  const n=mitPlan(14)[0];note(`<b>Alles klar.</b> ${n?dayLbl(n.t)+" um "+fmtHM(n.t):"Morgen um "+p.z} kommt deine erste Mitteilung.`);
+  setTimeout(()=>{const s=mitPlan(14)[0];nbShow(s?Object.assign({},s,{ti:"So sieht es aus · "+s.ti}):{ti:"So sieht es aus",tx:"Ein Impuls am Tag, mehr nicht.",acts:["open"],route:{to:"heute"}})},3200);return}
+ else if(a==="deny"){st.mit.perm="abgelehnt";st.mit.on=false;st.pm=null;note("Kein Problem. Alles steht auch hier in der App.")}
+ save();renderPerm();if(!st.pm)render()}
+$("perm").addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(b&&!b.disabled)permClick(b);e.stopPropagation()});
+$("perm").addEventListener("input",e=>{if(e.target.id==="pm-t"&&e.target.value){st.pm.z=e.target.value;const q=quiet(hm(st.pm.z)),y=$("perm").querySelector("[data-pm=yes]");if(y)y.disabled=q}});
+$("perm").addEventListener("change",e=>{if(e.target.id==="pm-t")renderPerm()});
+
+/* --- Menü „Mitteilungen“ (drittes Sheet) --- */
+const swH=(k,l,sub,dis)=>`<div class="opt"${dis?' style="opacity:.45"':""}><div><b>${l}</b><div class="small">${sub}</div></div><button class="sw" data-m="sw:${k}" role="switch" aria-checked="${!!st.mit[k]}" aria-label="${l}"${dis?" disabled":""}></button></div>`;
+function renderMit(){const M=st.mit,on=mitOn(),P=mitPlan(14),L=P.slice(0,5),hasLog=trigTop().length>0,sn=stufeNow();let lastD="";
+ const rows=L.map((n,i)=>{const dl=dayLbl(n.t),h=dl!==lastD?`<div class="cat" style="margin:10px 4px 4px"><span>${dl}</span></div>`:"";lastD=dl;const[bc,bt]=KIND[n.kind];
+  return h+`<div class="msr mrow2"><div class="msr-t"><span class="when">${fmtHM(n.t)}</span><span class="nm">${esc(n.ti)}</span><button class="fmb" data-m="pv:${i}">Vorschau</button></div><div class="small mtx">${esc(n.tx)}</div><span class="badge ${bc}">${bt}</span></div>`}).join("");
+ const lim=L.length?mid(L[L.length-1].t):mid(vnowD()),seen=new Set(),why=P.weg.filter(w=>w.day<=lim&&w.day>=mid(vnowD())&&!seen.has(w.g)&&seen.add(w.g)).slice(0,4).map(w=>`<li>${dayLbl(w.day)}: ${esc(w.g)}</li>`).join("");
+ const ab=M.abschied.length?`<p class="note">Schon verabschiedet: ${M.abschied.map(r=>esc(TN[r]||r)).join(", ")}. Dort meldet sich die App nicht mehr.</p>`:"";
+ $("mitc").innerHTML=`<button class="back" data-m="back"><b>‹</b>Einstellungen</button><h3>Mitteilungen</h3>
+ <div class="opt"><div><b>Mitteilungen</b><div class="small">${pre()?"Höchstens 2 am Tag, nachts nie":"Mit der Zeit immer seltener, nachts nie"}</div></div><button class="sw" data-m="main" role="switch" aria-checked="${on}" aria-label="Mitteilungen"></button></div>
+ ${M.perm==="abgelehnt"?`<p class="small" style="margin:6px 0 0">Auf dem iPhone sind Mitteilungen für Unchayn aus. <button class="lnk" data-m="ios">In den iPhone-Einstellungen erlauben</button></p>`:""}
+ ${M.perm==="leise"&&on?`<p class="small" style="margin:6px 0 0">Leise: Die Mitteilungen landen ohne Banner in der Mitteilungszentrale. <button class="lnk" data-m="ask">Banner erlauben</button></p>`:""}
+ <div class="cat" style="margin-top:14px"><span>Deine Begleitung</span><span>wird leiser</span></div>
+ <div class="stair" role="list" aria-label="Höchstens so viele Mitteilungen am Tag">${STUFEN.map(([l,v],i)=>`<div role="listitem" class="${i===sn?"on":""}" ${i===sn?'aria-current="step"':""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+ <div class="cat" style="margin-top:14px"><span>${on?"Als Nächstes":"So sähe es aus"}</span></div>
+ ${rows||`<p class="small" style="margin:4px 4px 0">Gerade ist nichts geplant.${cfg.open?" Sobald dein Tag X steht, geht es los.":""}</p>`}
+ ${why?`<ul class="note wegl">${why}</ul>`:""}${ab}
+ <div class="cat" style="margin-top:16px"><span>Vor Tag X</span></div>
+ ${swH("imp","Tagesimpuls","Titel und erster Satz deines Vorbereitungstags. In der letzten Woche zählt der Titel die Nächte.")}
+ ${swH("auto","Kurz vor deiner ersten Zigarette",ersteZig()!=null?"Laut Log gegen "+fmtHM(atMin(new Date(),ersteZig()))+", also um "+impHM()+".":"Sobald dein Log 3 Tage hat. Bis dahin zum Tagesstart.")}
+ <div class="f"><label for="m-zeit">${M.auto?"Tagesstart (frühestens)":"Uhrzeit"}</label><input id="m-zeit" type="time" data-mt="zeit" value="${M.zeit}"></div>
+ ${swH("abend","Abend-Erinnerung","Nur, wenn die Aufgabe noch offen ist")}
+ ${M.abend?`<div class="f"><label for="m-azeit">Uhrzeit</label><input id="m-azeit" type="time" data-mt="azeit" value="${M.azeit}"></div>`:""}
+ <p class="small" style="margin:8px 0 0">Am letzten Abend meldet sich die App zur Uhrzeit, die du fürs Ritual gewählt hast, auch in der Ruhezeit.</p>
+ <div class="cat" style="margin-top:16px"><span>Ab Tag X</span></div>
+ ${swH("trig","Zu deinen alten Rauch-Zeiten",hasLog?"10 Min. vorher, mit deiner Entkoppel-Karte. Ist eine Situation entkoppelt, verabschiedet sich die App von ihr.":"Braucht ein paar Einträge im Schnell-Log",!hasLog)}
+ ${swH("beg","Begleitung","Tag X, Meilensteine, Geld, deine eigenen Worte")}
+ <div class="cat" style="margin-top:16px"><span>Ruhezeit und Sperrbildschirm</span></div>
+ <div class="two"><div class="f" style="margin-top:4px"><label for="m-r0">Ab</label><input id="m-r0" type="time" data-mt="r0" value="${M.ruhe[0]}"></div><div class="f" style="margin-top:4px"><label for="m-r1">Bis</label><input id="m-r1" type="time" data-mt="r1" value="${M.ruhe[1]}"></div></div>
+ ${swH("diskret","Diskret","Auf dem Sperrbildschirm steht nur „Unchayn“, ohne Inhalt")}
+ <p class="note">Alles bleibt auf deinem iPhone. Die App plant die Mitteilungen selbst, es geht nichts an einen Server. Niemand sonst weiß, wann du früher geraucht hast.</p>
+ ${M.perm!=="offen"?`<button class="lnk small demo-l" data-m="reset">Demo: Erlaubnis-Abfrage zurücksetzen</button>`:""}`;
+ $("mitst").textContent=mitStat()}
+const mitStat=()=>mitOn()?(st.mit.perm==="leise"?"Leise · ":"An · ")+impHM()+" ›":st.mit.perm==="abgelehnt"?"Nicht erlaubt ›":"Aus ›";
+function mitClick(el){const[a,v]=el.dataset.m.split(/:(.*)/s),M=st.mit;
+ if(a==="open"){sheet(true,"mit");return}
+ if(a==="back"){sheet(true,"set");return}
+ if(a==="ask"){permOpen();return}
+ if(a==="main"){if(mitOn())M.on=false;else if(M.perm==="erlaubt"||M.perm==="leise")M.on=true;else if(M.perm==="abgelehnt"){note("Erst in den iPhone-Einstellungen erlauben, dann geht es hier weiter.");return}else{permOpen();return}}
+ else if(a==="sw")M[v]=!M[v];
+ else if(a==="ios"){M.perm="erlaubt";M.on=true;note("Demo: so, als hättest du es in den iPhone-Einstellungen erlaubt.")}
+ else if(a==="reset"){Object.assign(M,{perm:"offen",asked:0,on:false,abschied:[]});st.fired=[];note("Erlaubnis-Abfrage zurückgesetzt.")}
+ else if(a==="pv"){const n=mitPlan(14).slice(0,5)[+v];if(n){sheet(false);setTimeout(()=>nbShow(n,1),350)}return}
+ save();renderMit();render()}
+$("mit").addEventListener("change",e=>{const k=e.target.dataset.mt;if(!k||!e.target.value)return;const M=st.mit;if(k==="r0")M.ruhe[0]=e.target.value;else if(k==="r1")M.ruhe[1]=e.target.value;else M[k]=e.target.value;save();renderMit();render()});
+/* Demo-Steuerung: Mitteilung simulieren (Flieder = nur Demo) */
+const NBSIM=[["impuls","Tagesimpuls"],["abend","Abend"],["ritual","Ritual"],["tagx","Tag X"],["trigger","Alte Rauch-Zeit"],["frei","Begleitung"],["abschied","Abschied"]];
+function nbSim(kind){let n=kind==="abschied"?null:mitPlan(400,{all:true,since:-Infinity}).find(x=>x.kind===kind);
+ if(!n){const c=mitCtx(3),F={impuls:["prep-19-morgen",{pv:0},["done","abend"]],abend:["prep-14-abend",{pv:0},["done","morgen"]],ritual:["ritual-start",{rit:1},["rit","later"]],tagx:["tagx-morgen",{to:"firstc"},["open"]],trigger:["w1-trigger-kaffee",{to:"firstc"},["fm:kaffee","ach"]],frei:["w2_4-16",{to:"heute"},["open"]],
+  abschied:[{id:"abschied",titel:"Kaffee entkoppelt",text:"Um 7:30 melde ich mich da nicht mehr. Du brauchst mich da nicht.",kennz:"idee"},{to:"firstc"},["open"]]}[kind];
+  n=mItem(new Date(),kind,typeof F[0]==="string"?MTI[F[0]]:F[0],c,F[1],F[2]);if(kind!=="abschied")n.ti="Beispiel · "+n.ti}
+ sheet(false);setTimeout(()=>nbShow(n,1),380)}
+$("nbsim").innerHTML=NBSIM.map(([k,l])=>`<button data-nbs="${k}">${l}</button>`).join("");
+$("nbsim").addEventListener("click",e=>{const b=e.target.closest("[data-nbs]");if(b){e.stopPropagation();nbSim(b.dataset.nbs)}});
+/* Automatisch: ist die Demo zur geplanten Zeit offen, kommt das Banner (ohne Zeitreise) */
+let MPC=null,MPT=0;
+function mitTick(){if(!mitOn()||st.tt)return;const now=Date.now();if(!MPC||now-MPT>30000){MPC=mitPlan(2,{since:now-60000});MPT=now}
+ const due=MPC.find(n=>+n.t<=now&&+n.t>now-60000&&!st.fired.includes(n.id));if(due){st.fired.push(due.id);st.fired=st.fired.slice(-60);save();nbShow(due)}}
+/* Prüffälle für den Planer (Demo mit ?test in der Adresse), dieselben gelten später für NotificationPlanner in Swift */
+function testPlan(){const keep=JSON.stringify({cfg,prep:st.prep,mit:st.mit,log:st.log,h:st.h,tt:st.tt,th:st.th}),ok=(c,m)=>{console.assert(c,m);console.log((c?"✓ ":"✗ ")+m)};
+ const d=addD(mid(new Date()),10);cfg.start=isoD(d)+"T19:00";cfg.open=false;st.tt=false;sync();st.prep={len:14,done:[],rules:true};Object.assign(st.mit,{on:true,perm:"erlaubt",abend:true,ruhe:["22:00","07:00"]});
+ const P=mitPlan(14),by={};P.filter(x=>x.kind!=="wiederkommen"&&mid(x.t)<mid(tagX())).forEach(x=>{const k=isoD(x.t);by[k]=(by[k]||0)+1});
+ ok(Object.values(by).every(v=>v<=2),"Vorbereitung: höchstens 2 am Tag");
+ ok(P.length<=61,"höchstens 60 plus Wiederkommen");
+ st.prep.rit={zeit:"22:45",ort:"Balkon",danach:"Duschen"};ok(mitPlan(14).some(x=>x.kind==="ritual"&&fmtHM(x.t)==="22:45"),"Ritual kommt trotz Ruhezeit");
+ ok(!mitPlan(14).some(x=>x.kind!=="ritual"&&quiet(minOf(x.t))),"sonst nichts in der Ruhezeit");
+ const before=mitPlan(14).find(x=>/Mal schlafen/.test(x.ti));cfg.start=isoD(addD(d,3))+"T19:00";sync();const after=mitPlan(14).find(x=>/Mal schlafen/.test(x.ti));ok(before&&after&&+after.t-before.t>=2*864e5,"verschobener Stichtag verschiebt den Countdown");
+ /* Nach Tag X: Treppe, Morgen-Platz, keine Zigaretten-Wörter im Banner */
+ const s=addD(mid(new Date()),-3);cfg.start=isoD(s)+"T08:00";sync();st.h=Math.max(0,Math.floor((Date.now()-startDate())/36e5));const lg=st.log;st.log=[];
+ for(let i=0;i<5;i++){const t=addD(mid(new Date()),-5-i);t.setHours(9,5);st.log.push({t:+t,r:"kaffee"});const u=new Date(t);u.setHours(13,10);st.log.push({t:+u,r:"pause"})}
+ Object.assign(st.mit,{trig:true,beg:true,abend:false,diskret:false,abschied:[]});const Q=mitPlan(14),bq={};Q.filter(x=>x.kind!=="wiederkommen").forEach(x=>{const k=Math.round((mid(x.t)-tagX())/864e5);(bq[k]=bq[k]||[]).push(x)});
+ ok(Object.entries(bq).every(([n,a])=>a.filter(x=>!x.extra).length<=budgetFuer(+n)&&a.filter(x=>x.extra).length<=1),"nach Tag X: Treppe eingehalten, höchstens 1 Stupser extra");
+ ok(needOf("kaffee")===21&&needOf("party")===3,"Entkoppeln nach Häufigkeit: täglich 21×, selten 3×");
+ ok(Q.some(x=>x.extra),"Stupser laufen nach Woche 1 weiter, bis entkoppelt");
+ st.mit.auto=true;st.mit.zeit="07:00";const iz=impMin(st.mit);st.mit.zeit="09:30";ok(iz===8*60+55&&impMin(st.mit)===570,"Tagesimpuls 10 Min. vor der ersten Zigarette, nie vor dem Tagesstart");st.mit.zeit="08:00";
+ ok(Object.values(bq).every(a=>a.filter(x=>MORNING.has(x.kind)).length<=1),"nach Tag X: höchstens ein Morgen-Platz");
+ ok(Q.some(x=>x.kind==="trigger"),"nach Tag X: Trigger-Karten geplant");
+ ok(!mitPlan(120).some(x=>x.kind!=="trigger"&&x.kind!=="abschied"&&/zigarett|verlang|\brauchen\b/i.test(x.ti+" "+x.tx)),"nach Tag X: Banner ohne Zigarette und Verlangen");
+ console.log("Plan nach Tag X:\n"+Q.slice(0,10).map(x=>isoD(x.t)+" "+fmtHM(x.t)+" "+x.kind+" | "+x.ti).join("\n"));
+ st.mit.diskret=true;ok(mitPlan(3).every(x=>x.kind==="wiederkommen"||x.ti==="Unchayn"),"diskret: neutrale Banner");st.log=lg;
+ const o=JSON.parse(keep);Object.assign(cfg,o.cfg);st.h=o.h;st.prep=o.prep;st.mit=o.mit;st.log=o.log;st.tt=o.tt;st.th=o.th;sync();render()}
+if(/[?&]test\b/.test(location.search))setTimeout(testPlan,500);
+
+/* --- Ritual planen (T-1): wann, wo, was direkt danach --- */
+const RZ=["18:00","19:00","20:00","21:00"],RO=["Balkon","Vor der Tür","Am offenen Fenster"],RD=["Einkaufen fahren","Eine Runde gehen","Duschen","Jemanden anrufen"];
+function ritPlanHTML(){const r=st.prep.rit;
+ if(r&&!st.rp)return `<div class="kcard" style="margin-top:10px"><div class="r"><b>Dein Abend: ${esc(r.zeit)} · ${esc(r.ort)}</b><button class="lnk small" data-p="rpe">Ändern</button></div><div class="small">danach: ${esc(r.danach)}</div></div>`;
+ const p=st.rp||{zeit:"",ort:"",danach:""};
+ if(!st.rp)return `<button class="big alt" data-p="rpe" style="min-height:44px;margin:10px 0 0">Wann und wo? Abend planen</button>`;
+ return `<div class="ked" style="margin-top:10px"><div class="small">1. Wann?</div><div class="chips">${RZ.map(z=>`<button data-p="rpz:${z}" aria-pressed="${p.zeit===z}">${z}</button>`).join("")}</div>
+ <div class="f" style="margin:-4px 0 12px"><label for="rp-zeit">oder eigene Uhrzeit</label><input id="rp-zeit" type="time" value="${RZ.includes(p.zeit)?"":p.zeit}"></div>
+ ${p.zeit&&quiet(hm(p.zeit))?`<p class="small" style="margin:-6px 0 12px">Das ist in deiner Ruhezeit. Die Ritual-Mitteilung kommt trotzdem.</p>`:""}
+ <div class="small">2. Wo? Allein und ohne Ablenkung</div><div class="chips">${RO.map(o=>`<button data-p="rpo:${o}" aria-pressed="${p.ort===o}">${o}</button>`).join("")}</div>
+ <div class="f" style="margin:-4px 0 12px"><label for="rp-ort">oder eigener Ort</label><input id="rp-ort" maxlength="30" autocomplete="off" value="${RO.includes(p.ort)?"":esc(p.ort)}"></div>
+ <div class="small">3. Was machst du direkt danach?</div><div class="chips">${RD.map(o=>`<button data-p="rpd:${o}" aria-pressed="${p.danach===o}">${o}</button>`).join("")}</div>
+ <button class="big" data-p="rps" ${p.zeit&&p.ort&&p.danach?"":"disabled style=\"opacity:.45\""}>Plan speichern</button><button class="big alt" data-p="rpx">Abbrechen</button></div>`}
+/* --- SOS-Lieblinge (T-11): 3 Aufgaben für den Drang-Moment --- */
+function favHTML(){const n=st.fav.length;
+ return `<div class="ked" style="margin-top:10px"><div class="small">Deine 3 Lieblinge für den SOS · ${n} von 3</div><div class="chips">${TASKS.map((t,i)=>{const on=st.fav.includes(i),dim=n>=3&&!on;return `<button data-p="fav:${i}" aria-pressed="${on}"${dim?' aria-disabled="true" style="opacity:.45"':""}>${t[0]}</button>`}).join("")}</div></div>`}
+/* --- Karte „Gut zu wissen“ nach Tag X: Texte, die bewusst nicht als Banner kommen (Beschluss S7) --- */
+function gutHTML(){if(pre())return"";const n=Math.floor(st.h/24),pool=["w1-trigger-welle","w1-trigger-zeichen","w1-trigger-gehen","w1-trigger-ach"],id=n===5?"w1-5-morgen":n===11?"w2_4-11":n===12?"w2_4-12":n>=1&&n<=14?pool[n%4]:null,m=id&&MTI[id];
+ return m?`<div class="card"><div class="k">Gut zu wissen</div><h4>${esc(m.titel)}</h4>${esc(fillT(m.text,mitCtx(n)))}</div>`:""}
+/* --- Archiv „Deine Vorbereitung“ (nach Tag X, nur lesend) --- */
+function archCard(){if(!st.prep||st.prep.off||!st.prep.len)return"";const L=st.prep.len,d=st.prep.done.length;
+ return `<div class="card" data-p="arch" role="button" tabindex="0"><div class="k">Deine Vorbereitung</div><div class="r" style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">${d} von ${L} Tagen · bis ${dShort(tagX())}</h4><span class="chev" aria-hidden="true">›</span></div><p class="small" style="margin:4px 0 0">Deine Landkarte und dein Abend, jederzeit zum Nachlesen.</p></div>`}
+function vArch(){const P=planFor(st.prep.len),L=P.length,r=st.prep.rit,c=counts(),n=st.log.length;
+ if(st.pv==null||st.pv<0||st.pv>=P.length)st.pv=0;const i=st.pv,[keys]=P[i];
+ const path=`<div class="path">${STAGE.map((s,g)=>{const idx=P.map((p,j)=>p[1]===g?j:-1).filter(j=>j>=0);return `<div class="seg2"><div class="sl">${s}</div><div class="dots">${idx.map(j=>`<button class="dt2${st.prep.done.includes(j)?" on":""}${j===i?" sel":""}" data-p="apv:${j}" aria-label="Tag ${j+1}"></button>`).join("")}</div></div>`}).join("")}</div>`;
+ const day=`<div class="day"><div class="k" style="text-align:center;margin:4px 0">Archiv · Tag ${i+1} von ${L} · T-${L-i}</div>${keys.map(k=>PD[k]).map((d,j)=>`${j?'<div class="dline"></div>':""}<h4 class="dt">${d[0]}</h4><p class="imp">„${d[1]}“</p><div class="tk"><span class="k">Aufgabe</span>${d[2]}</div>`).join("")}</div>`;
+ const map=n?`<div class="card"><div class="k">So sah es vorher aus</div><h4>Deine Trigger-Landkarte</h4>${c.slice(0,5).map(([t,v])=>`<div class="pct" style="color:var(--ink);margin-top:6px"><span>${TN[t]||t}</span><span>${v}×</span></div>`).join("")}<div class="pct" style="margin-top:8px"><span>${n} Zigaretten geloggt</span></div></div>`:"";
+ const cards=st.cards.length||st.answer?`<div class="card"><div class="k">Deine Karten</div>${st.cards.map(k=>`<div class="kcard"><b>${TN[k.tr]||k.tr}</b><div class="ks">„${esc(k.s)}“</div></div>`).join("")}${st.answer?`<div class="kans"><div class="small">Deine Antwort-Karte</div><div class="ks">„${esc(st.answer)}“</div></div>`:""}</div>`:"";
+ const fav=st.fav.length?`<div class="card"><div class="k">Deine SOS-Lieblinge</div>${st.fav.map(j=>TASKS[j][0]).join(" · ")}</div>`:"";
+ return head()+`<button class="back" data-p="archx"><b>‹</b>Heute</button><div class="ttl">Deine Vorbereitung</div>
+ <div class="hero" style="padding:15px 16px"><div class="k">${L} Tage · ${st.prep.done.length} erledigt</div><div class="v" style="font-size:30px">bis ${dShort(tagX())}</div><div class="s">Deine letzte: ${dLong(startDate())}, ${fmtHM(startDate())} Uhr${r?" · "+esc(r.ort):""}</div></div>
+ ${path}${day}${map}${cards}${fav}`}
 
 /* Stichtag noch offen: umschauen, dann Plan schmieden */
 const pad2=n=>String(n).padStart(2,"0");
@@ -713,7 +1144,7 @@ function vOpen(hi){const day=PER_DAY*PRICE,v=st.oday||isoD(addD(mid(new Date()),
  <div class="card"><div class="k">Zum Umschauen</div><h4>Was dich erwartet</h4><p class="small" style="margin:0 0 10px">Hier siehst du schon jetzt, was du zurückbekommst.</p>
  <button class="big alt" data-go="koerper" style="min-height:44px">Was dein Körper zurückholt</button><button class="big alt" data-go="gifte" style="min-height:44px">Was in einer Zigarette steckt</button><button class="big alt" data-go="ziele" style="min-height:44px;margin:0">Wofür du das Geld nimmst</button></div>`+tilesPre(day)}
 /* Begrüßung beim ersten Start: Name, Menge, Preis, Stand, Datum */
-function obSteps(){return["hi","name","much","price","stand",st.ob.mode==="quit"?"since":"when","done"]}
+function obSteps(){return["hi","name","much","price","stand",st.ob.mode==="quit"?"since":"when","trig","done"]}
 function onbOpen(){const past=!cfg.open&&realH()>=0,x=cfg.onb&&!past&&!cfg.open&&kLeft()>=1?tagX():addD(mid(new Date()),28);
  st.obStart=cfg.start;st.ob={i:0,mode:cfg.onb?(past?"quit":"plan"):"",when:cfg.onb?(cfg.open?"open":"date"):"",since:past?cfg.start:isoDT(new Date()),day:isoD(x)};
  renderOnb()}
@@ -737,6 +1168,7 @@ function renderOnb(){const el=$("onb"),o=st.ob;
   case"stand":b=`<div class="ob-k">Dein Stand</div><h2>Wo stehst du gerade?</h2><p class="ob-t">Beides ist ein guter Anfang.</p>${ch("mode","quit","Ich hab schon aufgehört","Dann rechnet die App ab deiner letzten Zigarette.")}${ch("mode","plan","Ich will aufhören","Die App hilft dir, einen Plan zu schmieden und dich vorzubereiten.")}`;break;
   case"since":b=`<div class="ob-k">Stark!</div><h2>Seit wann genau?</h2><p class="ob-t">Wann war deine letzte Zigarette? Ungefähr reicht auch, du kannst es später ändern.</p><input id="ob-since" type="datetime-local" max="${isoDT(new Date())}" value="${o.since}">`;break;
   case"when":b=`<div class="ob-k">Dein Plan</div><h2>Hast du schon einen Stichtag?</h2><p class="ob-t">Tag X ist dein erster Tag ohne. Bis dahin darfst du ganz normal weiterrauchen.</p>${ch("when","date","Ja, ich hab einen festen Tag","Dann bereitet dich die App Tag für Tag darauf vor.")}${o.when==="date"?`<label class="small" for="ob-day">Dein Tag X</label><input id="ob-day" type="date" min="${tomorrow()}" value="${o.day}" style="margin-bottom:12px">`:""}${ch("when","open","Noch offen","Erst mal umschauen und dann in Ruhe einen Plan schmieden.")}`;break;
+  case"trig":b=`<div class="ob-k">Deine Trigger</div><h2>Wann greifst du sonst zur Zigarette?</h2><p class="ob-t">Das sind typische Momente. Lösch, was nicht passt, und tipp an, was fehlt.</p>${trigEdHTML(false)}`;btn=st.trig.length?"Passt so":"Weiter";break;
   case"done":{let h,t,v,l;
    if(o.mode==="quit"){h=`${nm?esc(nm)+", du":"Du"} bist seit ${dur(st.h).replace(/(Tage|Monate|Jahre)$/,"$1n")} rauchfrei`;v=eur(money());l="schon behalten";t=`Dazu <b>${num(cigs(),0)}</b> Zigaretten, die du nicht geraucht hast. Jede Minute kommt etwas dazu.`}
    else if(o.when==="date"){const kk=kLeft();h=kk>1?`Noch ${kk} Tage bis Tag X`:"Morgen ist Tag X";v=eur(day*365);l="behältst du ab Tag X jedes Jahr";t=`Tag X ist ${dLong(tagX())}. Bis dahin bereitet dich die App vor, mit einem kurzen Impuls pro Tag.`}
@@ -744,7 +1176,7 @@ function renderOnb(){const el=$("onb"),o=st.ob;
    t=`<div class="ob-big">${v}</div><div class="ob-bl">${l}</div>`+t;
    b=`<svg class="ob-mark"><use href="#mark"/></svg><div class="ob-k">Alles bereit</div><h2>${h}</h2><div class="ob-sum">${t}</div><p class="small" style="margin:8px 2px 0">Alles lässt sich später oben rechts in den Einstellungen ändern.</p>`;btn="Zur App";break}
  }
- el.innerHTML=`<div class="prog">${o.i?S.slice(1).map((x,j)=>`<i class="${j<o.i?"on":""}"></i>`).join(""):""}</div><div class="ob-top">${o.i?`<button class="lnk" data-ob="back">‹ Zurück</button>`:"<span></span>"}${cfg.onb&&k!=="done"?`<button class="lnk" data-ob="close">Schließen</button>`:""}</div><div class="ob-body${k==="hi"?" hi":""}">${b}</div><button class="big" data-ob="next"${obOk()?"":" disabled"} style="margin:0;flex:none">${btn}</button>`;
+ el.innerHTML=`<div class="prog">${o.i?S.slice(1).map((x,j)=>`<i class="${j<o.i?"on":""}"></i>`).join(""):""}</div><div class="ob-top">${o.i?`<button class="lnk" data-ob="back">‹ Zurück</button>`:"<span></span>"}${cfg.onb&&k!=="done"?`<button class="lnk" data-ob="close">Schließen</button>`:""}</div><div class="ob-body${k==="hi"?" hi":k==="trig"?" top":""}">${b}</div><button class="big" data-ob="next"${obOk()?"":" disabled"} style="margin:0;flex:none">${btn}</button>`;
  el.classList.add("on");el.setAttribute("aria-hidden","false")}
 function obRefresh(){const el=$("onb"),b=el.querySelector('[data-ob="next"]');if(!b)return;b.disabled=!obOk();
  if(obSteps()[st.ob.i]==="name")b.textContent=cfg.name.trim()?"Weiter":"Ohne Namen weiter";
@@ -770,6 +1202,7 @@ function vHeute(){
   const nm=nextMedal();
   const cough=st.h>=24&&st.h<1008?`<div class="card"><div class="k">Gut zu wissen</div>Mehr Husten in den ersten Wochen ist häufig: Deine Atemwege räumen auf.</div>`:"";
   const hi=`<div class="ttl">Hallo${cfg.name.trim()?" "+esc(cfg.name.trim()):""}</div>`;
+  if(st.arch&&st.prep&&st.prep.len)return vArch();
   if(pre())return cfg.open?vOpen(hi):vPrep(hi);
   return head()+hi+`<div class="hero"><div class="k">${st.tt?"Rauchfrei seit (Zeitreise)":"Rauchfrei seit"}</div><div class="v">${a}</div><div class="s">${b} · seit ${dLong(shown())}</div></div>
   <div class="tiles">
@@ -865,16 +1298,17 @@ function vZiele(){
 }
 function pool(){return TASKS.map((t,i)=>i).filter(i=>TASKS[i][2].includes(st.place))}
 function vSos(){
-  if(st.task<0||!pool().includes(st.task)){const p=pool();st.task=p[Math.floor(Math.random()*p.length)]}
+  if(st.task<0||(!pool().includes(st.task)&&!st.fav.includes(st.task))){const p=st.fav.filter(i=>pool().includes(i)).length?st.fav.filter(i=>pool().includes(i)):pool();st.task=p[Math.floor(Math.random()*p.length)]}
   const t=TASKS[st.task],tot=180,left=st.run?st.left:tot,C=2*Math.PI*44,off=C*(1-left/tot);
   return head(st.wins+"× besiegt")+`<div class="ttl">Verlangen? Mach was draus.</div>
+  ${st.fav.length?`<div class="cat" style="margin:0 4px 6px"><span>Deine Lieblinge</span></div><div class="chips">${st.fav.map(i=>`<button data-fv="${i}" aria-pressed="${st.task===i}">${TASKS[i][0]}</button>`).join("")}</div>`:""}
   <div class="chips">${PLACES.map(([k,l])=>`<button data-pl="${k}" aria-pressed="${st.place===k}">${l}</button>`).join("")}</div>
   <div class="task"><span class="badge ${t[3]==="belegt"?"b-ok":"b-erf"}">${t[3]==="belegt"?"hilft laut Studien":"Idee"}</span><h4>${t[0]}</h4><p>${t[1].replace("{c}",PRICE<1?num(PRICE*100,0)+" Cent":eur(PRICE))}</p>${t[4]?`<button class="big alt" style="margin:10px 0 0;min-height:42px" data-go="${t[4]}">Öffnen</button>`:""}</div>
   <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1c3133" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--mint)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div class="t"><span>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</span><small>${st.run?"der Drang ebbt ab":"meist in 3–5 Min. vorbei"}</small></div></div>
   ${st.run?`<button class="big" id="won">Geschafft, Drang besiegt</button>`:`<button class="big" id="go">Los, ich mach das jetzt</button>`}
   <button class="big alt" id="shuffle">Andere Aufgabe</button>`;
 }
-const VIEW={heute:vHeute,koerper:vKoerper,gifte:vGifte,ziele:vZiele,sos:vSos};
+const VIEW={heute:vHeute,ent:vEnt,koerper:vKoerper,gifte:vGifte,ziele:vZiele,sos:vSos};
 function toast(c,i){const t=$("toast");t.innerHTML=MED(c.ic,i,1)+`<div><b>Neue Medaille: ${TIER[i][0]}</b><br>${c.n} · ${c.l[i]}</div>`;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),2800)}
 function checkMedals(quiet){CHAINS.forEach(c=>{const n=tierOf(c);for(let i=0;i<n;i++){const k=c.id+":"+i;if(!st.got.includes(k)){st.got.push(k);if(!quiet)toast(c,i)}}})}
 function render(){
@@ -890,36 +1324,45 @@ function render(){
   $("ro").style.color=st.tt?"var(--lil)":"";
   $("ttsub").textContent=st.tt?"An: die App rechnet mit der eingestellten Zeit":cfg.open?"Aus: dein Stichtag ist noch offen":pre()?"Aus: dein Stichtag ist "+startDate().toLocaleDateString("de-DE"):"Aus: alles läuft ab deiner letzten Zigarette";
   if(pre())$("ro").textContent="vor dem Stichtag";
+  $("mitst").textContent=mitStat();
   const day=PER_DAY*PRICE;
   $("calc").innerHTML=`Pro Zigarette <b>${eur(PRICE)}</b> · pro Tag <b>${eur(day)}</b><br>Im Monat <b>${eur(day*30.44)}</b> · im Jahr <b>${eur(day*365)}</b>`;
 }
 function fill(){document.querySelectorAll("[data-c]").forEach(i=>{if(document.activeElement!==i)i.value=cfg[i.dataset.c]})}
 function kBack(){st.kd=null;st.kv="next";st.open="";render();$("app").scrollTop=st.ky||0;slide("pop")}
-function go(tab){st.kd=null;st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
-function sheet(on,id="sheet"){st.sheet=on?id:false;["sheet","set"].forEach(k=>{const v=on&&k===id;$(k).classList.toggle("on",v);$(k).setAttribute("aria-hidden",!v)});$("veil").classList.toggle("on",on);if(on&&id==="set"){fill();$("set").scrollTop=0;$("reset").textContent="Alles zurücksetzen";delete $("reset").dataset.sure}if(!on)save()}
+function go(tab){st.kd=null;st.arch=false;st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
+function sheet(on,id="sheet"){st.sheet=on?id:false;if(on&&id==="mit")renderMit();["sheet","set","mit"].forEach(k=>{const v=on&&k===id;$(k).classList.toggle("on",v);$(k).setAttribute("aria-hidden",!v)});$("veil").classList.toggle("on",on);if(on&&id==="set"){fill();$("set").scrollTop=0;$("reset").textContent="App komplett zurücksetzen";delete $("reset").dataset.sure}if(!on)save()}
 function win(){st.run=false;st.wins++;save();checkMedals();render()}
 function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 setInterval(()=>{
-  if(st.tt)st.th+=1/3600;sync();tick();if(st.ob)return;
+  if(st.tt)st.th+=1/3600;sync();tick();if(st.ob)return;mitTick();
   if(st.run){st.left--;if(st.left<=0){win();return}}
   checkMedals();
-  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf,#o-day"))return;if(st.rit>=0)return;
+  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf,#o-day,#rp-zeit,#rp-ort,#tr-new"))return;if(st.rit>=0||SW||document.querySelector(".swc.open"))return;
   render();
 },1000);
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let el;
+  if(Date.now()-SWJ<400&&q(".swr")){return}
+  if(el=q(".swc.open")){swClose(el);return}
+  if(el=q("[data-tr]")){trClick(el.dataset.tr);return}
+  if(q(".tradd"))return;
   if(el=q("#onb [data-ob]")){onbClick(el);return}
   if(q("#onb"))return;
   if(q("[data-ox]")){const v=st.oday||isoD(addD(mid(new Date()),28));if(!parseD(v)||v<tomorrow()){note("Bitte wähl einen Tag ab morgen.");return}
    cfg.start=v+"T08:00";cfg.open=false;st.prep=null;st.oday="";applyCfg();sync();save();note("<b>Dein Tag X steht.</b> Jetzt geht's an die Vorbereitung.");go("heute");return}
+  if(q("#nb,#nbx,#perm"))return;
+  if(el=q("[data-m]")){mitClick(el);return}
+  if(q("#mitrow")){sheet(true,"mit");return}
   if(prepClick(e,q))return;
   if(q("#open")||q("[data-open-tt]")){sheet(true);return}
   if(q("#home")){st.pv=null;go("heute");return}
   if(q("#cfg")){sheet(true,"set");return}
+  if(q("#veil")&&$("nbx").classList.contains("on")){nbClose();return}
   if(q("[data-close]")||q("#veil")){sheet(false);return}
   if(q("#tt")){st.tt=!st.tt;if(st.tt)st.th=st.h>0.1?st.h:288;sync();checkMedals(true);save();render();return}
-  if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Ziele, Medaillen und Einstellungen gehen verloren, danach startet die Begrüßung. Nochmal tippen.";return}
-   Object.assign(cfg,DEF);st.goals=[];st.wins=0;st.read=[];st.got=[];st.tt=false;st.nrt=false;st.th=288;st.prep=null;st.log=[];st.cards=[];st.answer="";st.firsts={};st.ach=[];st.pv=null;applyCfg();sync();checkMedals(true);save();fill();sheet(false);go("heute");onbOpen();return}
+  if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Alle Eingaben, Ziele und Fortschritte werden gelöscht. Nochmal tippen.";return}
+   NOSAVE=true;try{localStorage.removeItem("unchayn-v2")}catch(_){}location.reload();return}
   if(el=q("[data-t]")){if(el.dataset.t===st.tab&&st.kd){kBack();return}if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
   if(el=q("[data-kd]")){st.ky=$("app").scrollTop;st.kd=el.dataset.kd;st.kv="next";st.open="";render();$("app").scrollTop=0;slide("push");return}
   if(q("[data-kback]")){kBack();return}
@@ -928,6 +1371,7 @@ document.addEventListener("click",e=>{
   if(q("#kmore")){st.kmore=true;render();return}
   if(el=q("[data-go]")){go(el.dataset.go);return}
   if(el=q("[data-h]")){st.th=+el.dataset.h;sync();checkMedals(true);render();return}
+  if(el=q("[data-fv]")){st.task=+el.dataset.fv;render();return}
   if(el=q("[data-pl]")){st.place=el.dataset.pl;st.task=-1;render();return}
   if(el=q("[data-del]")){st.goals.splice(+el.dataset.del,1);save();render();return}
   if(el=q("[data-o]")){const id=el.dataset.o;st.open=st.open===id?"":id;if(el.dataset.r!==undefined&&!st.read.includes(+el.dataset.r)){st.read.push(+el.dataset.r);save();checkMedals()}render();return}
@@ -939,8 +1383,21 @@ document.addEventListener("click",e=>{
   if(q("#won")){win();return}
   if(q("#shuffle")){const p=pool().filter(i=>i!==st.task);st.task=p[Math.floor(Math.random()*p.length)];render();return}
 });
+document.addEventListener("submit",e=>{if(e.target.matches("[data-tradd]")){e.preventDefault();const i=e.target.querySelector("input");trAdd(i.value);return}});
+/* Wischen in der Trigger-Liste */
+let SW=null,SWJ=0;
+const swClose=c=>{c.classList.remove("open");c.style.transform="";setTimeout(()=>{if(!c.classList.contains("open"))c.parentNode.classList.remove("sw")},260)};
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest(".swc");document.querySelectorAll(".swc.open").forEach(o=>{if(o!==c)swClose(o)});
+ if(!c||e.button>0)return;SW={c,x:e.clientX,y:e.clientY,dx:0,on:false,base:c.classList.contains("open")?-88:0,id:e.pointerId}},true);
+document.addEventListener("pointermove",e=>{if(!SW)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+ if(!SW.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){SW.on=true;SW.c.parentNode.classList.add("sw");SW.c.style.transition="none";try{SW.c.setPointerCapture(SW.id)}catch(_){}}else if(Math.abs(dy)>8){SW=null;return}else return}
+ SW.dx=Math.min(0,Math.max(-SW.c.offsetWidth,SW.base+dx));SW.c.style.transform=`translateX(${SW.dx}px)`});
+const swEnd=()=>{if(!SW)return;const s=SW;SW=null;if(!s.on)return;s.c.style.transition="";SWJ=Date.now();
+ if(s.dx<-s.c.offsetWidth*.6){trClick("del:"+s.c.dataset.swk);return}
+ const o=s.dx<-44;if(o){s.c.classList.add("open");s.c.style.transform="translateX(-88px)"}else swClose(s.c)};
+document.addEventListener("pointerup",swEnd);document.addEventListener("pointercancel",swEnd);
 document.addEventListener("submit",e=>{if(e.target.id!=="gf")return;e.preventDefault();const n=$("gn").value.trim(),p=+$("gp").value;if(n&&p>0){st.goals.push({n,p});save()}st.adding=false;document.activeElement.blur();render()});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.closest("#onb")){e.preventDefault();const b=$("onb").querySelector('[data-ob="next"]');b&&!b.disabled&&b.click();return}if((e.key==="Enter"||e.key===" ")&&e.target.id==="home"){e.preventDefault();e.target.click();return}if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.id!=="tr-new"&&e.target.closest("#onb")){e.preventDefault();const b=$("onb").querySelector('[data-ob="next"]');b&&!b.disabled&&b.click();return}if((e.key==="Enter"||e.key===" ")&&e.target.id==="home"){e.preventDefault();e.target.click();return}if(e.key==="Escape"&&$("nbx").classList.contains("on")){nbClose();return}if(e.key==="Escape"&&st.pm){permClick({dataset:{pm:"no"}});return}if(e.key==="Escape"&&st.sheet){sheet(false);return}const m=e.target.closest&&e.target.closest("[data-o],[role=button][data-p],[role=button][data-m],[role=button][data-go]");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.click()}});
 $("onb").addEventListener("input",e=>{const t=e.target,v=t.value,o=st.ob;if(!o)return;
   if(t.id==="ob-name")cfg.name=v;
   else if(t.id==="ob-perDay"){if(v!==""&&+v>=0)cfg.perDay=+v;else cfg.perDay=0}
@@ -949,13 +1406,15 @@ $("onb").addEventListener("input",e=>{const t=e.target,v=t.value,o=st.ob;if(!o)r
   else if(t.id==="ob-since")o.since=v;
   else if(t.id==="ob-day")o.day=v;
   applyCfg();obRefresh()});
-document.addEventListener("input",e=>{if(e.target.id==="o-day")st.oday=e.target.value});
+document.addEventListener("input",e=>{if(e.target.id==="o-day")st.oday=e.target.value;
+  if(st.rp&&(e.target.id==="rp-zeit"||e.target.id==="rp-ort")){st.rp[e.target.id==="rp-zeit"?"zeit":"ort"]=e.target.value;const b=document.querySelector('[data-p="rps"]');if(b){const ok=st.rp.zeit&&st.rp.ort&&st.rp.danach;b.disabled=!ok;b.style.opacity=ok?"":".45"}}});
+document.addEventListener("change",e=>{if(st.rp&&(e.target.id==="rp-zeit"||e.target.id==="rp-ort"))render()});
 $("sl").addEventListener("input",e=>{st.th=toH(+e.target.value);sync();checkMedals(true);render()});
 $("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;const v=e.target.value;
-  if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;cfg.start=v;cfg.open=false}else cfg[k]=v;
+  if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;if(v!==cfg.start&&st.prep&&!st.prep.off)st.prep=null;cfg.start=v;cfg.open=false}else cfg[k]=v;
   applyCfg();sync();checkMedals(true);save();render()});
 /* Menüs oben am Griff nach unten ziehen: folgt Finger oder Maus, schließt ab einem Viertel der Höhe oder bei schnellem Wisch, sonst federt es zurück */
-["sheet","set"].forEach(k=>{const s=$(k),V=$("veil");let y0=null,dy=0,ly=0,lt=0,v=0,drag=false;
+["sheet","set","mit"].forEach(k=>{const s=$(k),V=$("veil");let y0=null,dy=0,ly=0,lt=0,v=0,drag=false;
  s.addEventListener("pointerdown",e=>{if(!s.classList.contains("on")||e.button>0)return;
   if(!e.target.closest(".grab,.sheet>h3,.sheet>.row:first-of-type")||e.target.closest("input,button"))return;
   y0=ly=e.clientY;lt=e.timeStamp;dy=0;v=0;drag=false;try{s.setPointerCapture(e.pointerId)}catch(_){}});
@@ -973,8 +1432,8 @@ applyCfg();sync();tick();checkMedals(true);render();
 /* Der Rahmen selbst darf nie verrutschen (z. B. wenn iOS ein Eingabefeld in Sicht schiebt) */
 $("shell").addEventListener("scroll",e=>{if(e.target.scrollTop||e.target.scrollLeft){e.target.scrollTop=0;e.target.scrollLeft=0}});
 /* Rubrik-Seite: vom linken Rand nach rechts wischen führt zurück, wie unter iOS */
-let ex=null;$("app").addEventListener("touchstart",e=>{const t=e.touches[0];ex=st.kd&&t.clientX-$("app").getBoundingClientRect().left<28?[t.clientX,t.clientY]:null},{passive:true});
-$("app").addEventListener("touchend",e=>{if(!ex)return;const t=e.changedTouches[0],dx=t.clientX-ex[0],dy=Math.abs(t.clientY-ex[1]);ex=null;if(dx>70&&dy<dx)kBack()},{passive:true});
+let ex=null;$("app").addEventListener("touchstart",e=>{const t=e.touches[0];ex=(st.kd||st.arch)&&t.clientX-$("app").getBoundingClientRect().left<28?[t.clientX,t.clientY]:null},{passive:true});
+$("app").addEventListener("touchend",e=>{if(!ex)return;const t=e.changedTouches[0],dx=t.clientX-ex[0],dy=Math.abs(t.clientY-ex[1]);ex=null;if(dx>70&&dy<dx){if(st.arch){st.arch=false;st.pv=null;render();slide("pop")}else kBack()}},{passive:true});
 $("app").addEventListener("scroll",e=>e.target.classList.toggle("scrolled",e.target.scrollTop>4),{passive:true});
 if(!cfg.onb)onbOpen();
 setTimeout(()=>$("splash").classList.add("gone"),1800);
