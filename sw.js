@@ -1,5 +1,5 @@
 /* Unchayn Demo: erst Netz, bei Funkloch die zuletzt geladene Version */
-const C="unchayn-v3";
+const C="unchayn-v4";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{

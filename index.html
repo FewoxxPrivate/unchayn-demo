@@ -130,7 +130,10 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .veil.on{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#0f1c1d;border-radius:26px 26px 0 0;padding:8px 18px max(18px,var(--sb));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px #000}
 .sheet.on{transform:none}
-.grab{width:38px;height:5px;border-radius:3px;background:#2e4446;margin:0 auto 12px}
+.grab{width:38px;height:5px;border-radius:3px;background:#2e4446;margin:0 auto 12px;position:relative;cursor:grab}
+.grab::after{content:"";position:absolute;left:-150px;right:-150px;top:-12px;bottom:-12px}
+.grab,.sheet>h3,.sheet>.row:first-of-type{touch-action:none}
+.sheet.drag .grab{cursor:grabbing;background:#4a6466}
 .sheet h3{font:700 20px Sora,sans-serif;margin:0;letter-spacing:-.02em}
 .sheet .ro{font:700 20px Sora,sans-serif;color:var(--mint);white-space:nowrap}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -160,8 +163,18 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 /* Körper: Bereiche und kompakte Listen */
 .systems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .systems .sys:last-child:nth-child(odd){grid-column:1/-1}
-.sys{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;padding:10px 11px 9px;display:grid;gap:5px;border:1px solid transparent;min-width:0}
-.sys[aria-pressed=true]{border-color:var(--c);background:#16292b}
+.sys{all:unset;box-sizing:border-box;cursor:pointer;position:relative;transition:transform .12s;background:var(--card);border-radius:16px;padding:10px 11px 9px;display:grid;gap:5px;border:1px solid transparent;min-width:0}
+.sys:active{transform:scale(.97)}
+.sys:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.sys .chev{position:absolute;right:10px;top:9px;color:var(--ash);font:600 15px Inter,sans-serif;line-height:1}
+.sys .sn{padding-right:12px}
+.app.push{animation:push .35s cubic-bezier(.2,.8,.2,1)}
+.app.pop{animation:pop2 .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes push{from{transform:translateX(100%);box-shadow:-20px 0 40px -10px #000}}
+@keyframes pop2{from{transform:translateX(-30%);opacity:.6}}
+.back{all:unset;cursor:pointer;color:var(--mint);font:600 16px -apple-system,Inter,sans-serif;display:inline-flex;align-items:center;gap:2px;min-height:40px;margin:-4px 0 2px -2px}
+.back b{font-size:24px;font-weight:500;line-height:1;margin-top:-2px}
+.back:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
 .sys-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .sx.sw2{color:var(--c);opacity:.85}
 .sn{font:600 13px Inter,sans-serif;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -259,8 +272,18 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .onb .choice:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .onb .calc{margin-top:14px}
 .onb .ob-sum{background:var(--card);border-radius:18px;padding:13px 15px;font-size:15.5px;line-height:1.5;color:#d6e8e4;margin-bottom:6px}
-.onb .ob-sum b{color:var(--mint);font-weight:600}
+.onb .ob-sum b{color:var(--mint);font-weight:600;white-space:nowrap}
+.onb .ob-big{font:700 clamp(30px,9vw,38px) Sora,sans-serif;letter-spacing:-.03em;color:var(--mint);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.onb .ob-bl{font-size:14px;color:var(--mute);margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid #22383a}
+.onb h2{text-wrap:balance}
 .onb .big:disabled{opacity:.4;cursor:default}
+.onb .ob-body.hi{justify-content:flex-end;text-align:center}
+.onb .ob-hero{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;padding-bottom:6vh}
+.onb .ob-logo{width:108px;height:108px;filter:drop-shadow(0 0 28px rgba(94,242,194,.28));animation:pop .7s cubic-bezier(.2,.9,.3,1.3)}
+.onb .ob-wm{font:700 26px Sora,sans-serif;letter-spacing:-.04em}
+.onb .ob-wm i{font-style:normal;color:var(--mint)}
+.onb .ob-body.hi h2{text-wrap:balance}
+.onb .ob-body.hi p.ob-t{max-width:310px;margin:0 auto 10px;text-wrap:balance}
 @media(min-width:620px) and (min-height:620px){
  body{display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 40%,#12302b,#050b0c 70%)}
  .shell{position:relative;inset:auto;width:402px;height:min(874px,calc(100vh - 40px));border-radius:56px;box-shadow:0 0 0 11px #2b3133,0 0 0 12.5px #6e777a,0 40px 80px -20px #000}
@@ -475,7 +498,7 @@ const CHAINS=[
  {id:"wo",n:"Rauchfreie Wochenenden",ic:"cal",v:s=>Math.floor(s.h/168),t:[1,4,13,52],l:["1-mal","4-mal","13-mal","52-mal"],r:d=>"noch "+d+(d===1?" Wochenende":" Wochenenden")},
  {id:"drang",n:"Drang besiegt",ic:"bolt",v:s=>s.wins,t:[1,10,50,200],l:["1-mal","10-mal","50-mal","200-mal"],r:d=>"noch "+d+"-mal im SOS-Tab"},
  {id:"zig",n:"Nicht geraucht",ic:"sprout",v:()=>cigs(),t:[100,500,2000,10000],l:["100 Zig.","500 Zig.","2.000 Zig.","10.000 Zig."],r:d=>"noch "+num(Math.ceil(d),0)+" Zigaretten"},
- {id:"geld",n:"Geld behalten",ic:"coin",v:()=>money(),t:[50,250,1000,5000],l:["50 €","250 €","1.000 €","5.000 €"],r:d=>"noch "+eur(d)},
+ {id:"geld",n:"Geld behalten",ic:"coin",v:()=>money(),t:[50,250,1000,5000],l:["50 €","250 €","1.000 €","5.000 €"],r:d=>"noch "+eur(d)},
  {id:"zeit",n:"Zeit zurück",ic:"glass",v:()=>cigs()*MIN,t:[600,1440,10080,43200],l:["10 Std.","1 Tag","1 Woche","1 Monat"],r:d=>"noch "+mins(d)},
  {id:"body",n:"Körper-Meilensteine",ic:"heart",v:s=>ms().filter(m=>m.h<=s.h).length,t:()=>[5,15,30,ms().length],l:["5 erreicht","15 erreicht","30 erreicht","Alle erreicht"],r:d=>"noch "+d+(d===1?" Meilenstein":" Meilensteine")},
  {id:"gift",n:"Gift-Kenner",ic:"flask",v:s=>s.read.length,t:()=>[3,10,20,G.length],l:["3 gelesen","10 gelesen","20 gelesen","Alle gelesen"],r:d=>"noch "+d+" Steckbriefe im Gifte-Tab"},
@@ -516,7 +539,7 @@ const tLong=d=>d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(n,d=0)=>n.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
-const eur=n=>num(n,n<1000?2:0)+" €";
+const eur=n=>num(n,n<1000?2:0)+" €";
 const cigs=()=>PER_DAY*st.h/24, money=()=>cigs()*PRICE;
 function dur(h){if(h<1)return Math.max(1,Math.round(h*60))+" Min.";if(h<48)return num(h,0)+" Std.";const d=h/24;if(d<60)return Math.round(d)+" Tage";if(d<730)return num(d/30.44,0)+" Monate";return num(d/365,1).replace(",0","")+" Jahre"}
 function heroDur(h){const d=Math.floor(h/24),hh=Math.floor(h%24),mm=Math.floor(h*60%60),ss=Math.floor(h*3600%60);if(d<1)return[hh+" Std. "+mm+" Min.",ss+" Sek."];if(d<365)return[d+(d===1?" Tag":" Tage"),hh+" Std. "+mm+" Min."];const y=Math.floor(d/365);return[y+(y===1?" Jahr":" Jahre"),(d-y*365)+" Tage"]}
@@ -707,20 +730,21 @@ function renderOnb(){const el=$("onb"),o=st.ob;
  const S=obSteps(),k=S[o.i],nm=cfg.name.trim(),day=PER_DAY*PRICE;let b="",btn="Weiter";
  const ch=(a,v,t,x)=>`<button class="choice" data-ob="${a}:${v}" aria-pressed="${o[a]===v}"><b>${t}</b><span>${x}</span></button>`;
  switch(k){
-  case"hi":b=`<svg class="ob-mark"><use href="#mark"/></svg><h2>Willkommen bei <i>u</i>nchayn</h2><p class="ob-t">Schön, dass du da bist. Ein paar kurze Fragen, dann rechnet die App alles für dich aus: Geld, Zeit und was in deinem Körper passiert.</p>`;btn="Los geht's";break;
+  case"hi":b=`<div class="ob-hero"><svg class="ob-logo"><use href="#mark"/></svg><div class="ob-wm"><i>u</i>nchayn</div></div><h2>Schön, dass du da bist</h2><p class="ob-t">Ein paar kurze Fragen, dann rechnet die App Geld, Zeit und Körper für dich aus.</p>`;btn="Los geht's";break;
   case"name":b=`<div class="ob-k">Kurz vorgestellt</div><h2>Wie heißt du?</h2><p class="ob-t">Damit die App dich mit Namen begrüßt. Ein Spitzname geht auch.</p><input id="ob-name" value="${esc(cfg.name)}" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Dein Name" enterkeyhint="next">`;btn=nm?"Weiter":"Ohne Namen weiter";break;
   case"much":b=`<div class="ob-k">${nm?"Hallo "+esc(nm):"Dein Rauchen"}</div><h2>Wie viel rauchst du am Tag?</h2><p class="ob-t">An einem ganz normalen Tag. Wenn du schon aufgehört hast: wie viele waren es vorher?</p><input id="ob-perDay" type="number" inputmode="numeric" min="1" max="100" value="${cfg.perDay}" aria-label="Zigaretten pro Tag" enterkeyhint="next"><div class="chips">${[10,15,20,25,30].map(n=>`<button data-ob="pd:${n}" aria-pressed="${+cfg.perDay===n}">${n}</button>`).join("")}</div>`;break;
   case"price":b=`<div class="ob-k">Dein Geld</div><h2>Was kostet deine Schachtel?</h2><p class="ob-t">Daraus rechnet die App, wie viel Geld du behältst.</p><div class="two"><div><label class="small" for="ob-price">Preis in €</label><input id="ob-price" type="number" inputmode="decimal" min="0" step="0.01" value="${cfg.price}"></div><div><label class="small" for="ob-pack">Stück pro Schachtel</label><input id="ob-pack" type="number" inputmode="numeric" min="1" max="200" value="${cfg.pack}"></div></div><div class="calc" id="ob-calc">${obCalc()}</div>`;break;
   case"stand":b=`<div class="ob-k">Dein Stand</div><h2>Wo stehst du gerade?</h2><p class="ob-t">Beides ist ein guter Anfang.</p>${ch("mode","quit","Ich hab schon aufgehört","Dann rechnet die App ab deiner letzten Zigarette.")}${ch("mode","plan","Ich will aufhören","Die App hilft dir, einen Plan zu schmieden und dich vorzubereiten.")}`;break;
   case"since":b=`<div class="ob-k">Stark!</div><h2>Seit wann genau?</h2><p class="ob-t">Wann war deine letzte Zigarette? Ungefähr reicht auch, du kannst es später ändern.</p><input id="ob-since" type="datetime-local" max="${isoDT(new Date())}" value="${o.since}">`;break;
   case"when":b=`<div class="ob-k">Dein Plan</div><h2>Hast du schon einen Stichtag?</h2><p class="ob-t">Tag X ist dein erster Tag ohne. Bis dahin darfst du ganz normal weiterrauchen.</p>${ch("when","date","Ja, ich hab einen festen Tag","Dann bereitet dich die App Tag für Tag darauf vor.")}${o.when==="date"?`<label class="small" for="ob-day">Dein Tag X</label><input id="ob-day" type="date" min="${tomorrow()}" value="${o.day}" style="margin-bottom:12px">`:""}${ch("when","open","Noch offen","Erst mal umschauen und dann in Ruhe einen Plan schmieden.")}`;break;
-  case"done":{let h,t;
-   if(o.mode==="quit"){h=`${nm?esc(nm)+", du":"Du"} bist seit ${dur(st.h).replace(/(Tage|Monate|Jahre)$/,"$1n")} rauchfrei`;t=`Du hast schon <b>${eur(money())}</b> behalten und <b>${num(cigs(),0)}</b> Zigaretten nicht geraucht. Jede Minute kommt etwas dazu.`}
-   else if(o.when==="date"){const kk=kLeft();h=kk>1?`Noch ${kk} Tage bis Tag X`:"Morgen ist Tag X";t=`Tag X ist ${dLong(tagX())}. Ab dann behältst du <b>${eur(day*365)}</b> im Jahr. Bis dahin bereitet dich die App vor, mit einem kurzen Impuls pro Tag.`}
-   else{h="Kein Druck, schau dich um";t=`Schon jetzt siehst du, worum es geht: <b>${eur(day*365)}</b> im Jahr für dich statt für die Tabakindustrie. Wenn du bereit bist, legst du deinen Tag X fest, direkt auf der Startseite.`}
+  case"done":{let h,t,v,l;
+   if(o.mode==="quit"){h=`${nm?esc(nm)+", du":"Du"} bist seit ${dur(st.h).replace(/(Tage|Monate|Jahre)$/,"$1n")} rauchfrei`;v=eur(money());l="schon behalten";t=`Dazu <b>${num(cigs(),0)}</b> Zigaretten, die du nicht geraucht hast. Jede Minute kommt etwas dazu.`}
+   else if(o.when==="date"){const kk=kLeft();h=kk>1?`Noch ${kk} Tage bis Tag X`:"Morgen ist Tag X";v=eur(day*365);l="behältst du ab Tag X jedes Jahr";t=`Tag X ist ${dLong(tagX())}. Bis dahin bereitet dich die App vor, mit einem kurzen Impuls pro Tag.`}
+   else{h="Kein Druck, schau dich um";v=eur(day*365);l="im Jahr für dich statt für die Tabakindustrie";t=`Wenn du bereit bist, legst du deinen Tag X fest, direkt auf der Startseite.`}
+   t=`<div class="ob-big">${v}</div><div class="ob-bl">${l}</div>`+t;
    b=`<svg class="ob-mark"><use href="#mark"/></svg><div class="ob-k">Alles bereit</div><h2>${h}</h2><div class="ob-sum">${t}</div><p class="small" style="margin:8px 2px 0">Alles lässt sich später oben rechts in den Einstellungen ändern.</p>`;btn="Zur App";break}
  }
- el.innerHTML=`<div class="prog">${o.i?S.slice(1).map((x,j)=>`<i class="${j<o.i?"on":""}"></i>`).join(""):""}</div><div class="ob-top">${o.i?`<button class="lnk" data-ob="back">‹ Zurück</button>`:"<span></span>"}${cfg.onb&&k!=="done"?`<button class="lnk" data-ob="close">Schließen</button>`:""}</div><div class="ob-body">${b}</div><button class="big" data-ob="next"${obOk()?"":" disabled"} style="margin:0;flex:none">${btn}</button>`;
+ el.innerHTML=`<div class="prog">${o.i?S.slice(1).map((x,j)=>`<i class="${j<o.i?"on":""}"></i>`).join(""):""}</div><div class="ob-top">${o.i?`<button class="lnk" data-ob="back">‹ Zurück</button>`:"<span></span>"}${cfg.onb&&k!=="done"?`<button class="lnk" data-ob="close">Schließen</button>`:""}</div><div class="ob-body${k==="hi"?" hi":""}">${b}</div><button class="big" data-ob="next"${obOk()?"":" disabled"} style="margin:0;flex:none">${btn}</button>`;
  el.classList.add("on");el.setAttribute("aria-hidden","false")}
 function obRefresh(){const el=$("onb"),b=el.querySelector('[data-ob="next"]');if(!b)return;b.disabled=!obOk();
  if(obSteps()[st.ob.i]==="name")b.textContent=cfg.name.trim()?"Weiter":"Ohne Namen weiter";
@@ -769,18 +793,31 @@ function msCard(m){const p=Math.min(100,st.h/m.h*100),[bc,bt]=BADGE[m.v],s=SC(m.
 function msRow(m){const[bc,bt]=BADGE[m.v],s=SC(m.k);
   return `<div class="msr${st.open===m.id?" open":""}" data-o="${m.id}" role="button" tabindex="0"><div class="msr-t"><span class="dot" style="background:${s[2]}"></span><span class="nm">${m.t}</span><span class="when">✓ ${m.w}</span></div><div class="more">${m.d} ${m.x}<div style="margin-top:6px"><span class="badge ${bc}">${bt}</span></div><div class="src">Quelle: ${m.s}</div></div></div>`}
 function vKoerper(){
-  const all=ms(),f=st.ks,L=f?all.filter(m=>m.k===f):all,done=L.filter(m=>m.h<=st.h),todo=L.filter(m=>m.h>st.h);
-  const tot=all.filter(m=>m.h<=st.h).length,avg=SYS.reduce((a,[k])=>a+sysProg(k).p,0)/SYS.length;
-  const tiles=SYS.map(([k,n,c])=>{const s=sysProg(k);return `<button class="sys" data-ks="${k}" aria-pressed="${f===k}" style="--c:${c}"><span class="sn">${n}</span><span class="sbar"><i style="width:${s.p}%"></i></span><span class="sx">${s.nx?s.nx.t:"alles geschafft"}</span><span class="sys-h"><span class="sx sw2">${s.nx?"in "+durIn(s.nx.h-st.h):"✓"}</span><span class="sc">${s.d}/${s.n}</span></span></button>`}).join("");
+  if(st.kd)return vRubrik(st.kd);
+  const all=ms(),done=all.filter(m=>m.h<=st.h),todo=all.filter(m=>m.h>st.h);
+  const tot=done.length,avg=SYS.reduce((a,[k])=>a+sysProg(k).p,0)/SYS.length;
+  const tiles=SYS.map(([k,n,c])=>{const s=sysProg(k);return `<button class="sys" data-kd="${k}" style="--c:${c}" aria-label="${n} öffnen"><span class="chev" aria-hidden="true">›</span><span class="sn">${n}</span><span class="sbar"><i style="width:${s.p}%"></i></span><span class="sx">${s.nx?s.nx.t:"alles geschafft"}</span><span class="sys-h"><span class="sx sw2">${s.nx?"in "+durIn(s.nx.h-st.h):"✓"}</span><span class="sc">${s.d}/${s.n}</span></span></button>`}).join("");
   const kv=st.kv==="done"&&done.length?"done":"next";
   const list=kv==="done"?done.slice().reverse().map(msRow).join(""):todo.slice(0,st.kmore?999:5).map(msCard).join("")+(todo.length>5&&!st.kmore?`<button class="big alt" id="kmore">Alle ${todo.length} kommenden zeigen</button>`:"")+(todo.length?"":`<div class="card"><h4>Alles geschafft</h4>Dein Risiko sinkt weiter mit jedem Jahr.</div>`);
   return head(tot+" von "+all.length)+`<div class="ttl">Dein Körper holt auf</div>
   <div class="hero" style="padding:15px 16px"><div class="k">Erholung insgesamt</div><div class="v" style="font-size:34px">${tot} <span style="font-size:18px;color:#cfe9e2">von ${all.length} Meilensteinen</span></div><div class="bar"><i style="width:${avg}%"></i></div><div class="pct" style="color:#cfe9e2"><b>${num(avg,1)} %</b><span>füllt sich mit jeder Stunde</span></div></div>
   <div class="systems">${tiles}</div>
-  ${f?`<div class="small" style="margin:8px 2px 0">Nur <b style="color:var(--ink)">${SC(f)[1]}</b> · <button class="lnk" data-ks="${f}">alle zeigen</button></div>`:""}
+  <div class="cat"><span>Alle Meilensteine</span></div>
+  <div class="seg" role="tablist" style="margin-top:4px"><button data-kv="next" aria-pressed="${kv==="next"}">Als Nächstes · ${todo.length}</button><button data-kv="done" aria-pressed="${kv==="done"}">Geschafft · ${done.length}</button></div>
+  ${list}`;
+}
+/* Eine Rubrik als eigene Seite (wie Apple Health): schiebt von rechts herein, „‹ Körper“ führt zurück */
+function vRubrik(k){
+  const [,n,c]=SC(k),L=ms().filter(m=>m.k===k),done=L.filter(m=>m.h<=st.h),todo=L.filter(m=>m.h>st.h),s=sysProg(k);
+  const kv=st.kv==="done"&&done.length?"done":"next";
+  const list=kv==="done"?done.slice().reverse().map(msRow).join(""):todo.map(msCard).join("")+(todo.length?"":`<div class="card"><h4>Alles geschafft</h4>In diesem Bereich hast du alle Meilensteine erreicht.</div>`);
+  return head(s.d+" von "+s.n)+`<button class="back" data-kback><b>‹</b>Körper</button>
+  <div class="ttl" style="color:${c}">${n}</div>
+  <div class="hero" style="padding:15px 16px;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,${c} 26%,#0f2224) 0%,#0f2224 60%,#0c1a1b 100%)"><div class="k">Erholung in diesem Bereich</div><div class="v" style="font-size:34px">${s.d} <span style="font-size:18px;color:#cfe9e2">von ${s.n} erreicht</span></div><div class="sbar" style="--c:${c};height:8px;margin:9px 0 4px"><i style="width:${s.p}%"></i></div><div class="pct" style="color:#cfe9e2"><b style="color:${c};white-space:nowrap">${num(s.p,1)} %</b><span style="text-align:right">${s.nx?"nächster in "+durIn(s.nx.h-st.h):"alles geschafft"}</span></div></div>
   <div class="seg" role="tablist"><button data-kv="next" aria-pressed="${kv==="next"}">Als Nächstes · ${todo.length}</button><button data-kv="done" aria-pressed="${kv==="done"}">Geschafft · ${done.length}</button></div>
   ${list}`;
 }
+function slide(dir){const a=$("app");a.classList.remove("push","pop","fade");void a.offsetWidth;a.classList.add(dir)}
 /* Gifte-Tab: IARC-Stufen sprechend machen. [Klasse, kurz (Zeile), lang (Steckbrief), Erklärung (Legende)] */
 const IA={
  "1":["gx-l1","1 · erwiesen","Gruppe 1 · erwiesen krebserregend","Beim Menschen sicher belegt. Hier stehen z. B. auch Alkohol und Sonnen-UV."],
@@ -857,7 +894,8 @@ function render(){
   $("calc").innerHTML=`Pro Zigarette <b>${eur(PRICE)}</b> · pro Tag <b>${eur(day)}</b><br>Im Monat <b>${eur(day*30.44)}</b> · im Jahr <b>${eur(day*365)}</b>`;
 }
 function fill(){document.querySelectorAll("[data-c]").forEach(i=>{if(document.activeElement!==i)i.value=cfg[i.dataset.c]})}
-function go(tab){st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
+function kBack(){st.kd=null;st.kv="next";st.open="";render();$("app").scrollTop=st.ky||0;slide("pop")}
+function go(tab){st.kd=null;st.tab=tab;st.open="";render();const a=$("app");a.scrollTop=0;a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
 function sheet(on,id="sheet"){st.sheet=on?id:false;["sheet","set"].forEach(k=>{const v=on&&k===id;$(k).classList.toggle("on",v);$(k).setAttribute("aria-hidden",!v)});$("veil").classList.toggle("on",on);if(on&&id==="set"){fill();$("set").scrollTop=0;$("reset").textContent="Alles zurücksetzen";delete $("reset").dataset.sure}if(!on)save()}
 function win(){st.run=false;st.wins++;save();checkMedals();render()}
 function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
@@ -882,7 +920,9 @@ document.addEventListener("click",e=>{
   if(q("#tt")){st.tt=!st.tt;if(st.tt)st.th=st.h>0.1?st.h:288;sync();checkMedals(true);save();render();return}
   if(el=q("#reset")){if(!el.dataset.sure){el.dataset.sure=1;el.textContent="Wirklich? Ziele, Medaillen und Einstellungen gehen verloren, danach startet die Begrüßung. Nochmal tippen.";return}
    Object.assign(cfg,DEF);st.goals=[];st.wins=0;st.read=[];st.got=[];st.tt=false;st.nrt=false;st.th=288;st.prep=null;st.log=[];st.cards=[];st.answer="";st.firsts={};st.ach=[];st.pv=null;applyCfg();sync();checkMedals(true);save();fill();sheet(false);go("heute");onbOpen();return}
-  if(el=q("[data-t]")){if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
+  if(el=q("[data-t]")){if(el.dataset.t===st.tab&&st.kd){kBack();return}if(el.dataset.t===st.tab){$("app").scrollTo({top:0,behavior:"smooth"});return}go(el.dataset.t);return}
+  if(el=q("[data-kd]")){st.ky=$("app").scrollTop;st.kd=el.dataset.kd;st.kv="next";st.open="";render();$("app").scrollTop=0;slide("push");return}
+  if(q("[data-kback]")){kBack();return}
   if(el=q("[data-ks]")){st.ks=st.ks===el.dataset.ks?"":el.dataset.ks;st.kmore=false;st.open="";render();return}
   if(el=q("[data-kv]")){st.kv=el.dataset.kv;st.open="";render();return}
   if(q("#kmore")){st.kmore=true;render();return}
@@ -914,15 +954,27 @@ $("sl").addEventListener("input",e=>{st.th=toH(+e.target.value);sync();checkMeda
 $("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;const v=e.target.value;
   if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;cfg.start=v;cfg.open=false}else cfg[k]=v;
   applyCfg();sync();checkMedals(true);save();render()});
-/* Wischen nach unten schließt die Menüs */
-let sy=null;["sheet","set"].forEach(k=>{const s=$(k);
- s.addEventListener("touchstart",e=>{sy=(e.target.type!=="range"&&!/INPUT/.test(e.target.tagName)&&s.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
- s.addEventListener("touchend",e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>60)sheet(false);sy=null},{passive:true})});
+/* Menüs oben am Griff nach unten ziehen: folgt Finger oder Maus, schließt ab einem Viertel der Höhe oder bei schnellem Wisch, sonst federt es zurück */
+["sheet","set"].forEach(k=>{const s=$(k),V=$("veil");let y0=null,dy=0,ly=0,lt=0,v=0,drag=false;
+ s.addEventListener("pointerdown",e=>{if(!s.classList.contains("on")||e.button>0)return;
+  if(!e.target.closest(".grab,.sheet>h3,.sheet>.row:first-of-type")||e.target.closest("input,button"))return;
+  y0=ly=e.clientY;lt=e.timeStamp;dy=0;v=0;drag=false;try{s.setPointerCapture(e.pointerId)}catch(_){}});
+ s.addEventListener("pointermove",e=>{if(y0===null)return;dy=e.clientY-y0;if(dy<0)dy*=.3;
+  const dt=e.timeStamp-lt;if(dt>0){v=(e.clientY-ly)/dt;ly=e.clientY;lt=e.timeStamp}
+  if(!drag&&Math.abs(dy)>3){drag=true;s.classList.add("drag");s.style.transition=V.style.transition="none"}
+  if(drag){s.style.transform=`translateY(${dy}px)`;V.style.opacity=String(Math.min(1,Math.max(0,1-dy/s.offsetHeight)))}});
+ const end=()=>{if(y0===null)return;y0=null;if(!drag)return;drag=false;s.classList.remove("drag");
+  const close=dy>Math.min(150,s.offsetHeight*.25)||(dy>10&&v>.8);
+  s.style.transition=V.style.transition=s.style.transform=V.style.opacity="";if(close)sheet(false)};
+ s.addEventListener("pointerup",end);s.addEventListener("pointercancel",end)});
 /* Offline-Fähigkeit und Installierbarkeit (Android) */
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyCfg();sync();tick();checkMedals(true);render();
 /* Der Rahmen selbst darf nie verrutschen (z. B. wenn iOS ein Eingabefeld in Sicht schiebt) */
 $("shell").addEventListener("scroll",e=>{if(e.target.scrollTop||e.target.scrollLeft){e.target.scrollTop=0;e.target.scrollLeft=0}});
+/* Rubrik-Seite: vom linken Rand nach rechts wischen führt zurück, wie unter iOS */
+let ex=null;$("app").addEventListener("touchstart",e=>{const t=e.touches[0];ex=st.kd&&t.clientX-$("app").getBoundingClientRect().left<28?[t.clientX,t.clientY]:null},{passive:true});
+$("app").addEventListener("touchend",e=>{if(!ex)return;const t=e.changedTouches[0],dx=t.clientX-ex[0],dy=Math.abs(t.clientY-ex[1]);ex=null;if(dx>70&&dy<dx)kBack()},{passive:true});
 $("app").addEventListener("scroll",e=>e.target.classList.toggle("scrolled",e.target.scrollTop>4),{passive:true});
 if(!cfg.onb)onbOpen();
 setTimeout(()=>$("splash").classList.add("gone"),1800);
