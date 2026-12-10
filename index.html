@@ -692,7 +692,7 @@ function mapHTML(){
   const today=st.log.filter(x=>x.t>=+mid(new Date())).length;
   const body=n?top.map(([r,v])=>`<div style="margin-top:8px"><div class="pct" style="color:var(--ink)"><span>${TN[r]||r}${st.trig.includes(r)||r==="wn"?"":" · <b>nicht in deiner Liste</b>"}</span><span>${v}× · ca. ${num(v/days*365,0)}-mal im Jahr</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${v/mx*100}%"></i></div></div>`).join("")+
    `<div class="pct" style="margin-top:10px"><span>${n} Zigaretten an ${days} ${days===1?"Tag":"Tagen"} · heute ${today}</span></div>`
-   :`<p class="small" style="margin:4px 0 8px">Noch leer. Jede Zigarette, die du loggst, landet hier. Nach ein paar Tagen siehst du, wo sie in deinem Alltag festhängt.</p><button class="big alt" data-p="demo" style="min-height:42px;margin:0">Demo: Beispielwoche einfüllen</button>`;
+   :`<p class="small" style="margin:4px 0 8px">Noch leer. Jede Zigarette, die du loggst, landet hier. Nach ein paar Tagen siehst du, wo sie in deinem Alltag festhängt.</p>`;
   return `<div class="card" id="map"><div class="k">Deine Trigger-Landkarte</div><h4>Wo die Zigarette festhängt</h4>${body}</div>`;
 }
 function logHTML(){
@@ -1338,7 +1338,7 @@ setInterval(()=>{
   if(st.tt)st.th+=1/3600;sync();tick();if(st.ob)return;mitTick();
   if(st.run){st.left--;if(st.left<=0){win();return}}
   checkMedals();
-  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf,#o-day,#rp-zeit,#rp-ort,#tr-new"))return;if(st.rit>=0||swOpen().length)return;
+  const f=document.activeElement;if(f&&f.closest&&f.closest("#gf,#o-day,#rp-zeit,#rp-ort,#tr-new"))return;if(st.rit>=0||swOpen().length||st.tab==="ent")return;
   render();
 },1000);
 document.addEventListener("click",e=>{
@@ -1403,6 +1403,8 @@ $("sl").addEventListener("input",e=>{st.th=toH(+e.target.value);sync();checkMeda
 $("set").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;const v=e.target.value;
   if(["perDay","mins","pack","price"].includes(k)){if(v===""||!(+v>=0))return;cfg[k]=+v}else if(k==="start"){if(!v)return;if(v!==cfg.start&&st.prep&&!st.prep.off)st.prep=null;cfg.start=v;cfg.open=false}else cfg[k]=v;
   applyCfg();sync();checkMedals(true);save();render()});
+/* iOS meldet das Datumsfeld oft erst beim Schließen der Auswahl */
+$("set").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.c==="start")e.target.dispatchEvent(new Event("input",{bubbles:true}))});
 /* Menüs oben am Griff nach unten ziehen: folgt Finger oder Maus, schließt ab einem Viertel der Höhe oder bei schnellem Wisch, sonst federt es zurück */
 ["sheet","set","mit"].forEach(k=>{const s=$(k),V=$("veil");let y0=null,dy=0,ly=0,lt=0,v=0,drag=false;
  s.addEventListener("pointerdown",e=>{if(!s.classList.contains("on")||e.button>0)return;
