@@ -119,8 +119,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .big{font:600 17px -apple-system,Inter,sans-serif;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--mint);color:#062019;cursor:pointer;margin-bottom:8px}
 .big.alt{background:var(--card2);color:var(--ink)}
 .big:active,.demo:active,.tabs button:active{transform:scale(.97)}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);padding:7px 6px max(8px,var(--sb));background:rgba(9,18,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #182728;flex:none}
-.tabs button{background:none;border:0;color:var(--ash);font:500 10px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px max(8px,var(--sb));background:rgba(9,18,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #182728;flex:none}
+.tabs button{background:none;border:0;color:var(--ash);font:500 10.5px -apple-system,Inter,sans-serif;display:grid;justify-items:center;gap:3px;min-height:46px;cursor:pointer}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--mint)}
 .toast{position:absolute;left:12px;right:12px;top:calc(var(--st) + 8px);z-index:5;background:#1b3b34;border:1px solid #2e6b5b;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px;transform:translateY(calc(-100% - var(--st) - 40px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),visibility 0s .4s;box-shadow:0 10px 30px -10px #000}
@@ -550,7 +550,7 @@ const TASKS=[
  ["5-4-3-2-1","Nenne 5 Dinge, die du siehst, 4, die du hörst, 3, die du fühlst, 2, die du riechst, 1, die du schmeckst.","büro haus weg","Idee"],
  ["Nachricht schreiben","Schreib jemandem eine Nachricht. Über alles, nur nicht übers Rauchen.","büro haus weg","Idee"],
  ["Schau auf dein Ziel","Öffne deine Sparziele. Jede nicht gerauchte Zigarette bringt dich {c} näher dran.","büro haus weg","Idee","ziele"],
- ["Gift-Steckbrief","Lies einen Steckbrief im Gifte-Tab. Danach schmeckt die Idee einer Zigarette anders.","büro haus weg","Idee","gifte"],
+ ["Gift-Steckbrief","Lies einen Steckbrief unter „Was im Rauch steckt“. Danach schmeckt die Idee einer Zigarette anders.","büro haus weg","Idee","gifte"],
  ["Auslöser notieren","Wo bist du, was war gerade? Kurz aufschreiben. So lernst du deine Muster kennen.","büro haus weg","Idee"],
  ["Hände beschäftigen","Stift drehen, Gummiband, Schlüsselbund. Die Hände wollen etwas zu tun, gib es ihnen.","büro weg","Idee"],
  ["3 Minuten aufräumen","Eine Schublade, der Schreibtisch, die Spüle. Wenn du fertig bist, ist der Drang es auch.","haus büro","Idee"],
@@ -589,7 +589,7 @@ const CHAINS=[
  {id:"geld",n:"Geld behalten",ic:"coin",v:()=>money(),t:[50,250,1000,5000],l:["50 €","250 €","1.000 €","5.000 €"],r:d=>"noch "+eur(d)},
  {id:"zeit",n:"Zeit zurück",ic:"glass",v:()=>cigs()*MIN,t:[600,1440,10080,43200],l:["10 Std.","1 Tag","1 Woche","1 Monat"],r:d=>"noch "+mins(d)},
  {id:"body",n:"Körper-Meilensteine",ic:"heart",v:s=>ms().filter(m=>m.h<=s.h).length,t:()=>[5,15,30,ms().length],l:["5 erreicht","15 erreicht","30 erreicht","Alle erreicht"],r:d=>"noch "+d+(d===1?" Meilenstein":" Meilensteine")},
- {id:"gift",n:"Gift-Kenner",ic:"flask",v:s=>s.read.length,t:()=>[3,10,20,G.length],l:["3 gelesen","10 gelesen","20 gelesen","Alle gelesen"],r:d=>"noch "+d+" Steckbriefe im Gifte-Tab"},
+ {id:"gift",n:"Gift-Kenner",ic:"flask",v:s=>s.read.length,t:()=>[3,10,20,G.length],l:["3 gelesen","10 gelesen","20 gelesen","Alle gelesen"],r:d=>"noch "+d+" Steckbriefe unter „Was im Rauch steckt“"},
  {id:"wunsch",n:"Wunsch-Erfüller",ic:"target",v:s=>{const m=money(),g=[...s.goals].sort((a,b)=>a.p-b.p),n=g.filter(x=>m>=x.p).length,nx=g.find(x=>m<x.p);return n+(nx?m/nx.p:0)},t:[.5,1,3,5],l:["Halbzeit","1 Wunsch","3 Wünsche","5 Wünsche"],r:()=>"Ziele oben füllen sich mit jedem Tag"}
 ];
 const thr=c=>typeof c.t==="function"?c.t():c.t;
@@ -647,7 +647,7 @@ const ICON={
  sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>'
 };
 const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
-const TABS=[["heute","Heute"],["ent","Entkoppeln"],["koerper","Körper"],["gifte","Gifte"],["ziele","Ziele"],["sos","SOS"]];
+const TABS=[["heute","Heute"],["ent","Entkoppeln"],["koerper","Körper"],["ziele","Ziele"],["sos","SOS"]];
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const head=t=>`<div class="hdr"><span class="brand" id="home" role="button" tabindex="0" aria-label="Zur Startansicht"><svg width="28" height="28"><use href="#mark"/></svg><span><i>u</i>nchayn</span></span><span class="hr"><span class="s">${t||""}</span><button class="demo${st.tt?" tt":""}" id="open" aria-label="Zeitreise öffnen">${CLK}${st.tt?dur(st.h):pre()?"Stichtag":dur(st.h)}</button><button class="gear" id="cfg" aria-label="Einstellungen">${GEAR}</button></span></div>`;
 
@@ -666,7 +666,7 @@ const STAGE=["Hinschauen","Durchschauen","Umbauen","Vorfreude"];
 const PV={28:Array.from({length:28},(_,i)=>{const k=28-i;return[[k],k>=22?0:k>=15?1:k>=8?2:3]}),
  14:[[[28,27],0],[[26,23],0],[[25],0],[[21],1],[[20,17],1],[[19,18],1],[[22,16],1],[[14,13],2],[[12,11],2],[[9,10],2],[[7,6],3],[[5,4],3],[[3,2],3],[[1],3]],
  7:[[[28,27,26],0],[[21,17],1],[[19,18,16],1],[[22,14],2],[[12,11,9,23],2],[[7,6,5,4],3],[[1],3]]};
-const PACT={1:["Abschlussritual starten","rit"],14:["Zu deinen Triggern","ent"],13:["Sätze für den Moment","ent"],11:["SOS ausprobieren","sos"],18:["Gifte-Tab öffnen","gifte"],23:["Wunsch anlegen","ziele"],9:["Ziele öffnen","ziele"],22:["Landkarte ansehen","map"],24:["Landkarte ansehen","map"],8:["Landkarte ansehen","map"],10:["Antwort wählen","ans"],27:["Zum Schnell-Log","log"]};
+const PACT={1:["Abschlussritual starten","rit"],14:["Zu deinen Triggern","ent"],13:["Sätze für den Moment","ent"],11:["SOS ausprobieren","sos"],18:["Gift-Lexikon öffnen","gifte"],23:["Wunsch anlegen","ziele"],9:["Ziele öffnen","ziele"],22:["Landkarte ansehen","map"],24:["Landkarte ansehen","map"],8:["Landkarte ansehen","map"],10:["Antwort wählen","ans"],27:["Zum Schnell-Log","log"]};
 /* Kompaktsystem (Jonas 10.12.): Die Vorbereitung passt sich jeder Restzeit an (1 bis 28 Tage), das Wichtigste zuerst.
    PRIO 1 = Kern, 2 = wichtig, 3 = schön. NEEDS = so viele Tage braucht der Inhalt mindestens (Log-Daten). 28, 14 und 7 bleiben die Fassungen aus 09_Vorbereitung.md. */
 const PRIO={28:1,27:1,21:1,19:1,14:1,12:1,6:1,2:1,1:1,26:2,25:2,17:2,16:2,11:2,10:2,7:2,4:2,22:2,24:3,23:3,20:3,18:3,15:3,13:3,9:3,8:3,5:3,3:3};
@@ -1225,6 +1225,8 @@ function msCard(m){const p=Math.min(100,st.h/m.h*100),[bc,bt]=BADGE[m.v],s=SC(m.
   <span class="sysl" style="--c:${s[2]}">${s[1]}</span> <span class="badge ${bc}">${bt}</span><div class="more">${m.x}<div class="src">Quelle: ${m.s}</div></div></div>`}
 function msRow(m){const[bc,bt]=BADGE[m.v],s=SC(m.k);
   return `<div class="msr${st.open===m.id?" open":""}" data-o="${m.id}" role="button" tabindex="0"><div class="msr-t"><span class="dot" style="background:${s[2]}"></span><span class="nm">${m.t}</span><span class="when">✓ ${m.w}</span></div><div class="more">${m.d} ${m.x}<div style="margin-top:6px"><span class="badge ${bc}">${bt}</span></div><div class="src">Quelle: ${m.s}</div></div></div>`}
+/* 5 Reiter (iOS): Gifte liegt im Körper-Reiter, oben umschaltbar */
+const KSEG=v=>`<div class="seg" style="margin:0 0 12px"><button data-go="koerper" aria-pressed="${v==="koerper"}">Dein Körper</button><button data-go="gifte" aria-pressed="${v==="gifte"}">Was im Rauch steckt</button></div>`;
 function vKoerper(){
   if(st.kd)return vRubrik(st.kd);
   const all=ms(),done=all.filter(m=>m.h<=st.h),todo=all.filter(m=>m.h>st.h);
@@ -1232,7 +1234,7 @@ function vKoerper(){
   const tiles=SYS.map(([k,n,c])=>{const s=sysProg(k);return `<button class="sys" data-kd="${k}" style="--c:${c}" aria-label="${n} öffnen"><span class="chev" aria-hidden="true">›</span><span class="sn">${n}</span><span class="sbar"><i style="width:${s.p}%"></i></span><span class="sx">${s.nx?s.nx.t:"alles geschafft"}</span><span class="sys-h"><span class="sx sw2">${s.nx?"in "+durIn(s.nx.h-st.h):"✓"}</span><span class="sc">${s.d}/${s.n}</span></span></button>`}).join("");
   const kv=st.kv==="done"&&done.length?"done":"next";
   const list=kv==="done"?done.slice().reverse().map(msRow).join(""):todo.slice(0,st.kmore?999:5).map(msCard).join("")+(todo.length>5&&!st.kmore?`<button class="big alt" id="kmore">Alle ${todo.length} kommenden zeigen</button>`:"")+(todo.length?"":`<div class="card"><h4>Alles geschafft</h4>Dein Risiko sinkt weiter mit jedem Jahr.</div>`);
-  return head(tot+" von "+all.length)+`<div class="ttl">Dein Körper holt auf</div>
+  return head(tot+" von "+all.length)+KSEG("koerper")+`<div class="ttl">Dein Körper holt auf</div>
   <div class="hero" style="padding:15px 16px"><div class="k">Erholung insgesamt</div><div class="v" style="font-size:34px">${tot} <span style="font-size:18px;color:#cfe9e2">von ${all.length} Meilensteinen</span></div><div class="bar"><i style="width:${avg}%"></i></div><div class="pct" style="color:#cfe9e2"><b>${num(avg,1)} %</b><span>füllt sich mit jeder Stunde</span></div></div>
   <div class="systems">${tiles}</div>
   <div class="cat"><span>Alle Meilensteine</span></div>
@@ -1283,7 +1285,7 @@ function vGifte(){
     out+=`<div class="tox${open?" open":""}" data-o="${id}" data-r="${i}" role="button" tabindex="0" aria-expanded="${open}"><div class="r"><span class="gx-n">${g[1]}</span>${gxBadge(g,id)}<b class="gx-a">${amt(g[2])}</b></div><div class="d">${open?g[3]:g[3].match(/^[^.]*\.?/)[0]}</div>
     <div class="more"><p>Pro Zigarette: <b>${per(g[2])}</b></p><p>Krebs-Einstufung: ${gxBadge(g,id,1)}</p><p>${h[0]}: ${h[1]}</p><div class="src">Quelle Menge: ${g[6]}</div></div></div>${GX.leg===id?gxLeg(id,g[5]):""}`});
    out+=`</div>`});
-  return head(num(c,0)+" Zig.")+`<div class="ttl">Nicht eingeatmet</div>
+  return head(num(c,0)+" Zig.")+KSEG("gifte")+`<div class="ttl">Nicht eingeatmet</div>
   <div class="hero"><div class="k">Schadstoffe, die nicht in deine Lunge kamen</div><div class="v">${amt(9e6+9e6+1e6+1.6e6)}</div><div class="s">Teer, CO, Nikotin und 25 weitere Stoffe</div>
    ${nx?`<div class="bar"><i style="width:${Math.min(100,st.h/nx[0]*100)}%"></i></div><div class="pct" style="color:#cfe9e2"><b>${pctTxt(Math.min(100,st.h/nx[0]*100))}</b><span>bis zur Stufe „${nx[1]}“</span></div>`:""}
    <div class="pct" style="color:#cfe9e2;margin-top:4px"><span>${pctTxt(yr)} einer ganzen Jahresmenge</span></div></div>
@@ -1314,7 +1316,7 @@ function checkMedals(quiet){CHAINS.forEach(c=>{const n=tierOf(c);for(let i=0;i<n
 function render(){
   const a=$("app"),y=a.scrollTop;
   a.innerHTML=VIEW[st.tab]();a.scrollTop=y;
-  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${st.tab===k}" data-t="${k}">${ICON[k]}${l}</button>`).join("");
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${st.tab===k||(k==="koerper"&&st.tab==="gifte")}" data-t="${k}">${ICON[k]}${l}</button>`).join("");
   $("ro").textContent=dur(st.h);
   if(document.activeElement!==$("sl"))$("sl").value=toV(st.h);
   $("presets").innerHTML=PRE.map(([l,h])=>`<button data-h="${h}" aria-pressed="${Math.abs(st.h-h)<0.02}">${l}</button>`).join("");
